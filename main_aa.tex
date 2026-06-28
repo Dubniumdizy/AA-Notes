@@ -1,0 +1,650 @@
+\documentclass[a4paper]{article}
+
+\usepackage{fontspec}
+
+\setmainfont{OpenDyslexic3-Regular.ttf}[
+    Path = {OpenDyslexic 3 (Beta - Windows, MacOS, Linux TTF)/},
+    BoldFont = OpenDyslexic3-Bold.ttf,
+    ItalicFont = OpenDyslexic3-Regular.ttf,
+    ItalicFeatures = {AutoFakeSlant=0.2},
+    BoldItalicFont = OpenDyslexic3-Bold.ttf,
+    BoldItalicFeatures = {AutoFakeSlant=0.2}
+]
+
+\input{preamble.sty}
+\input{summary-preamble.sty}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+
+\title{Crash Course in Abstract Algebra MM5020}
+\author{Disa Degerholm}
+\date{\today}
+
+\lhead{MM5020}
+\chead{\textbf{Formula Sheet - AA}}
+\rhead{Disa Degerholm | \today}
+
+\begin{document}
+\makemytitlepage
+
+\section{Groups}
+\subsection{Groups and subgroups}
+\begin{defi}{Group properties \& algebraic structures}
+Let $G \neq \emptyset$ (if not trivial semigroup) be a set with a map $\circ : G \times G \to G$. We define the following properties (with the implicit operation $\circ$):
+\begin{itemize}
+    \item \textbf{Associative:} $\forall a,b,c \in G : (ab)c = a(bc)$ 
+    \item \textbf{Unit element/Identity:} $\exists e \in G : ea = a = ae$ 
+    \item \textbf{Inverse elements:} $\forall a \in G, \exists b \in G : ab = e = ba$ 
+    \item \textbf{Commutative:} $\forall a,b \in G : ab = ba$ 
+\end{itemize}
+Then, $(G, \circ)$ is called a 
+\begin{itemize}
+    \item \textbf{Semigroup} if associativity holds.
+    \item \textbf{Monoid} if associativity and existence of a unit hold.
+    \item \textbf{Group} if associativity, existence of a unit, and existence of inverses hold.
+    \item \textbf{Abelian group} if associativity, existence of a unit, existence of inverses, and commutativity hold.
+\end{itemize}
+\end{defi}
+
+\begin{ther}{Uniqueness of unit and inverse}
+Let $G$ be a group then the following holds:
+\begin{enumerate}[label=(\alph*)]
+    \item The unit element is unique.
+    \item The inverse of any $a \in G$ is unique.
+    \item $\forall a,b \in G : (ab)^{-1} = b^{-1}a^{-1}$ and $(a^{-1})^{-1} = a$.
+    \item $\forall a, b, c \in G$ s.t $ba=ca \implies b=c$ and $ab=ac \implies b=c$.
+\end{enumerate}
+\end{ther}
+\begin{add}
+    Proof exists in KTH lecture notes.
+\end{add}
+
+\begin{ther}{Weak criteria for a group}
+Let $G \neq \emptyset$ be a set with a map $\circ : G \times G \to G$ such that $\circ$ is associative:
+\begin{itemize}
+    \item There exists a left unit: $\exists e \in G, \forall a \in G : ea = a$.
+    \item All elements have a left inverse: $\forall a \in G, \exists b \in G : ba = e$.
+\end{itemize}
+Then $(G, \circ)$ is a group.
+\end{ther}
+
+\begin{add}
+    Proof exists in KTH lecture notes.
+\end{add}
+
+\begin{defi}{Group Multiplication Table}
+Let $G = \{g_1, g_2, \dots, g_n\}$ be a finite group with $g_1 = 1$. The \key{multiplication table} or \key{group table} of $G$ is the $n \times n$ matrix whose $i, j$ entry is the group element $g_i g_j$.
+\end{defi}
+
+\begin{defi}{Group action}
+A group action of a group $(G, *)$ on a set $X$ is a function:
+$$G \times X \longrightarrow X, \quad (g,x) \mapsto g \cdot x$$
+satisfying the following two properties:
+\begin{enumerate}
+    \item $\forall g, h \in G, \forall x \in X: g \cdot (h \cdot x) = (g * h) \cdot x$. 
+    \item $\forall x \in X: 1 \cdot x = x$ (where $1$ is the neutral element of $G$). 
+\end{enumerate}
+\end{defi}
+\begin{aha}
+Giving an action $G \curvearrowright X$ is a way of realizing an abstract element $g \in G$ as a concrete symmetric transformation ??? of the set $X$ (in the sense that $\varphi : G\to S_x$ by $\varphi(g) = g \cdot x$). ??? The first property ensures that the group operation is compatible with the action, while the second property ensures that the identity element of the group acts as the identity transformation on $X$.
+\end{aha}
+
+\begin{ther}{Invertibility of group actions}
+For any group element $g \in G$, the map $g \cdot - : X \to X$ is a bijection (- meaning a placeholder for $x\in X$ where X is an arbitrary set of elements - not operators. It is the function that comes with G that changes elements of $X$), and its inverse mapping is explicitly given by the action of the inverse element, $g^{-1} \cdot -$.
+\end{ther}
+\begin{add}
+    Proof exists in SU lecture notes nr 1.  
+\end{add}
+
+\begin{defi}{Regular actions on itself}
+A group $(G, *)$ can act on itself ($X = G$) in two standard ways:
+\begin{enumerate}
+    \item \textbf{Left regular action} $(G, * ) \curvearrowright G$: defined by $g \cdot h = g * h$.
+    \item \textbf{Right regular action} $G \curvearrowleft (G, *)$: defined by $h \cdot g = h * g$.
+\end{enumerate}
+\end{defi}
+
+\begin{aha}
+    What we are mostly going to be working with is the left regular action.
+\end{aha}
+
+\begin{defi}{Orbit, Transitivity, and Stabilizer}
+Suppose $G$ acts on a set $X$ and $x \in X$. 
+
+The \key{orbit} $O_x$ (also denoted $Gx$) of $x$ is the set of all elements that $x$ can be moved to by the action of $G$:
+$$O_x = Gx = \{gx \mid g \in G\}$$
+Two elements $x_1, x_2 \in X$ are said to be \key{in the same orbit} if there exists an element $g \in G$ such that $gx_1 = x_2$. We say $G$ acts \key{transitively} on $X$ if the action has only $1$ orbit. For ex if any group element can be moved to any other element by g like ${1, 2, 3}$ can be moved to each other by $S_3$ then it is transitive.
+
+The \key{stabilizer} of $x \in X$ is the set of all group elements that leave $x$ completely unchanged:
+$$\text{Stab}_x = \{g \in G \mid gx = x\}$$
+\end{defi}
+\begin{add}
+The stabilizer $\text{Stab}_x$ is always a subgroup of $G$.
+\end{add}
+
+\begin{defi}{G-Set and G-Equivariant Maps}
+A set $X$ equipped with an action of a group $G$ is called a \key{$G$-set}.
+
+A map $f : X \longrightarrow Y$ between two $G$-sets $X$ and $Y$ is called a \key{map of $G$-sets} or a \key{$G$-equivariant map} if the following diagram commutes:
+$$\begin{array}{ccc}
+X & \xrightarrow{\quad f \quad} & Y \\
+\downarrow{\scriptstyle m_g} & & \downarrow{\scriptstyle m_g} \\
+X & \xrightarrow{\quad f \quad} & Y
+\end{array}$$
+Where $m_g$ denotes the multiplication/action map by a group element $g$ (i.e., $x \mapsto gx$ on $X$, and $y \mapsto gy$ on $Y$). 
+
+Algebraically, this means that for all $g \in G$, the composition satisfies:
+$$f \circ m_g = m_g \circ f$$
+$$\forall g \in G, \forall x \in X : f(gx) = gf(x)$$
+\end{defi}
+
+\begin{ther}{Orbit-Stabilizer Theorem}
+Assume $G$ acts on a set $X$. Then for any $x \in X$:
+$$G/\text{Stab}_x \cong O_x$$
+as $G$-sets. It is also true that the order $\frac{|G|}{|\text{Stab}_x|}=O_x$ $\forall x \in X$.
+\end{ther}
+
+\begin{add}
+$G/\text{Stab}_x$ is naturally a $G$-set, where $G$ is acting on $G/\text{Stab}_x$ by left multiplication. ???
+\end{add}
+
+\begin{add}
+More generally, if $H \subseteq G$ is a subgroup of $G$, then $G$ acts on the set of left cosets $G/H$ by left multiplication:
+$$g \cdot (xH) = gxH$$ ???
+\end{add}
+
+
+
+
+
+
+\begin{defi}{Orbit of an Element}
+Suppose $G$ acts on a set $X$. We say that two elements $x_1, x_2$ are \key{in the same orbit} if there exists an element $g \in G$ such that $g x_1 = x_2$. The orbit of $x$, denoted $G x = \{gx \mid g \in G\}$, is the set of all elements in the same orbit as $x$.
+\end{defi}
+
+\begin{ther}{Orbits as an Equivalence Relation}
+Being in the same orbit is an \key{equivalence relation}. It follows that the orbits \key{partition} $X$ into disjoint sets.
+\end{ther}
+
+\begin{center}
+    \includegraphics[width=0.5\textwidth]{Bilder/orbit.png}
+    \\[0.5em]
+    {\footnotesize This shows that the orbits of $X$ under the action of $G$ are disjoint and cover the entire set $X$. Each orbit corresponds to a distinct equivalence class under the relation of being in the same orbit. TODO understand ??? }
+\end{center}
+
+\begin{defi}{Submonoid}
+Let $G$ be a monoid and $H \subseteq G$ a subset. $H$ is a submonoid of $G$ if 
+\begin{enumerate}[label=(\roman*)]
+    \item $e \in H$
+    \item $\forall a,b \in H : ab \in H$
+\end{enumerate}
+\end{defi}
+
+\begin{defi}{Subgroup}
+Let $G$ be a group and $H \subseteq G$ a subset that isn't the empty set. $H$ is a subgroup of $G$, written $H \le G$, if 
+\begin{enumerate}[label=(\roman*)]
+    \item $e \in H$ 
+    \item $\forall a,b \in H : ab \in H$ 
+    \item $\forall a \in H : a^{-1} \in H$ 
+\end{enumerate}
+\end{defi}
+\begin{add}
+    A trivial subgroup is the always exisiting subgroup $\{e\}$ alone or together with the rest of the group, since $G\leq G$. While a non-trivial subgroup is any subgroup $H$ such that $G\neq H \neq \{e\}$ i.e the same identity element but partly the same or other extra elements.
+\end{add}
+
+\begin{defi}{Symmetry and Composition}
+Let $X$ be a set. A \key{symmetry} of $X$ is a bijection $f : X \xrightarrow{\cong} X$ from $X$ to itself. Let $S_X$ denote the set of all symmetries of $X$. The set of symmetries of X forms a group under composition of functions, called the \key{symmetric group} on $X$ and denoted $S_X$. But X is often finite and swapped for n because $X={1,..., n}$. Also called permutations if finite. For infinite one looks at subgroups S of $S_X$ that are easier to work with. Genereally number groups commute, not symmetries though. 
+
+There is a binary operation on symmetries given by \key{composition}. Suppose $f, g$ are symmetries of $X$. Define $f \circ g : X \to X$ (sometimes denoted simply $fg$) to be the function:
+$$f \circ g(x) = f(g(x))$$
+\end{defi}
+
+\subsection{Group homomorphisms}
+
+\begin{aha}
+    Let $(G, \circ)$ and $(H, \cdot)$ be two groups where $\cdot$ and $\circ$ are groupoperations. A function $f : G \to H$ is a \key{group homomorphism} if $\forall a,b \in G : f(ab) = f(a)f(b)$ (can be written as $G\sim H$). In other words, the function $f$ preserves the group operation. 
+
+    Meanwhile \key{group isomorphisms} are homomorphisms (same notation as above) that are bijective, i.e where no information is destroyed or created. It is written as $G \cong H$ if at least one isomorphism exists between the groups. In other words, the function $f_2$ preserves the group operation and is a bijection. In other words isomorphisms$\subseteq$ homomorphims but are NOT usually subgroups. 
+    
+    A simple example of homomorphism is the exponential function $f : (\mathbb{R}, +) \to (\mathbb{R}^+, \cdot)$, where $f(x+y) = e^{x+y} = e^x e^y = f(x)f(y)$ but it is not an isomorphism since it is not injective (since $e^0 = e^{2\pi i}$ for example). However the function $f : (\mathbb{R}, +) \to (\mathbb{R}, +)$, $x \mapsto 2x$ is an isomorphism since it is a homomorphism and bijective by the fact that $2x = 2y \implies x=y$ and $\forall y \in \mathbb{R}, \exists x \in \mathbb{R} : 2x = y$.
+\end{aha}
+
+\begin{defi}{Monoid homomorphism}
+Let $G_1, G_2$ be monoids and $\varphi : G_1 \to G_2$ a map. $\varphi$ is a monoid homomorphism if
+\begin{enumerate}[label=(\roman*)]
+    \item $\forall a,b \in G_1 : \varphi(ab) = \varphi(a)\varphi(b)$
+    \item $\varphi(e_{G_1}) = e_{G_2}$
+\end{enumerate}
+\end{defi}
+
+\begin{defi}{Group Homomorphism}
+Let $(G, *_G)$ and $(H, *_H)$ be groups. A function $\varphi : G \longrightarrow H$ is a \key{group homomorphism} if it preserves the group operation: $\forall g_1, g_2 \in G : \varphi(g_1 *_G g_2) = \varphi(g_1) *_H \varphi(g_2)$.
+\end{defi}
+
+\begin{defi}{Group Isomorphism}
+A group homomorphism $\varphi : G \longrightarrow H$ is called a \key{group isomorphism} if the function $\varphi$ is a bijection. If an isomorphism exists between $G$ and $H$, we say $G$ and $H$ are isomorphic, written as $G \cong H$.
+\end{defi}
+
+\begin{add}
+    The inverse of a group isomorphism is a group isomorhism. If $\varphi : G \to H$ is an isomorphism, then its inverse $\varphi^{-1} : H \to G$ is also a group homomorphism. However, if $\varphi$ is not bijective, then $\varphi^{-1}$ may not be well-defined as a function from $H$ to $G$, and thus cannot be a homomorphism.
+\end{add}
+
+\begin{add}
+[\ \textbf{Exercise:}\ ] If $\varphi : G \longrightarrow H$ is an isomorphism, its set-theoretic inverse function $\varphi^{-1} : H \longrightarrow G$ is automatically a group homomorphism as well. 
+\end{add}
+
+\begin{prf}{Inverse of an isomorphism is a homomorphism}
+    Let $h_1, h_2 \in H$. Since $\varphi$ is a bijection, there exist unique $g_1, g_2 \in G$ such that $\varphi(g_1) = h_1$ and $\varphi(g_2) = h_2$. Then:
+    \begin{align*}
+        \varphi^{-1}(h_1 h_2) &= \varphi^{-1}(\varphi(g_1) \varphi(g_2)) \\
+        &= \varphi^{-1}(\varphi(g_1 g_2)) \quad (\text{since } \varphi \text{ is a homomorphism}) \\
+        &= g_1 g_2 \\
+        &= \varphi^{-1}(h_1) \varphi^{-1}(h_2)
+    \end{align*}
+    Thus, $\varphi^{-1}$ preserves the group operation and is a group homomorphism.
+\end{prf}
+
+\begin{aha}
+Two isomorphic groups are structurally "the same group". They share identical algebraic properties and architectures; they only differ superficially by the names or notation given to their elements.
+\end{aha}
+
+\begin{ther}{Isomorphism of $D_6$ and $S_3$}
+The dihedral group of symmetries of an equilateral triangle, $D_6$ (also denoted $D_{2 \cdot 3}$), is isomorphic to the symmetric group of permutations on three elements, $S_3$.
+$$D_6 \cong S_3$$
+\end{ther}
+
+\begin{prf}{Dihedral group $D_6$ is isomorphic to symmetric group $S_3$}
+    An equilateral triangle has exactly 3 vertices, which we can label $\{1, 2, 3\}$. Every rigid geometric transformation (the 3 rotations and 3 reflections) in $D_3$ physically shuffles these vertices, creating a unique permutation of $\{1, 2, 3\}$. Because there are exactly $3! = 6$ possible ways to permute 3 items (the size of $S_3$), mapping each geometric symmetry to its corresponding vertex permutation yields a perfect structural bijection. However a more rigourous proof is that the generators of $D_6$ are a rotation $r$ and a reflection $s$ satisfying the relations $r^3 = e$, $s^2 = e$, and $srs = r^{-1}$. The group $S_3$ can be generated by the transposition $(12)$ and the 3-cycle $(123)$, which satisfy the same relations. Thus, we can define an isomorphism $\varphi : D_6 \to S_3$ by mapping $r$ to $(123)$ and $s$ to $(12)$. This mapping preserves the group operation and is bijective, confirming that $D_6 \cong S_3$.
+\end{prf}
+
+\begin{ther}{Action Homomorphism Equivalence}
+$G \curvearrowright X$ is completely equivalent to defining a group homomorphism from $G$ into the symmetric group of bijections on $X$.
+$$\Phi : G \longrightarrow (\text{Bij}(X), \circ)$$
+\end{ther}
+\begin{prf}{Action Homomorphism Equivalence}
+??? Every group element $g \in G$ under an action defines a bijective transformation function $g \cdot - : X \to X$. The set of all bijections on $X$ forms a group under function composition, denoted $(\text{Bij}(X), \circ)$. 
+
+By defining $\Phi(g) = g \cdot -$, property (1) of group actions ensures compatibility with composition:
+$$\Phi(gh) = (gh) \cdot - = (g \cdot -) \circ (h \cdot -) = \Phi(g) \circ \Phi(h)$$
+And property (2) ensures the identity maps correctly:
+$$\Phi(1) = 1 \cdot - = \text{id}_X$$
+Thus, the mapping is a valid group homomorphism.
+\end{prf}
+
+\begin{ther}{Properties of group homomorphisms}
+Let $\varphi : G_1 \to G_2$ be a group homomorphism. Then:
+\begin{enumerate}[label=(\alph*)]
+    \item $\varphi(e_{G_1}) = e_{G_2}$
+    \item $\forall a \in G_1 : \varphi(a)^{-1} = \varphi(a^{-1})$
+\end{enumerate}
+\end{ther}
+\begin{add}
+    This also holds true if let $\varphi : G_1\to G_2$ be a map between groups and $\varphi(ab)=\varphi(a)\varphi(b)$ $\forall a, b \in G_1$ then $\phi$ is a group isomorphism and property b holds. OBS proof exists in KTH lecture notes. 
+\end{add}
+
+\begin{defi}{Types of group homomorphisms}
+\begin{enumerate}[label=(\alph*)]
+    \item For two groups $G_1, G_2$: $\text{Hom}(G_1,G_2) := \{\varphi : G_1 \to G_2 \mid \varphi \text{ is a group homomorphism}\}$.
+    \item An injective homomorphism is a monomorphism. A surjective homomorphism is an epimorphism. A bijective homomorphism is an isomorphism.
+    \item For a group $G$: $\text{End}(G) := \text{Hom}(G,G)$ and its elements are endomorphisms of $G$ (i.e Hom(Z, Z), where Z is arbitrary). Also, $\text{Aut}(G) := \{\varphi \in \text{End}(G) \mid \varphi \text{ is bijective}\}$ and its elements are automorphisms of $G$.
+\end{enumerate}
+\end{defi}
+
+\begin{ther}{Composition of homomorphisms}
+Compositions of group homomorphisms are group homomorphisms. Ex $g_1, G_2, G_3$ are groups and $\varphi_1 \in \text{Hom}(G_1, G_2)$, $\varphi_2 \in \text{Hom}(G_2, G_3)$ then $\varphi_2 \circ \varphi_1 \in \text{Hom}(G_1, G_3)$.
+\end{ther}
+\begin{add}
+    Proof exists in KTH lecture notes.
+\end{add}
+
+\begin{ther}{Automorphism group}
+If $G$ is a group, then $(\text{Aut}(G), \circ)$ is a group.
+\end{ther}
+\begin{add}
+    Proof exists in KTH lecture notes.
+\end{add}
+
+\begin{defi}{Kernel and image of a group homomorphism}
+\begin{enumerate}[label=(\alph*)]
+    \item The kernel of a group homomorphism $\varphi : G_1 \to G_2$ is $\text{ker}\,\varphi := \{a \in G_1 \mid \varphi(a) = e_{G_2}\}$.
+    \item The image of a group homomorphism $\varphi : G_1 \to G_2$ is $\text{im}\,\varphi := \{\varphi(a) \mid a \in G_1\}$.
+\end{enumerate}
+\end{defi}
+
+\begin{ther}{Kernel, image and subgroups under homomorphisms}
+Let $G_1$ and $G_2$ be groups and $\varphi \in \text{Hom}(G_1, G_2)$.
+\begin{enumerate}[label=(\alph*)]
+    \item $\text{ker}\,\varphi \le G_1$
+    \item $\text{im}\,\varphi \le G_2$
+    \item $\varphi \text{ is injective} \iff \text{ker}\,\varphi = \{e\}$
+    \item $\varphi \text{ is surjective} \iff \text{im}\,\varphi = G_2$
+    \item $H_1 \le G_1 \implies \varphi(H_1) \le G_2$
+    \item $H_2 \le G_2 \implies \varphi^{-1}(H_2) \le G_1$
+\end{enumerate}
+\end{ther}
+\begin{aha}
+    OBS $\varphi(e_1)=e_2$. 
+\end{aha}
+
+\begin{add}
+    Proof exists in KTH lecture notes.
+\end{add}
+
+\begin{defi}{Conjugation}
+Let $G$ be a group and $a \in G$ an element. We define conjugation by $a$ as $\gamma_a : G \to G$, $g \mapsto aga^{-1}$; also called an inner automorphism of $G$. 
+$$\text{Inn}(G) := \{\gamma_a \mid a \in G\} \le \text{Aut}(G)$$
+\end{defi}
+\begin{add}
+It holds that $\gamma_a \in \text{Aut}(G)$ and the function that creates all $\gamma_a$ i.e $\phi: G \to \text{Aut}(G)$ where $a \mapsto \gamma_a$ is a group homomorphism (in other words $\gamma_{ab} = \gamma_a \circ \gamma_b$).
+\end{add}
+
+\subsection{Cosets}
+
+\begin{defi}{Coset}
+Let $G$ be a group and $H \le G$.
+\begin{enumerate}[label=(\alph*)]
+    \item A \textbf{left coset} of $H$ in $G$ is a subset of the form 
+    $$aH := \{ah \mid h \in H\}, \quad a \in G$$
+    \item $G/H := \{aH \mid a \in G\}$ denotes the set of all left cosets of $H$ in $G$.
+    \item Analogously, $Ha := \{ha \mid h \in H\}$ (for $a \in G$) is a \textbf{right coset} of $H$ in $G$. The set of all right cosets is denoted $H \backslash G := \{Ha \mid a \in G\}$.
+\end{enumerate}
+\end{defi}
+
+\begin{add}
+The bijection $G \to G$, $g \mapsto g^{-1}$ restricts to a bijection $aH \to Ha^{-1}$. Hence, it defines a bijection $G/H \to H \backslash G$, $aH \mapsto Ha^{-1}$.??????????????????????????????????????
+\end{add}
+
+\begin{ther}{Equivalent coset conditions}
+Let $G$ be a group, $H \le G$, and $a,b \in G$. Then the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+    \item $aH = bH$,
+    \item $aH \cap bH \neq \emptyset$,
+    \item $a \in bH$,
+    \item $b^{-1}a \in H$.
+\end{enumerate}
+\end{ther}
+\begin{add}
+    Proof exists in KTH Ipad notes.
+\end{add}
+
+\begin{ther}{Partition of $G$}
+Let $H \le G$. Then $G$ is the disjoint union (union where they share nothing) of all left cosets of $H$ in $G$, i.e.,
+$$G = \dot{\bigcup_{C \in G/H}} C$$
+\end{ther}
+
+\begin{defi}{Coset properties}
+Let $G$ be a group, $H \le G$:
+\begin{enumerate}[label=(\alph*)]
+    \item The elements of a coset $aH$ in $G$ are called the \textbf{representatives of the coset}. 
+    \item $[G : H] := |G/H| = |H \backslash G|$ is the \textbf{index of $H$ in $G$}. Intuativly, how many times G is bigger than H. 
+    \item $\text{ord}(G) := |G|$ is the \textbf{order of $G$} (nr of elements in G) while $|g| = $smallest positive integer $n$ such that $g^n = e$ is the \textbf{order of an element $g$}.
+\end{enumerate}
+\end{defi}
+
+\begin{ther}{Size of cosets}
+Let $G$ be a group, $H \le G$, and $a,b \in G$. There is a bijection $aH \to bH$. In particular, $|aH| = |bH| = \text{ord}(H)$ (because h$\mapsto$ah is bijective)a.
+\end{ther}
+
+\begin{ther}{Theorem of Lagrange}
+Let $G$ be a finite group, $H \le G$. Then:
+$$\text{ord}(G) = \text{ord}(H) \cdot [G : H]$$
+\end{ther}
+
+\subsection*{Normal subgroups}
+
+\begin{defi}{Normal subgroup}
+Let $G$ be a group, $H \le G$. $H$ is a \textbf{normal subgroup} of $G$ (intuition balanced/symetric subgroup like 0 or 1 to create group division and kernal of homomorphisms), denoted $H \trianglelefteq G$, if:
+$$\forall \gamma \in \text{Inn}(G) : \gamma(H) = H, \quad \text{i.e}, \forall a \in G : aHa^{-1} = H \text{. Ex G=(Z, +) and H=(2Z, +)}.$$
+\end{defi}
+
+\begin{ther}{Normal subgroup criteria}
+Let $G$ be a group, $H \le G$. Then the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+    \item $H \trianglelefteq G$,
+    \item $\forall \gamma \in \text{Inn}(G) : \gamma(H) \subseteq H$,
+    \item $\forall \gamma \in \text{Inn}(G) : H \subseteq \gamma(H)$,
+    \item $\forall a \in G : aH = Ha$.
+\end{enumerate}
+\end{ther}
+\begin{add}
+    Proof exists in KTH Ipad notes.
+\end{add}
+
+\begin{add}
+In this case, $aH = Ha$ is called the \textbf{residue class of $a$ modulo $H$} (left coset to H under a is equal to the right).
+\end{add}
+
+\begin{ther}{Quotient groups}
+Let $G$ be a group, $N \trianglelefteq G$:
+\begin{enumerate}[label=(\alph*)]
+    \item $\forall a,b \in G, \ (aN)(bN) = abN$ (where N is not a siingel element but the whole normal subgroup).
+    \item $G/N={aN \mid a \in G}$ is a group with multiplication as in (a), called the \textbf{factor group} or \textbf{quotient group} of $G$ modulo $N$. Its unit element is $eN = N$. (Inutition: work with N instead of e and you get a group with the same structure as G but with N as the new identity element (N becomes e) and the rest of the elements are the same but with N added to them (aN instead of a, like 1*nr)).
+    \item The \textbf{canonical projection} $\pi : G \to G/N, \ a \mapsto aN$, is a surjective group homomorphism with $\text{ker}(\pi) = N$.
+\end{enumerate}
+\end{ther}
+\begin{add}
+    Proof exists in KTH Ipad notes.
+\end{add}
+
+\begin{ther}{Universal property of $\pi$}
+Let $\varphi : G_1 \to G_2$ be a group homomorphism, and let $N \trianglelefteq G_1$ such that $N \subseteq \text{ker}(\varphi)$. Then there is a unique group homomorphism $\bar{\varphi} : G_1/N \to G_2$, such that $\varphi = \bar{\varphi} \circ \pi$, i.e., the following diagram is commutative:
+
+\begin{center}
+    \includegraphics[width=0.3\textwidth]{Bilder/AA_universal_property.png}
+    \\[0.5em]
+    {\footnotesize The rounded arrow means its commutative, i.e with the same materials we had before ($G_1$, $G_2$)we can take another route (create $G_1/N$ from what we already had) to get the same result. However it doesn't mean it's bijective.}
+\end{center}
+
+Moreover:
+\begin{enumerate}[label=(\alph*)]
+    \item $\text{im}(\varphi) = \text{im}(\bar{\varphi})$,
+    \item $\text{ker}(\bar{\varphi}) = \pi(\text{ker}(\varphi))$,
+    \item $\text{ker}(\varphi) = \pi^{-1}(\text{ker}(\bar{\varphi}))$,
+    \item $\bar{\varphi}\text{ is injective} \iff N = \text{ker}(\varphi)$.
+\end{enumerate}
+\end{ther}
+\begin{aha}
+    This therom is used to work with homomorphism, isomorhisms and qoutents groups. See IPad notes for more intuition and relation between universal property and the two isomorphic theroms. See IPad notes for intuition.
+\end{aha}
+\begin{add}
+    Proof exists in KTH Ipad notes.
+\end{add}
+
+\begin{ther}{Corollary to the universal property}
+If $\varphi : G_1 \to G_2$ is a surjective group homomorphism, then $G_2$ is canonically isomorphic to $G_1/\text{ker}(\varphi)$. 
+\end{ther}
+
+\begin{ther}{First Isomorphism Theorem}
+Let $G$ be a group, $H \le G$, $N \trianglelefteq G$. Then:
+\begin{enumerate}[label=(\alph*)]
+    \item $H \cap N \trianglelefteq H$,
+    \item $HN \le G$,
+    \item $N \trianglelefteq HN$,
+    \item The canonical homomorphism $H / (H \cap N) \to HN / N$ is an isomorphism.
+\end{enumerate}
+\end{ther}
+
+\begin{center}
+    \includegraphics[width=0.3\textwidth]{Bilder/isomorf.png}
+    \\[0.5em]
+    {\footnotesize Works with subgroups and normal groups to simplify difficult group structures. The yellow and pink line are relativly the same and therefor isomorhpic. See ipad for more details.}
+\end{center}
+\begin{add}
+    Proof exists in KTH Ipad notes.
+\end{add}
+
+\begin{ther}{Second Isomorphism Theorem}
+Let $G$ be a group, $N \trianglelefteq G$, $H \le G$, $N \subseteq H$. Then:
+\begin{enumerate}[label=(\alph*)]
+    \item $N \trianglelefteq H$,
+    \item $H/N \trianglelefteq G/N$,
+    \item The canonical homomorphism $(G/N) / (H/N) \to G/H$ is an isomorphism.
+\end{enumerate}
+\end{ther}
+\begin{aha}
+    This is used to work with quotient groups and simplify long structures. See IPad notes for more details.
+\end{aha}
+
+\begin{add}
+    Proof exists in KTH Ipad notes.
+\end{add}
+
+\subsection{Cyclic Groups}
+
+\begin{defi}{Generated subgroups}
+Let $G$ be a group, $M \subseteq G$:
+\begin{enumerate}[label=(\alph*)]
+    \item $\langle M \rangle := \bigcap_{M \subseteq H \le G} H$ is the smallest subgroup of $G$ containing $M$, called the \textbf{subgroup generated by $M$}.
+    \item If $M = \{a\}$, we write $\langle a \rangle$ instead of $\langle \{a\} \rangle$ and call it the \textbf{cyclic group generated by $a$}.
+\end{enumerate}
+\end{defi}
+
+\begin{ther}{Explicit description of generated subgroups}
+Let $G$ be a group, $M \subseteq G$. We are looking for smallest subgroup containing M. Then:
+$$\langle M \rangle = \{e\} \cup \{a_1^{\epsilon_1} a_2^{\epsilon_2} \dots a_n^{\epsilon_n} \mid n \in \mathbb{Z}_{>0}, a_i \in M, \epsilon_i \in \{\pm 1\}\}$$
+\end{ther}
+\begin{aha}
+    To contain $a\in M$ you need $a^n$ because of closure, you also need $a^{-n}$ due to needing inverse, you also need identity element e. Alongside all element's combinations.
+\end{aha}
+
+\begin{add}
+    Proof exists in KTH Ipad notes.
+\end{add}
+
+\begin{add}
+Cyclic groups are abelian (commute) becuase cyclic groups are genereated by a single element a, i.e every element in the group can be writen as a power of a and powers commute.
+\end{add}
+
+\begin{ther}{Classification of Cyclic Groups}
+Let $G$ be a cyclic group:
+\begin{enumerate}[label=(\alph*)]
+    \item $|G| = \infty \implies G \cong \mathbb{Z}$,
+    \item $|G| = m < \infty \implies G \cong \mathbb{Z}/m\mathbb{Z}$.
+\end{enumerate}
+\end{ther}
+
+\begin{add}
+    Two proofs exists in KTH Ipad notes.
+\end{add}
+
+\begin{ther}{Surjective Homomorphisms from Integer Groups}
+Let $G$ be a group. $G$ is cyclic if and only if there exists $\varphi \in \text{Hom}(\mathbb{Z}, G)$ such that $\varphi$ is surjective.
+\end{ther}
+
+\begin{add}
+    Proof exists in KTH Ipad notes.
+\end{add}
+
+\begin{ther}{Subgroups of Integer Groups}
+If $H \le \mathbb{Z}$, then there exists $m \in \mathbb{N}$ such that $H = m\mathbb{Z}$.
+\end{ther}
+
+\begin{add}
+    Proof exists in KTH Ipad notes.
+\end{add}
+
+\begin{ther}{Subgroups of Cyclic Groups}
+Let $G$ be a cyclic group, $H \le G$. Then $H$ is cyclic.
+\end{ther}
+
+\begin{add}
+    Proof exists in KTH Ipad notes.
+\end{add}
+
+\begin{defi}{Element Order}
+Let $G$ be a group, $a \in G$. The \textbf{order (amount of elements) of $a$} is
+$$\text{ord}(a) := \text{ord}(\langle a \rangle) = |\langle a \rangle|$$
+\end{defi}
+
+\begin{add}
+If $m := \text{ord}(a) < \infty$, then $\langle a \rangle \cong \mathbb{Z}/m\mathbb{Z}$. Hence:
+$$\langle a \rangle = \{e, a, a^2, \dots, a^{m-1}\} \quad \text{and} \quad m = \min\{k \ge 1 \mid a^k = e\}.$$
+In other words, the order is the smallest positive integer $m$ such that $a^m = e$, or $\infty$ if no such $m$ exists.
+\end{add}
+
+\begin{ther}{Fermat's Little Theorem 1}
+Let $G$ be a finite group, $a \in G$. Then:
+$$\text{ord}(a) \mid \text{ord}(G) \quad \text{and} \quad a^{\text{ord}(G)} = e.$$
+\end{ther}
+\begin{add}
+    Here | means divides i.e a|b $\leftrightarrow$ b/a=k$\in \mathbb{Z}$. Proof exists in KTH Ipad notes.
+\end{add}
+
+\begin{ther}{Fermat's Little Theorem 2 - Alternative Version}
+Let $p \in \mathbb{Z}$ be a prime, $a \in \mathbb{Z}$. Then:
+$$a^p \equiv a \pmod p, \quad \text{i.e., } p \mid (a^p - a).$$
+\end{ther}
+\begin{add}
+    Proof exists in KTH Ipad notes.
+\end{add}
+
+\begin{ther}{Groups of Prime Order}
+Let $G$ be a finite group such that $\text{ord}(G) = p$, where $p$ is a prime. Then:
+\begin{enumerate}[label=(\alph*)]
+    \item $G \cong \mathbb{Z}/p\mathbb{Z}$,
+    \item For all $a \in G \setminus \{e\}$, $\text{ord}(a) = p$, and $G = \langle a \rangle$.
+\end{enumerate}
+\end{ther}
+\begin{add}
+    Proof exists in KTH Ipad notes.
+\end{add}
+
+\subsection{Group actions}
+basdjfadbfvasuofbvuiasbfjkasbfjöasbfjkö hcuaophf aOHP DIAJO CNAO NAKO CNAKJLÖS
+
+\subsection{Sylow groups}
+basdjfadbfvasuofbvuiasbfjkasbfjöasbfjkö hcuaophf aOHP DIAJO CNAO NAKO CNAKJLÖS
+
+\subsection{Permutation groups}
+basdjfadbfvasuofbvuiasbfjkasbfjöasbfjkö hcuaophf aOHP DIAJO CNAO NAKO CNAKJLÖS
+
+\subsection{Some notation for important groups}
+basdjfadbfvasuofbvuiasbfjkasbfjöasbfjkö hcuaophf aOHP DIAJO CNAO NAKO CNAKJLÖS
+
+\section{Rings}
+\subsection{Rings, subrings \& ideals}
+\subsection{Ring homomorphisms}
+\subsection{Polynomials}
+\subsection{Integral domains}
+\subsection{Primes}
+\subsection{Euclidian domains}
+\subsection{Unique factorization domains}
+\subsection{Modules}
+\subsection{Field extensions}
+\subsection{Algebraic closures}
+\subsection{Splitting fields}
+\subsection{Finite fields}
+\subsection{Overview of types of rings}
+
+\section{Other good math tricks}
+
+Bijectivity and injectivity means that f(x)=f(y) -> x=y
+
+Good website: grouptheroy.se 
+
+
+\section{Kommandon}
+
+\begin{defi}{Vandermondmatris}
+    Här är def 2
+\end{defi}
+
+\begin{ther}{banan satsen}
+    Här är theorom nr 2 med ett \key{nyckelord}
+\end{ther}
+
+\begin{prf}{linjäriseringen}
+Här är proof nr2
+\end{prf}
+
+\begin{add}
+Här är kommentar nr2
+\end{add}
+
+\begin{aha}
+Här är förståelse nr2
+\end{aha}
+
+\end{document}

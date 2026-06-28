@@ -1,0 +1,550 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage{fontspec}
+\setmainfont{OpenDyslexic3-Regular.ttf}[
+    Path = {OpenDyslexic 3 (Beta - Windows, MacOS, Linux TTF)/},
+    BoldFont = OpenDyslexic3-Bold.ttf,
+    ItalicFont = OpenDyslexic3-Regular.ttf,
+    ItalicFeatures = {AutoFakeSlant=0.2},
+    BoldItalicFont = OpenDyslexic3-Bold.ttf,
+    BoldItalicFeatures = {AutoFakeSlant=0.2}
+]
+
+\usepackage{titlesec}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{multicol}
+
+% Smalare marginaler för att förhindra textkollisioner och maximera spaltbredden
+
+\setcounter{secnumdepth}{4} 
+\setcounter{tocdepth}{4}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+\titlespacing*{\subsubsection}{0pt}{2ex plus 0.5ex minus .2ex}{0.5ex plus .1ex}
+
+\input{preamble.sty}
+\geometry{margin=0.3in}
+\input{summary-preamble.sty}
+
+\title{Crash Course in Abstract Algebra MM5020}
+\author{Disa Degerholm}
+\date{\today}
+
+\lhead{MM5020}
+\chead{\textbf{Formula Sheet - AA}}
+\rhead{Disa Degerholm | \today}
+
+% Tillåter radbrytningar i långa matematiska ekvationer över spaltgränser
+\allowdisplaybreaks
+
+\begin{document}
+\makemytitlepage
+
+\begin{multicols*}{2}
+
+\section{Chapter 0}
+
+\subsection{Basics}
+
+\begin{defi}{Set Theory Basics} 
+\begin{itemize}
+    \item $B = \{a \in A \mid \text{conditions on } a\}$.
+    \item Cardinality: $|A|$ (element count).
+    \item Product: $A \times B = \{(a, b) \mid a \in A, \; b \in B\}$.
+\end{itemize}
+\end{defi}
+
+\begin{defi}{Well-Definedness}
+A map $f: A \to B$ is \key{well-defined} if $x = y \implies f(x) = f(y)$.
+\begin{enumerate}
+    \item Assume $x = y$ (different representatives).
+    \item Apply definition to $f(x)$ and $f(y)$.
+    \item Show $f(x) = f(y)$.
+\end{enumerate}
+\end{defi}
+
+\begin{defi}{Image, Preimage, and Fibers}
+Let $f : A \to B$.
+\begin{enumerate}
+    \item $\text{Im}(f) = f(A) = \{b \in B \mid \exists a \in A \text{ s.t. } f(a) = b\}$.
+    \item Preimage: $f^{-1}(C) = \{a \in A \mid f(a) \in C\}$.
+    \item Fiber over $b$: $f^{-1}(\{b\})$.
+\end{enumerate}
+\end{defi}
+
+\begin{ther}{Inverse Invariants, Finite Bijections}
+Let $f : A \to B$.
+\begin{enumerate}
+    \item $f$ injective $\iff \exists$ left inverse.
+    \item $f$ surjective $\iff \exists$ right inverse.
+    \item $f$ bijective $\iff \exists ! \, f^{-1} : B \to A$ s.t. $f \circ f^{-1} = \text{id}_B$, $f^{-1} \circ f = \text{id}_A$.
+    \item If $|A| = |B| < \infty$: \\ $f$ bijective $\iff f$ injective $\iff f$ surjective.
+\end{enumerate}
+\end{ther}
+
+\begin{defi}{Permutations, Restrictions, Extensions}
+\begin{enumerate}
+    \item Permutation: Bijection $f : A \xrightarrow{\cong} A$.
+    \item Restriction: $f\vert_A : A \to C$ for $A \subseteq B, f : B \to C$.
+    \item Extension: $f : B \to C$ s.t. $f\vert_A = g$ for $g : A \to C$.
+\end{enumerate}
+\end{defi}
+
+\begin{defi}{Binary and Equivalence Relations}
+\begin{enumerate}
+    \item Relation: $R \subseteq A \times A$. Write $a \sim b$ if $(a, b) \in R$.
+    \item $\sim$ is an \key{equivalence relation} if:
+    \begin{enumerate}
+        \item \textbf{Reflexivity:} $a \sim a \quad \forall a \in A$.
+        \item \textbf{Symmetry:} $a \sim b \implies b \sim a$.
+        \item \textbf{Transitivity:} $a \sim b \land b \sim c \implies a \sim c$.
+    \end{enumerate}
+    \item Class: $[a] = \{x \in A \mid x \sim a\}$, $x \in [a]$ is a representative.
+\end{enumerate}
+\end{defi}
+
+\begin{defi}{Partition of a Set}
+Collection $\{A_i \mid i \in I\}$ s.t. $A_i \neq \emptyset$ and:
+\begin{enumerate}
+    \item \textbf{Covering:} $A = \bigcup_{i \in I} A_i$.
+    \item \textbf{Disjointness:} $A_i \cap A_j = \emptyset \quad \forall i \neq j$.
+\end{enumerate}
+\end{defi}
+
+\begin{ther}{Equivalence Relations and Partitions}
+Let $A \neq \emptyset$.
+\begin{enumerate}
+    \item Equivalence relation $\sim \implies$ partition via distinct $[a]$.
+    \item Partition $\{A_i\} \implies$ equivalence relation via \\ $a \sim b \iff a, b \in A_i$.
+\end{enumerate}
+\end{ther}
+
+\begin{ex}{Relation \& Parity}
+    \begin{itemize}
+        \item $A = \{1, 2, 3\}$, $R \implies$ "$<$": $\{(1,2), (1,3), (2,3)\}$.
+        \item Parity on $\mathbb{Z}$: $a \sim b \iff a \equiv b \pmod 2$. Class $[2] = 2\mathbb{Z}$.
+    \end{itemize}
+\end{ex}
+
+\subsection{Integers}
+
+\begin{ther}{Properties of the Integers $\mathbb{Z}$}
+\begin{enumerate}
+    \item \textbf{Well-Ordering:} $\emptyset \neq A \subseteq \mathbb{Z}^+ \implies \exists ! \, m \in A$ s.t. $m \leq a \;\forall a \in A$.
+    \item \textbf{Divisibility:} $a \mid b \iff b = ac$ for $c \in \mathbb{Z}$ ($a \neq 0$).
+    \item \textbf{GCD:} $d = (a, b) \implies d \mid a \land d \mid b$. If $e \mid a \land e \mid b \implies e \mid d$. Coprime $\iff (a, b) = 1$.
+    \item \textbf{LCM:} $l = \text{lcm}(a, b) \implies a \mid l \land b \mid l$. If $a \mid m \land b \mid m \implies l \mid m$. Identity: $(a, b) \cdot \text{lcm}(a, b) = |ab|$.
+    \item \textbf{Division Algorithm:} $a = qb + r$ with $0 \leq r < |b|$.
+    \item \textbf{Euclidean Algorithm:} Iterative remainders:
+    $r_{k-2} = q_k r_{k-1} + r_k \implies r_n = (a, b)$.
+    \item \textbf{Bézout's Identity:} $\exists x, y \in \mathbb{Z}$ s.t. $(a, b) = ax + by$.
+    \item \textbf{Primes:} $p \mid ab \implies p \mid a \lor p \mid b$ (Euclid's Lemma).
+    \item \textbf{Fundamental Theorem:} $n = p_1^{\alpha_1} p_2^{\alpha_2} \cdots p_s^{\alpha_s}$ uniquely.
+\end{enumerate}
+\end{ther}
+
+\begin{add}
+\textbf{GCD/LCM via Factorization:} Let $a = \prod p_i^{\alpha_i}, b = \prod p_i^{\beta_i}$.
+$$(a, b) = \prod p_i^{\min(\alpha_i, \beta_i)}, \qquad \text{lcm}(a, b) = \prod p_i^{\max(\alpha_i, \beta_i)}$$
+\end{add}
+
+\begin{defi}{Euler $\varphi$-function}
+$\varphi(n) = |\{a \in \mathbb{Z}^+ \mid a \leq n \land (a, n) = 1\}|$.
+\end{defi}
+
+\begin{ther}{Evaluation of $\varphi(n)$}
+\begin{enumerate}
+    \item $\varphi(p^a) = p^{a-1}(p - 1)$. $\varphi(p) = p - 1$.
+    \item $\varphi(ab) = \varphi(a)\varphi(b)$ if $(a, b) = 1$.
+    \item $\varphi(n) = \prod_{i=1}^s p_i^{\alpha_i-1}(p_i - 1)$.
+\end{enumerate}
+\end{ther}
+
+\subsection{Integers modulo n}
+
+\begin{defi}{Modular Congruence}
+$a \equiv b \pmod n \iff n \mid (b - a)$.
+$$\bar{a} = \{a + kn \mid k \in \mathbb{Z}\} \implies \mathbb{Z}/n\mathbb{Z} = \{\bar{0}, \bar{1}, \dots, \overline{n-1}\}$$
+\end{defi}
+
+\begin{defi}{Modular Arithmetic}
+$$\bar{a} + \bar{b} = \overline{a + b} \qquad \text{and} \qquad \bar{a} \cdot \bar{b} = \overline{ab}$$
+Well-defined: $a_1 \equiv b_1 \land a_2 \equiv b_2 \implies a_1+a_2 \equiv b_1+b_2 \land a_1a_2 \equiv b_1b_2$.
+\end{defi}
+
+\begin{defi}{Group of Units $(\mathbb{Z}/n\mathbb{Z})^\times$}
+$$(\mathbb{Z}/n\mathbb{Z})^\times = \{\bar{a} \in \mathbb{Z}/n\mathbb{Z} \mid (a, n) = 1\}, \qquad |(\mathbb{Z}/n\mathbb{Z})^\times| = \varphi(n)$$
+\end{defi}
+
+\begin{ex}{Inverses and Multiplicative Arithmetic}
+\begin{itemize}
+    \item $(\mathbb{Z}/9\mathbb{Z})^\times = \{\bar{1}, \bar{2}, \bar{4}, \bar{5}, \bar{7}, \bar{8}\}$. Inverses: $\bar{2}^{-1}=\bar{5}, \bar{4}^{-1}=\bar{7}, \bar{8}^{-1}=\bar{8}$.
+    \item In $\mathbb{Z}/60\mathbb{Z}$: $17x + 60y = 1 \implies 17(-7) + 60(2) = 1$. $17^{-1} \equiv -7 \equiv 53 \pmod{60}$.
+\end{itemize}
+\end{ex}
+
+\section{Chapter 1}
+
+\subsection{Binary operations and groups}
+
+\begin{defi}{Binary Operation}
+Map $\star : G \times G \to G$.
+\begin{itemize}
+    \item Associative: $a \star (b \star c) = (a \star b) \star c$.
+    \item Commutative: $a \star b = b \star a \quad \forall a, b \in G$.
+\end{itemize}
+\end{defi}
+
+\begin{defi}{Group}
+Pair $(G, \star)$ satisfying closure and:
+\begin{enumerate}
+    \item Associativity.
+    \item Identity $e$: $a \star e = e \star a = a \quad \forall a \in G$.
+    \item Inverse $a^{-1}$: $a \star a^{-1} = a^{-1} \star a = e$.
+\end{enumerate}
+Abelian $\iff a \star b = b \star a \quad \forall a, b \in G$.
+\end{defi}
+
+\begin{ther}{Properties of Groups}
+\begin{enumerate}
+    \item Identity $e$ and inverses $a^{-1}$ are unique.
+    \item $(a^{-1})^{-1} = a$
+    \item $(a \star b)^{-1} = b^{-1} \star a^{-1}$
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Cancellation Laws}
+$ax = b$ and $ya = b$ have unique solutions.
+$$u = v \quad \text{if } au = av, \qquad \text{and} \qquad u = v \quad \text{if } ub = vb$$
+\end{ther}
+
+\begin{defi}{Order of an Element}
+$|x| = \min \{n \in \mathbb{Z}^+ \mid x^n = 1\}$. If none exists, $|x| = \infty$.
+\end{defi}
+
+\begin{ex}{Orders Compiled}
+\begin{itemize}
+    \item In $(\mathbb{Z}, +)$, all nonzero elements have order $\infty$.
+    \item In $(\mathbb{Z}/9\mathbb{Z}, +)$, $|\bar{6}| = 3$ since $\bar{6}+\bar{6}+\bar{6} = \bar{0}$.
+    \item In $(\mathbb{Z}/7\mathbb{Z})^\times$, $|\bar{3}| = 6$ since $3^6 \equiv 1 \pmod 7$.
+\end{itemize}
+\end{ex}
+
+\subsubsection{Dihedral Groups}
+
+\begin{defi}{Dihedral Group $D_{2n}$}
+Symmetries of a regular $n$-gon ($n \geq 3$). $|D_{2n}| = 2n$.
+$$D_{2n} = \{1, r, r^2, \dots, r^{n-1}, s, sr, sr^2, \dots, sr^{n-1}\}$$
+\end{defi}
+
+\begin{ther}{Calculations in Dihedral Groups}
+\begin{multicols}{2}
+\begin{enumerate}
+    \item $r^n = 1$, $|r| = n$
+    \item $s^2 = 1$, $|s| = 2$
+    \item $s \neq r^i \;\forall i$
+    \item $rs = sr^{-1}$
+    \item $r^i s = sr^{-i}$
+\end{enumerate}
+\end{multicols}
+\end{ther}
+
+\begin{defi}{Presentations}
+$G = \langle S \mid R_1, \dots, R_m \rangle$ where $S$ generates $G$ and $R_i$ are algebraic relations.
+$$D_{2n} = \langle r, s \mid r^n = s^2 = 1, \; rs = sr^{-1} \rangle$$
+\end{defi}
+
+\subsubsection{Symmetric Groups}
+
+\begin{defi}{Symmetric Group $S_\Omega$}
+$S_\Omega = \{\sigma : \Omega \xrightarrow{\cong} \Omega\}$ under composition. $|S_n| = n!$.
+\end{defi}
+
+\begin{ex}{Decomposition \& Inversion}
+$\sigma \in S_{13} \implies \sigma = (1 \; 12 \; 8 \; 10 \; 4)(2 \; 13)(3)(5 \; 11 \; 7)(6 \; 9)$.
+$$\sigma^{-1} = (4 \; 10 \; 8 \; 12 \; 1)(13 \; 2)(7 \; 11 \; 5)(9 \; 6)$$
+Composition (Right-to-Left): $(1 \; 2 \; 3) \circ (1 \; 2)(3 \; 4) = (1 \; 3 \; 4)$.
+\end{ex}
+
+\begin{ther}{Rules of Permutations}
+\begin{enumerate}
+    \item Disjoint cycles commute.
+    \item If $\sigma$ consists of disjoint cycles of length $n$, then $|\sigma| = n$.
+\end{enumerate}
+\end{ther}
+
+\subsubsection{Matrix And Quaternion Groups}
+
+\begin{defi}{General Linear Group $GL_n(F)$}
+$GL_n(F) = \{A \in M_{n \times n}(F) \mid \det(A) \neq 0\}$.
+\\ If $|F|=q$, the system satisfies:
+$$|GL_n(F)| = \prod_{i=0}^{n-1} (q^n - q^i)$$
+\end{defi}
+
+\begin{defi}{Quaternion Group $Q_8$}
+$Q_8 = \{\pm 1, \pm i, \pm j, \pm k\}$, $|Q_8|=8$.
+\\ Rules: $i^2=j^2=k^2=-1$, $ij=k, jk=i, ki=j$.
+\end{defi}
+
+\subsection{Homomorphisms and Isomorphisms}
+
+\begin{defi}{Morphisms}
+\begin{itemize}
+    \item Homomorphism: $\varphi(x \star y) = \varphi(x) \diamond \varphi(y)$.
+    \item Isomorphism: Homomorphism + Bijection ($G \cong H$).
+\end{itemize}
+\end{defi}
+
+\begin{ther}{Basic Invariants}
+\begin{enumerate}
+    \item $\varphi(1_G) = 1_H$ and $\varphi(x^{-1}) = \varphi(x)^{-1}$.
+    \item Isomorphism preserves cardinality, commutativity, and element orders.
+    \item $\varphi$ surjective $\land$ $G$ abelian $\implies H$ abelian.
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Classification of Order 6}
+Every group of order 6 is isomorphic to either $S_3$ (non-abelian) or $\mathbb{Z}/6\mathbb{Z}$ (abelian).
+Thus $D_6 \cong S_3 \cong GL_2(\mathbb{F}_2)$.
+\end{ther}
+
+\begin{ther}{Presentation Mapping Criteria}
+If $G = \langle s_1, \dots, s_m \mid \mathcal{R} \rangle$ and elements $r_i \in H$ satisfy relations $\mathcal{R}$, then $\exists ! \text{ homomorphism } \varphi: G \to H$ mapping $s_i \mapsto r_i$.
+\end{ther}
+
+\subsection{Group Actions}
+
+\begin{defi}{Group Action}
+Map $G \times A \to A$ s.t. $1 \cdot a = a$ and $g_1 \cdot (g_2 \cdot a) = (g_1g_2) \cdot a$.
+Permutation representation is the homomorphism $\varphi : G \to S_A$.
+\end{defi}
+
+\begin{defi}{Kernel and Faithfulness}
+\begin{itemize}
+    \item $\text{ker}(\varphi) = \{g \in G \mid g \cdot a = a \quad \forall a \in A\}$.
+    \item Faithful $\iff \text{ker}(\varphi) = \{1\}$ ($\varphi$ is injective).
+\end{itemize}
+\end{defi}
+
+\begin{ex}{Canonical Action Examples Compiled}
+\begin{enumerate}
+    \item Left Regular Action: $G$ acts on $G$ via $g \cdot a = ga$. Faithful.
+    \item Symmetric Action: $S_A$ acts on $A$ via $\sigma \cdot a = \sigma(a)$.
+    \item Dihedral Vertex Action: $D_{2n}$ acts faithfully on vertices $\{1, \dots, n\}$.
+\end{enumerate}
+\end{ex}
+
+\section{Chapter 2}
+
+\subsection{Subgroups}
+
+\begin{defi}{Subgroup}
+$H \leq G \iff H \neq \emptyset \land \forall x,y \in H \implies xy \in H \land x^{-1} \in H$.
+\end{defi}
+
+\begin{ther}{The Subgroup Criterion}
+$$H \leq G \iff H \neq \emptyset \land \forall x,y \in H \implies xy^{-1} \in H$$
+Finite case: If $|H| < \infty$, then $H \leq G \iff H \neq \emptyset \land H$ is closed under multiplication.
+\end{ther}
+
+\subsection{Centralizers, Normalizers, and Centers}
+
+\begin{defi}{Structural Subgroups}
+\begin{itemize}
+    \item Centralizer: $C_G(A) = \{g \in G \mid ga = ag \quad \forall a \in A\}$.
+    \item Normalizer: $N_G(A) = \{g \in G \mid gAg^{-1} = A\}$.
+    \item Center: $Z(G) = \{g \in G \mid gx = xg \quad \forall x \in G\} = C_G(G)$.
+\end{itemize}
+Inclusion rule: $Z(G) \leq C_G(A) \leq N_G(A) \leq G$.
+\end{defi}
+
+\begin{ex}{Local Subgroup Computations}
+\begin{itemize}
+    \item In $D_8$: $C_{D_8}(r) = \langle r \rangle$, $N_{D_8}(\langle r \rangle) = D_8$, $Z(D_8) = \{1, r^2\}$.
+    \item In $S_3$ with $A = \{1, (1 \; 2)\}$: $C_{S_3}(A) = N_{S_3}(A) = A$, $Z(S_3) = 1$.
+\end{itemize}
+\end{ex}
+
+\begin{defi}{Action Specifics}
+Stabilizer of $s$: $G_s = \{g \in G \mid g \cdot s = s\}$.
+Kernel of action: $\text{ker} = \{g \in G \mid g \cdot s = s \;\forall s \in S\}$.
+\end{defi}
+
+\begin{ther}{Derivations via Conjugation Actions}
+\begin{enumerate}
+    \item Conjugation on $\mathcal{P}(G) \implies G_A = N_G(A)$.
+    \item Conjugation on $A$ by $N_G(A) \implies \text{ker} = C_G(A)$.
+    \item Conjugation on $G$ by $G \implies \text{ker} = Z(G)$.
+\end{enumerate}
+\end{ther}
+
+\subsection{Cyclic groups and subgroups}
+
+\begin{defi}{Cyclic Group}
+$H = \langle x \rangle = \{x^n \mid n \in \mathbb{Z}\}$ (multiplicative)
+or $\{nx \mid n \in \mathbb{Z}\}$ (additive).
+\end{defi}
+
+\begin{ther}{Orders of Powers and Generators}
+Let $|x| = n < \infty$.
+\begin{enumerate}
+    \item $|x^a| = \frac{n}{(n, a)}$. If $a \mid n \implies |x^a| = \frac{n}{a}$.
+    \item $\langle x \rangle = \langle x^a \rangle \iff (a, n) = 1$. Total generators $= \varphi(n)$.
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Fundamental Ther Cyclic Groups}
+Every subgroup of a cyclic group is cyclic.
+\\ If $| \langle x \rangle | = n < \infty$, then for each positive divisor $a \mid n$, there exists a \key{unique} subgroup of order $a$, generated by $x^{n/a}$.
+\end{ther}
+
+\begin{ex}{Subgroups of $\mathbb{Z}/12\mathbb{Z}$}
+\begin{itemize}
+    \item Order 12: $\langle \bar{1} \rangle = \langle \bar{5} \rangle = \langle \bar{7} \rangle = \langle \overline{11} \rangle$
+    \item Order 6: $\langle \bar{2} \rangle = \langle \overline{10} \rangle$, \quad Order 4: $\langle \bar{3} \rangle = \langle \bar{9} \rangle$
+    \item Order 3: $\langle \bar{4} \rangle = \langle \bar{8} \rangle$, \quad Order 2: $\langle \bar{6} \rangle$
+\end{itemize}
+Inclusion: $\langle \bar{a} \rangle \leq \langle \bar{b} \rangle \iff \gcd(b, 12) \mid \gcd(a, 12)$.
+\end{ex}
+
+\subsection{Subgroups generated by subsets}
+
+\begin{defi}{Subgroup Constructions}
+\begin{itemize}
+    \item Intersection Top-Down: $\langle A \rangle = \bigcap_{A \subseteq H, H \leq G} H$.
+    \item Words Bottom-Up: $\langle A \rangle = \{ a_1^{\epsilon_1} \cdots a_n^{\epsilon_n} \mid a_i \in A, \epsilon_i = \pm 1 \}$.
+\end{itemize}
+\end{defi}
+
+\begin{add}
+\textbf{Reduced Forms:}
+\begin{itemize}
+    \item Canonical Word: $\langle A \rangle = \{ a_1^{\alpha_1} \cdots a_n^{\alpha_n} \mid a_i \neq a_{i+1}, \alpha_i \in \mathbb{Z} \}$.
+    \item Abelian Bound: If $G$ is abelian, $|\langle a_1, \dots, a_k \rangle| \leq |a_1| \cdots |a_k|$.
+\end{itemize}
+\end{add}
+
+\begin{ex}{Generation Edge Cases}
+\begin{itemize}
+    \item $D_8 = \langle s, rs \rangle$, generated by two elements of order 2.
+    \item $S_n = \langle (1 \; 2), (1 \; 2 \; \dots \; n) \rangle$, order is $n!$.
+    \item In $GL_2(\mathbb{R})$, $a = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, b = \begin{pmatrix} 0 & 2 \\ 1/2 & 0 \end{pmatrix} \implies |ab| = \infty$.
+\end{itemize}
+\end{ex}
+
+\section{Quotient Groups and Homomorphisms}
+
+\subsection{Definitions And Examples}
+
+\begin{defi}{Fibers and Quotients}
+Let $\varphi : G \to H$ be a homomorphism.
+\\ Fiber over $a$: $X_a = \varphi^{-1}(a) = \{g \in G \mid \varphi(g) = a\}$.
+$$\text{Quotient group construction rule: } X_a X_b = X_{ab}$$
+\end{defi}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Bilder/yes.png}
+    \caption{The fibers of a homomorphism $\varphi$ partitioning $G$ over $H$.}
+\end{figure}
+
+\begin{ther}{Fibers as Cosets}
+Let $K = \ker\varphi$. Every fiber $X$ above $a$ is a coset:
+$$X = uK = Ku \qquad \forall u \in X$$
+Left coset: $gN = \{gn \mid n \in N\}$, Right coset: $Ng = \{ng \mid n \in N\}$.
+\end{ther}
+
+\begin{ther}{Well-Defined Coset Operation}
+$(uK) \circ (vK) = (uv)K$ is well-defined on $G/K$.
+\\ Bar Notation: $\bar{u} \cdot \bar{v} = \overline{uv}$ where $\bar{u} = uK$.
+\end{ther}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Bilder/yes3.png}
+    \caption{Coset multiplication in $G/K$.}
+\end{figure}
+
+\begin{ex}{Quotient Profiles Compiled}
+\begin{enumerate}
+    \item Modulo Projection: $\mathbb{Z}/n\mathbb{Z} \cong Z_n$.
+    \item Boundary Maps: $G/1 \cong G$ and $G/G \cong \{1\}$.
+    \item Linear Projection: $\varphi(x,y)=x \implies \ker\varphi = y\text{-axis}$.
+    \\ Fibers are vertical lines $\overline{(a,0)} = (a,0) + y\text{-axis}$.
+    \item Non-Abelian $Q_8 \to V_4$: $\ker\varphi = \{\pm 1\}$. Cosets: $E=\{\pm 1\}, A=\{\pm i\}, B=\{\pm j\}, C=\{\pm k\}$.
+\end{enumerate}
+\end{ex}
+
+\subsection{Normality}
+
+\begin{defi}{Normal Subgroup}
+$$N \triangleleft G \iff gNg^{-1} = N \quad \forall g \in G$$
+\end{defi}
+
+\begin{ther}{Equivalences of Normality}
+$N \triangleleft G \iff N_G(N) = G \iff gN = Ng \;\forall g \in G \iff gNg^{-1} \subseteq N \;\forall g \in G$.
+\end{ther}
+
+\begin{ther}{Normality via Kernels}
+$N \triangleleft G \iff N$ is the kernel of some homomorphism.
+\end{ther}
+
+\begin{ex}{Quotient Computations}
+\begin{itemize}
+    \item If $G$ is abelian $\implies N \triangleleft G \;\forall N \leq G$.
+    \item Center: $N \leq Z(G) \implies N \triangleleft G$.
+    \item $D_8/Z(D_8) = \{1Z, rZ, sZ, rsZ\} \cong V_4$ (Klein 4-group).
+\end{itemize}
+\end{ex}
+
+\subsection{Cosets And Lagrange's Theorem}
+
+\begin{ther}{Lagrange's Theorem}
+If $G$ is a finite group and $H \leq G \implies |H|$ divides $|G|$.
+$$\text{Index: } |G : H| = \frac{|G|}{|H|} = \text{number of left cosets}$$
+\end{ther}
+
+\begin{ther}{Element Consequences}
+\begin{enumerate}
+    \item $|x| \ \big| \ |G| \implies x^{|G|} = 1 \quad \forall x \in G$.
+    \item $|G| = p$ (prime) $\implies G$ is cyclic $\implies G \cong Z_p$.
+\end{enumerate}
+\end{ther}
+
+\begin{ex}{Index and Converses}
+\begin{itemize}
+    \item Subgroups of Index 2: $|G : H| = 2 \implies H \triangleleft G$.
+    \item Cauchy's Theorem: $p \ \big| \ |G| \implies \exists x \in G$ s.t. $|x| = p$.
+    \item Sylow's Theorem: $|G| = p^\alpha m \implies \exists H \le G$ s.t. $|H| = p^\alpha$.
+\end{itemize}
+\end{ex}
+
+\begin{ther}{Subgroup Products $HK$}
+Let $HK = \{hk \mid h \in H, k \in K\}$.
+\begin{enumerate}
+    \item $|HK| = \frac{|H||K|}{|H \cap K|}$.
+    \item $HK \leq G \iff HK = KH$.
+    \item $H \leq N_G(K) \lor K \triangleleft G \implies HK \leq G$.
+\end{enumerate}
+\end{ther}
+
+\section{English math}
+\begin{multicols}{2}
+\begin{itemize}
+    \item Adjacent = närliggande
+    \item Edge = linje mellan två hörn
+    \item Vertex = hörn / corner
+    \item Verticies = flera hörn
+    \item Face = hörn/sida av objekt
+    \item Cardinality = antal element
+    \item canonical = standardval / naturligt val
+    \item Lattice = gitter, nästling
+    \item Involution = sin egen invers (t.ex. reflektion)
+    \item Endow = ärva / tillskriva
+    \item sufficient = tillräcklig
+\end{itemize}
+\end{multicols}
+
+\end{multicols*}
+\end{document}

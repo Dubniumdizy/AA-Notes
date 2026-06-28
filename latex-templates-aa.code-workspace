@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../typst-notes"
+		}
+	],
+	"settings": {
+		"python-envs.defaultEnvManager": "ms-python.python:venv",
+		"latex-workshop.view.pdf.viewer": "tab",
+		"latex-workshop.view.pdf.invertMode.enabled": false
+	}
+}

@@ -1,0 +1,1534 @@
+\documentclass[a4paper]{article}
+
+\usepackage{fontspec}
+
+\setmainfont{OpenDyslexic3-Regular.ttf}[
+    Path = {OpenDyslexic 3 (Beta - Windows, MacOS, Linux TTF)/},
+    BoldFont = OpenDyslexic3-Bold.ttf,
+    ItalicFont = OpenDyslexic3-Regular.ttf,
+    ItalicFeatures = {AutoFakeSlant=0.2},
+    BoldItalicFont = OpenDyslexic3-Bold.ttf,
+    BoldItalicFeatures = {AutoFakeSlant=0.2}
+]
+
+\usepackage{titlesec}
+
+\setcounter{secnumdepth}{4} 
+\setcounter{tocdepth}{4}
+\titleformat{\subsubsection}
+{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+\titlespacing*{\subsubsection}
+{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+
+\input{preamble.sty}
+\input{summary-preamble.sty}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+
+\title{Crash Course in Abstract Algebra MM5020}
+\author{Disa Degerholm}
+\date{\today}
+
+\lhead{MM5020}
+\chead{\textbf{Formula Sheet - AA}}
+\rhead{Disa Degerholm | \today}
+
+\begin{document}
+\makemytitlepage
+
+\section{Chapter 0}
+
+\subsection{Basics}
+
+\begin{defi}{Well-Definedness}
+A map $f: A \to B$ is \key{well-defined} if inputs with different names but equal value match to the same unique output state:
+$$x = y \implies f(x) = f(y)$$
+To prove a rule is well-defined:
+\begin{enumerate}
+    \item Assume two different representations are equal: $x = y$.
+    \item Evaluate the outputs $f(x)$ and $f(y)$ using the rule definition.
+    \item Show that outputs are completely identical: $f(x) = f(y)$.
+\end{enumerate}
+\end{defi}
+
+\begin{defi}{Image, Preimage, and Fibers}
+Let $f : A \to B$ be a mapping function.
+\begin{enumerate}
+    \item \textbf{Image:} $f(A) = \{b \in B \mid \exists a \in A \text{ s.t. } f(a) = b\}$ (all reachable target points).
+    \item \textbf{Preimage:} $f^{-1}(C) = \{a \in A \mid f(a) \in C\}$ (the source items that map into area $C$).
+    \item \textbf{Fiber over $b$:} $f^{-1}(\{b\}) = \{a \in A \mid f(a) = b\}$ (the full vertical slice of items hitting item $b$).
+\end{enumerate}
+\end{defi}
+
+\begin{ther}{Inverse Invariants and Finite Bijections}
+Let $f : A \to B$:
+\begin{enumerate}
+    \item $f$ injective ($1$-to-$1$) $\iff \exists$ left inverse map $g$ s.t. $g \circ f = \text{id}_A$.
+    \item $f$ surjective (onto) $\iff \exists$ right inverse map $h$ s.t. $f \circ h = \text{id}_B$.
+    \item $f$ bijective ($1$-to-$1$ $\land$ onto) $\iff \exists! \, f^{-1} : B \to A$ s.t. $f \circ f^{-1} = \text{id}_B \land f^{-1} \circ f = \text{id}_A$.
+    \item If $|A| = |B| < \infty \implies$ ($f$ bijective $\iff f$ injective $\iff f$ surjective).
+\end{enumerate}
+\end{ther}
+
+\begin{defi}{Permutations, Restrictions, and Extensions}
+Let $A \subseteq B$:
+\begin{enumerate}
+    \item \textbf{Permutation:} A perfect internal rearranging bijection $f : A \xrightarrow{\cong} A$.
+    \item \textbf{Restriction:} $f\vert_A : A \to C$ where we shrink the input domain of $f: B \to C$ down to $A$.
+    \item \textbf{Extension:} $f : B \to C$ where we grow the domain of $g: A \to C$ up to $B$ s.t. $f\vert_A = g$.
+\end{enumerate}
+\end{defi}
+
+\begin{defi}{Binary Relations and Equivalence Relations}
+Let $A \neq \emptyset$:
+\begin{enumerate}
+    \item \textbf{Binary Relation:} $R \subseteq A \times A$. We write $a \sim b \iff (a, b) \in R$.
+    \item $\sim$ is an \key{equivalence relation} (a rule generalizing structural equality) $\iff$:
+    \begin{enumerate}
+        \item \textbf{Reflexivity:} $a \sim a \quad \forall a \in A$ (everything links to itself).
+        \item \textbf{Symmetry:} $a \sim b \implies b \sim a \quad \forall a, b \in A$ (two-way connection link).
+        \item \textbf{Transitivity:} $a \sim b \land b \sim c \implies a \sim c \quad \forall a, b, c \in A$ (daisy-chain links).
+    \end{enumerate}
+    \item \textbf{Equivalence class:} $[a] = \{x \in A \mid x \sim a\}$ (the isolated cell or cluster of elements linked to $a$). $x \in [a]$ is a representative name tag.
+\end{enumerate}
+\end{defi}
+
+\begin{defi}{Partition of a Set}
+Slicing a set $A$ into non-overlapping nonempty cells $\{A_i \mid i \in I\}$ s.t.:
+\begin{enumerate}
+    \item \textbf{Covering:} $A = \bigcup_{i \in I} A_i$.
+    \item \textbf{Disjointness:} $A_i \cap A_j = \emptyset \quad \forall i \neq j$.
+\end{enumerate}
+\end{defi}
+
+\begin{ther}{Equivalence Relations and Partitions}
+Let $A \neq \emptyset$:
+\begin{enumerate}
+    \item Equivalence relation $\sim \implies$ partitions $A$ into disjoint class cells $[a]$.
+    \item Partition $\{A_i\} \implies$ defines equivalence via ($a \sim b \iff a, b \in A_i$ in same cell).
+\end{enumerate}
+\end{ther}
+
+\subsection{Integers}
+
+\begin{ther}{Fundamental Properties of the Integers $\mathbb{Z}$}
+\begin{enumerate}
+    \item \textbf{Well-Ordering:} $\emptyset \neq A \subseteq \mathbb{Z}^+ \implies \exists! \, m \in A$ s.t. $m \leq a \;\forall a \in A$ (every positive set has a lowest floor floorboard).
+    \item \textbf{Divisibility:} $a \mid b \iff b = ac$ for some $c \in \mathbb{Z}$ ($a \neq 0$).
+    \item \textbf{GCD:} $d = \gcd(a, b) \implies d \mid a \land d \mid b$. If $e \mid a \land e \mid b \implies e \mid d$. Relatively prime $\iff \gcd(a, b) = 1$.
+    \item \textbf{LCM:} $l = \text{lcm}(a, b) \implies a \mid l \land b \mid l$. If $a \mid m \land b \mid m \implies l \mid m$. \\ \textbf{Product link:} $\gcd(a, b) \cdot \text{lcm}(a, b) = |ab|$. a/b+c/d uses LCM.
+    \item \textbf{Division Algorithm:} $a = qb + r$ uniquely, where $0 \leq r < |b|$.
+    \item \textbf{Euclidean Algorithm:} Iterative remainder scaling to compute $\gcd(a, b)$:
+    $$r_{k-2} = q_k r_{k-1} + r_k \implies \text{last nonzero remainder } r_n = \gcd(a, b)$$
+    \item \textbf{Bézout's Identity:} For $a, b\in Z$ and $a^2+b^2\neq 0$ then $\exists x, y \in \mathbb{Z}$ s.t. $\gcd(a, b) = ax + by$.
+    \item \textbf{Primes:} $p > 1$ with positive divisors $\{1, p\}$. \\ \textbf{Euclid's Lemma:} $p$ prime $\land \; p \mid ab \implies p \mid a \lor p \mid b$.
+    \item \textbf{Fundamental Theorem:} Unique unique factorization factorization paths: 
+    $$n = \prod_{i=1}^s p_i^{\alpha_i} = p_1^{\alpha_1} p_2^{\alpha_2} \cdots p_s^{\alpha_s} \qquad (p_1 < p_2 < \dots < p_s)$$
+\end{enumerate}
+\end{ther}
+
+\begin{add}
+\textbf{GCD/LCM via Primes:} Let $a = \prod p_i^{\alpha_i}$ and $b = \prod p_i^{\beta_i}$:
+$$\gcd(a, b) = \prod p_i^{\min(\alpha_i, \beta_i)} \qquad \text{and} \qquad \text{lcm}(a, b) = \prod p_i^{\max(\alpha_i, \beta_i)}$$
+\end{add}
+
+\begin{defi}{Euler $\varphi$-function}
+$\varphi(n) = |\{a \in \mathbb{Z}^+ \mid a \leq n \land \gcd(a, n) = 1\}|$ (counts total numbers coprime to $n$).
+\end{defi}
+
+\begin{ther}{Properties and Evaluation of $\varphi(n)$}
+\begin{enumerate}
+    \item \textbf{Prime Powers:} $\varphi(p^a) = p^a - p^{a-1} = p^{a-1}(p - 1)$. Special case a=a yields $\varphi(p) = p - 1$.
+    \item \textbf{Multiplicativity:} $\varphi(ab) = \varphi(a)\varphi(b) \iff \gcd(a, b) = 1$.
+    \item \textbf{General Formula:} $n = p_1^{\alpha_1} \cdots p_s^{\alpha_s} \implies \varphi(n) = \prod_{i=1}^s p_i^{\alpha_i-1}(p_i - 1)$.
+\end{enumerate}
+\end{ther}
+
+\subsection{Integers modulo n}
+
+\begin{defi}{Modular Congruence and $\mathbb{Z}/n\mathbb{Z}$}
+Fix $n \in \mathbb{Z}^+$. Equivalence link on $\mathbb{Z}$:
+$$a \equiv b \pmod n \iff n \mid (b - a)$$
+Congruence class / Residue cell bucket:
+$$\bar{a} = [a] = \{a + kn \mid k \in \mathbb{Z}\} = \{a, a \pm n, a \pm 2n, \dots\}$$
+Modulo grid set: $\mathbb{Z}/n\mathbb{Z} = \{\bar{0}, \bar{1}, \dots, \overline{n-1}\}$. Reducing $a$ mod $n$ maps $a \mapsto r \in [0, n-1]$.
+\end{defi}
+
+\begin{defi}{Modular Arithmetic in $\mathbb{Z}/n\mathbb{Z}$}
+$$\bar{a} + \bar{b} = \overline{a + b} \qquad \text{and} \qquad \bar{a} \cdot \bar{b} = \overline{ab}$$
+\end{defi}
+
+\begin{add}
+\textbf{Quotient Analogy:} Operations work identically on the entire class independent of representative choice, analogous to fraction equivalence in $\mathbb{Q}$ (e.g., $\frac{1}{2} = \frac{2}{4}$).
+\end{add}
+
+\begin{add}
+\textbf{Coprimality of Classes:} $\gcd(a, n) = 1 \implies \gcd(a + kn, n) = 1 \;\forall k \in \mathbb{Z}$ (coprimality is invariant for the entire class cell).
+\end{add}
+
+\begin{defi}{The Group of Units $(\mathbb{Z}/n\mathbb{Z})^\times$}
+Multiplicative subgroup of classes coprime to $n$:
+$$(\mathbb{Z}/n\mathbb{Z})^\times = \{\bar{a} \in \mathbb{Z}/n\mathbb{Z} \mid \gcd(a, n) = 1\} \implies |(\mathbb{Z}/n\mathbb{Z})^\times| = \varphi(n)$$
+\end{defi}
+
+\begin{ther}{Computing Multiplicative Inverses via Bézout's Identity}
+$\gcd(a, n) = 1 \implies ax + ny = 1 \implies ax \equiv 1 \pmod n \implies \bar{a}^{-1} = \bar{x}$ in $(\mathbb{Z}/n\mathbb{Z})^\times$.
+\end{ther}
+
+\section{Chapter 1}
+
+\subsection{Binary operations and groups}
+
+\begin{defi}{Binary Operation}
+A map $\star : G \times G \to G$, where we denote $\star(a,b)$ as $a \star b$.
+\begin{itemize}
+    \item \textbf{Associative:} $a \star (b \star c) = (a \star b) \star c \quad \forall a,b,c \in G$ (grouping numbers differently doesn't change the final result).
+    \item \textbf{Commutative:} $a \star b = b \star a \quad \forall a,b \in G$ (order of elements does not matter, like $2+3 = 3+2$).
+\end{itemize}
+\end{defi}
+
+\begin{defi}{Group}
+An ordered pair $(G, \star)$ closed under a binary operation $\star$ satisfying:
+\begin{enumerate}
+    \item \textbf{Associative:} $(a \star b) \star c = a \star (b \star c) \quad \forall a, b, c \in G$.
+    \item \textbf{Unit element (Identity):} $\exists ! \, e \in G$ s.t. $a \star e = e \star a = a \quad \forall a \in G$ (a "do-nothing" element, like adding $0$ or multiplying by $1$).
+    \item \textbf{Inverse:} $\forall a \in G, \; \exists ! \, a^{-1} \in G$ s.t. $a \star a^{-1} = a^{-1} \star a = e$ (an element that "undoes" $a$).
+\end{enumerate}
+\key{Abelian Group:} Commutative condition holds $\iff a \star b = b \star a \quad \forall a, b \in G$.
+\end{defi}
+
+\begin{ther}{Properties of Groups}
+Let $(G, \star)$ be a group:
+\begin{enumerate}
+    \item Identity $e$ is strictly unique.
+    \item $\forall a \in G$, its inverse $a^{-1}$ is strictly unique.
+    \item $(a^{-1})^{-1} = a \quad \forall a \in G$ (undoing an undo gets you back to the start).
+    \item $(a \star b)^{-1} = b^{-1} \star a^{-1}$ (socks-and-shoes rule: to undo putting on socks then shoes, you must take off shoes first).
+    \item $a_1 \star a_2 \star \dots \star a_n$ value is independent of bracketing (\textit{generalized associative law}).
+\end{enumerate}
+\end{ther}
+
+\begin{add}
+Operation often written as $\circ$ or omitted: $aa\dots a = a^n$ where $a^0=1$.
+\end{add}
+
+\begin{ther}{Cancellation Laws}
+Let $a, b \in G$. Equations $ax = b$ and $ya = b$ have unique solutions for $x, y \in G$. 
+\begin{enumerate}
+    \item \textbf{Left Cancellation:} $au = av \implies u = v$.
+    \item \textbf{Right Cancellation:} $ub = vb \implies u = v$.
+\end{enumerate}
+\begin{add}
+To verify a unique identity or inverse, left-side or right-side check is sufficient due to cancellation laws.
+\end{add}
+\end{ther}
+
+\begin{defi}{Order of an Element}
+The \textit{order} of $x \in G$ is $|x| = \min \{n \in \mathbb{Z}^+ \mid x^n = 1\}$ (how many times you operate an element with itself to reach the identity). If no such $n$ exists $\implies |x| = \infty$.
+\end{defi}
+
+\begin{add}
+Note: $|x|$ denotes absolute value for numbers, cardinality for sets, and period/order for group elements.
+\end{add}
+
+\begin{defi}{Multiplication Table / Group Table}
+For finite $G = \{g_1, g_2, \dots, g_n\}$ with $g_1 = 1$, the table is an $n \times n$ grid where row $i$, column $j$ entry is $g_i g_j$ (like a times-table grid for the group).
+\end{defi}
+
+\subsubsection{Dihedral Groups}
+
+\begin{defi}{Symmetry}
+Symmetries of a regular $n$-gon ($n \geq 3$), denoted $D_{2n}$, track vertex shifts uniquely via permutations $\sigma$ of $\{1, 2, \dots, n\}$ (rigid motions mapping an item onto itself).
+\end{defi}
+
+\begin{ther}{Calculations in Dihedral Groups}
+\begin{enumerate}
+    \item Rotations: $\{1, r, r^2, \dots, r^{n-1}\}$ are distinct $\land \; r^n = 1 \implies |r| = n$.
+    \item Reflections: $|s| = 2 \quad \forall$.
+    \item $s \neq r^i : \forall i$ (reflections turn the polygon over: rotations keep it on the table).
+    \item Distinct elements setup: $sr^i \neq sr^j \;\forall i \neq j \implies$
+    $$D_{2n} = \{1, r, r^2, \dots, r^{n-1}, s, sr, sr^2, \dots, sr^{n-1}\}$$
+    Unique canonical forms: $s^k r^i$ for $k \in \{0, 1\}$ and $0 \leq i \le n - 1$.
+    \item Reflection-rotation flip: $rs = sr^{-1} \implies r \land s$ do not commute.
+    \item Generalized flip rule: $r^i s = sr^{-i} \quad \forall 0 \leq i \leq n$.
+\end{enumerate}
+\end{ther}
+
+\begin{defi}{Generators, Relations \And Presentations}
+\begin{itemize}
+    \item \textbf{Generators:} $S \subseteq G \implies \forall g \in G$ is a finite product of elements in $S \cup S^{-1}$ (the building blocks of the group). Denoted $G = \langle S \rangle$.
+    \item \textbf{Relations:} Equations satisfied by generators, $R_i = 1$.
+    \item \textbf{Presentation:} $G = \langle S \mid R_1, R_2, \dots, R_m \rangle$ entirely specifies group structure via its rules $R_i$.
+\end{itemize}
+\end{defi}
+
+\subsubsection{Symmetric Groups}
+
+\begin{defi}{Symmetric Group $S_\Omega$}
+The group of all shuffling mappings on a set $\Omega$:
+$$S_\Omega = \{\sigma : \Omega \xrightarrow{\cong} \Omega\} \quad \text{under function composition } \circ$$
+\end{defi}
+
+\begin{ther}{Order and Cycle Decomposition of $S_n$}
+\begin{enumerate}
+    \item \textbf{Order:} $|S_n| = n!$ (total ways to rearrange $n$ distinct objects, meaning they commute).
+    \item \textbf{Cycle Decomposition:} $\forall \sigma \in S_n$ splits uniquely into disjoint cycles.
+    \item \textbf{Abelian boundary:} $S_n$ is non-abelian $\forall n \geq 3$.
+\end{enumerate}
+\end{ther}
+
+\begin{add}
+Singletons $(x)$ mean $\sigma(x)=x$ (fixed items) and are conventionally omitted.
+\end{add}
+
+\begin{defi}{Length of a Cycle \And Disjoint Cycles}
+A cycle containing $t$ items is a \textit{$t$-cycle}. Two cycles are \textit{disjoint} if they share no tracking elements. Disjoint elements allow uniform representation across $S_{m \geq n}$.
+\end{defi}
+
+\begin{ther}{Inverses and Composition in $S_n$}
+\begin{enumerate}
+    \item \textbf{Inverses:} $\sigma^{-1}$ is obtained by reversing the item order inside each individual cycle of $\sigma$. 
+    \item \textbf{Composition Direction:} Evaluated strictly \textbf{right to left} following step-by-step element tracking maps: $(\sigma \circ \tau)(x) = \sigma(\tau(x))$.
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Commutativity of Disjoint Cycles}
+If $\sigma, \tau$ share no items in common $\implies \sigma \circ \tau = \tau \circ \sigma$ (independent rearrangements can happen in any order).
+\end{ther}
+
+\begin{ther}{Order of a Permutation with Equal Cycle Lengths}
+If $\sigma \in S_m$ breaks down into disjoint cycles all having length $n \implies |\sigma| = n$, meaning:
+$$\sigma^n = \text{id}$$
+\end{ther}
+
+\subsubsection{Matrix Groups}
+
+\begin{defi}{Field and $F^\times$}
+A structure $(F, +, \cdot)$ where algebra rules match ordinary numbers:
+\begin{enumerate}
+    \item $(F, +)$ is an abelian group with identity $0$.
+    \item $(F \setminus \{0\}, \cdot)$ is an abelian group with identity $1$, denoted $F^\times$.
+    \item \textbf{Distributivity:} $a \cdot (b + c) = ab + ac \quad \forall a, b, c \in F$.
+\end{enumerate}
+\end{defi}
+
+\begin{defi}{General Linear Group $GL_n(F)$}
+The group of all grid-transformations that don't flatten the space to zero:
+$$GL_n(F) = \{A \in M_{n \times n}(F) \mid \det(A) \neq 0\}$$
+\end{defi}
+
+\begin{ther}{Orders of Finite Fields and $GL_n(F)$}
+Let $F$ be a finite field.
+\begin{enumerate}
+    \item Size bound: $|F| = q = p^m$ ($p$ prime, $m \in \mathbb{Z}^+$).
+    \item Total matrix invertible states count:
+    $$|GL_n(F)| = \prod_{i=0}^{n-1} (q^n - q^i) = (q^n - 1)(q^n - q) \cdots (q^n - q^{n-1})$$
+\end{enumerate}
+\end{ther}
+
+\subsubsection{The Quaternion Group}
+
+\begin{defi}{Quaternion Group $Q_8$}
+A 3D rotational analogue non-abelian system of size $|Q_8| = 8$:
+$$Q_8 = \{\pm 1, \pm i, \pm j, \pm k\}$$
+Rules:
+\begin{enumerate}
+    \item $1 \cdot a = a \cdot 1 = a \quad \forall a \in Q_8$.
+    \item $(-1)^2 = 1 \land (-1)a = a(-1) = -a \quad \forall a \in Q_8$.
+    \item Square boundaries: $i^2 = j^2 = k^2 = -1$.
+    \item Cross products (clock rule): 
+    \begin{align*}
+        ij And= k, And jk And= i, And ki And= j \\
+        ji And= -k, And kj And= -i, And ik And= -j
+    \end{align*}
+\end{enumerate}
+\end{defi}
+
+\subsection{Homomorphisms and Isomorphisms}
+
+\begin{defi}{Homomorphism and Isomorphism}
+Let $(G, \star)$ and $(H, \diamond)$ be structural groups.
+\begin{enumerate}
+    \item Map $\varphi : G \to H$ is a \key{homomorphism} if it respects operations: $\varphi(x \star y) = \varphi(x) \diamond \varphi(y)$ (perfect transformation translating tracking paths consistently).
+    \item Map $\varphi$ is an \key{isomorphism} ($\cong$) if it is a structural homomorphism and a perfect $1$-to-$1$ match (bijection). $G \cong H \implies$ identical groups wearing different names.
+\end{enumerate}
+\end{defi}
+
+\begin{ther}{Invariance of Abelian Property under Morphisms}
+Let $\varphi: G \to H$ be a homomorphism:
+\begin{enumerate}
+    \item $G \cong H \implies (G \text{ abelian} \iff H \text{ abelian})$.
+    \item $\varphi(G)=H \text{ (surjective)} \land G \text{ abelian} \implies H \text{ abelian}$.
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Group Isomorphism Properties}
+\begin{enumerate}
+    \item $\cong$ defines a valid equivalence relation on any collection of groups.
+    \item $|\Delta| = |\Omega| \implies S_\Delta \cong S_\Omega$.
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Basic Properties of Homomorphisms}
+Every group homomorphism $\varphi : G \to H$ satisfies:
+\begin{enumerate}
+    \item $\varphi(1_G) = 1_H$
+    \item $\varphi(x^{-1}) = \varphi(x)^{-1}$
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Finite Symmetric Group Isomorphisms}
+$S_\Delta \cong S_\Omega \iff |\Delta| = |\Omega|$.
+\end{ther}
+
+\begin{ther}{Classification of Groups of Order 6}
+Every group of order 6 falls into exactly one of two categories:
+\begin{enumerate}
+    \item \textbf{Non-abelian case:} $G \cong S_3 \cong D_6 \cong GL_2(\mathbb{F}_2)$.
+    \item \textbf{Abelian case:} $G \cong \mathbb{Z}/6\mathbb{Z}$.
+\end{enumerate}
+\end{ther}
+
+\begin{defi}{Isomorphism with cyclic gorups}
+A group $G$ is isomorphic to the \textbf{Cyclic Group of Order $n$} ($C_n$) if and only if it contains an element of order $n$:
+\[
+G \cong C_n \iff \exists x \in G \text{ s.t. } |x| = n
+\]
+\end{defi}
+
+\begin{defi}{Isomorphisms with elementary abelian p-groups}
+A group $G$ is isomorphic to the \textbf{Elementary Abelian $p$-group of rank $k$} ($V_{p^k}$) if and only if its total order is $p^k$ and every non-identity element has an order of $p$:
+\[
+G \cong (\mathbb{Z}/p\mathbb{Z})^k \iff |G| = p^k \ \wedge \ \forall x \in G \setminus \{e\}, \ |x| = p
+\]
+where $p$ is a prime number. For $p=2, k=2$, this specifies the Klein Four-Group ($V_4$).
+\end{defi}
+
+\begin{ther}{Invariants under Isomorphism}
+$\varphi : G \xrightarrow{\cong} H \implies$ structural preservation properties match:
+\begin{enumerate}
+    \item Size invariant: $|G| = |H|$.
+    \item Commutativity matches.
+    \item Orders match: $|x| = |\varphi(x)|$.
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Isomorphism Criteria via Presentations}
+Let group G have generators with relations s.t $G = \langle s_1, \dots, s_m \mid \mathcal{R} \rangle$ have size $|G|=n$. If target maps them to $r_i \in H$, where H is another Group, that also satisfy relations $\mathcal{R}$ under assignment $s_i \mapsto r_i$:
+\begin{enumerate}
+    \item $\exists ! \text{ homomorphism } \varphi : G \to H$ mapping $\varphi(s_i) = r_i$.
+    \item If all generators $r_i$ reaches the entire group H, i.e $\langle r_1, \dots, r_m \rangle = H \implies \varphi$ is onto (surjective).
+    \item If $\varphi \text{ is onto } \land \; |H| = n \implies G \cong H$ (finite).
+\end{enumerate}
+\end{ther}
+
+\subsection{Group Actions}
+
+\begin{defi}{Group Action}
+A tracking map $G \times A \to A$ (elements of group $G$ move or rearrange points on a board $A$ dynamically), satisfying:
+\begin{enumerate}
+    \item \textbf{Compatibility:} $g_1 \cdot (g_2 \cdot a) = (g_1 g_2) \cdot a \quad \forall g_1, g_2 \in G, \; a \in A$.
+    \item \textbf{Identity:} $1 \cdot a = a \quad \forall a \in A$.
+\end{enumerate}
+\end{defi}
+
+\begin{ther}{Permutation Representation of an Action}
+Let $G$ act on $A$. Each $g \in G$ induces a map $\sigma_g(a) = g \cdot a$:
+\begin{enumerate}
+    \item \textbf{Permutation Property:} $\sigma_g \in S_A \quad \forall g \in G$.
+    \item \textbf{Permutation Representation:} Map $\varphi : G \to S_A$ defined by $\varphi(g) = \sigma_g$ is a valid group homomorphism.
+\end{enumerate}
+\end{ther}
+
+\begin{defi}{Faithful Actions and Kernels}
+ Let $G$ act on $A$ with structural representation $\varphi : G \to S_A$ (where phi is a homomorphism).
+\begin{enumerate}
+    \item \textbf{Kernel:} Subgroup of elements that cause zero motion:
+    $$\text{ker}(\varphi) = \{g \in G \mid g \cdot a = a \quad \forall a \in A\}$$
+    \item \textbf{Faithful Action:} Different group elements always cause different moves $\iff \text{ker}(\varphi) = \{1\}$ ($\varphi$ is injective).
+\end{enumerate}
+\end{defi}
+
+\section{Chapter 2}
+
+\subsection{Subgroups}
+
+\begin{add} 
+Methods to decode structure:
+\begin{enumerate}
+    \item \textbf{Sub-structures:} Subsets satisfying identical axioms ($H \leq G$, subrings, subspaces).
+    \item \textbf{Quotients:} Homomorphic maps onto smaller targets ($G \to G/N$).
+\end{enumerate}
+\end{add}
+
+\begin{defi}{Subgroup}
+$H \subseteq G$ is a \key{subgroup} ($H \leq G$) $\iff H \neq \emptyset \land \forall x, y \in H \implies xy \in H \land x^{-1} \in H$. I.e closure and inverse (identity and associativity comes for free due to the parent group and a subset also having the same properties).
+\end{defi}
+
+\begin{add}
+Operation restriction $\implies 1_G = 1_H \in H \land (x)_H^{-1} = (x)_G^{-1}$.
+\end{add}
+
+\begin{ther}{The Subgroup Criterion}
+$H \leq G \iff H \neq \emptyset \land (\forall x, y \in H \implies xy^{-1} \in H)$. \\
+\textbf{Finite Case Constraint:} If $|H| < \infty$, then $H \leq G \iff H \neq \emptyset \land (\forall x, y \in H \implies xy \in H)$.
+\end{ther}
+
+\begin{add}
+$|H| < \infty \land x \in H \implies x^a = x^b \; (b > a) \implies x^{b-a} = 1 \in H$. Let $n = b-a \implies |x| = n \implies x^{-1} = x^{n-1} \in H$.
+\end{add}
+
+\subsection{Centralizers, normalizers, stabilizers, kernals}
+
+\begin{defi}{Centralizer of $A$ in $G$}
+Let $\emptyset \neq A \subseteq G$. The \key{centralizer of $A$ in $G$} is some elements in G must commute with every single element in A individually:
+$$C_G(A) = \{g \in G \mid gag^{-1} = a \quad \forall a \in A\} = \{g \in G \mid ga = ag \quad \forall a \in A\}$$
+If $A = \{a\}$ (\key{singleton}) $\implies C_G(a)$. Note $a^n \in C_G(a) \quad \forall n \in \mathbb{Z}$.
+\end{defi}
+
+\begin{defi}{Center of $G$}
+The \key{center of $G$} is all elements in G that commute with the the entire gorup G:
+$$Z(G) = \{g \in G \mid gx = xg \quad \forall x \in G\}$$
+\end{defi}
+
+\begin{add}
+\textbf{Structural Note:} Specialized case: $Z(G) = C_G(G) \implies Z(G) \leq G$.
+\end{add}
+
+\begin{defi}{Normalizer of $A$ in $G$}
+Let $\emptyset \neq A \subseteq G$ and conjugate set $gAg^{-1} = \{gag^{-1} \mid a \in A\}$. The \key{normalizer of $A$ in $G$} is that elements don't need to commute with each individual element in A. Instead, they commute with the set A as a whole, which means they can scramble (permute) the elements inside A:
+$$N_G(A) = \{g \in G \mid gAg^{-1} = A\}$$
+\end{defi}
+
+\begin{ther}{Normalizer Subgroup Property}
+$\emptyset \neq A \subseteq G \implies N_G(A) \leq G$.
+\end{ther}
+
+\begin{add}
+\textbf{Centralizer vs. Normalizer Inclusion:}
+$C_G(A) \leq N_G(A)$
+\end{add}
+
+\begin{defi}{Stabilizer and Kernel of an Action}
+Let $G$ act on $S$.
+\begin{enumerate}
+    \item Stabilizer of $s \in S$: $G_s = \{g \in G \mid g \cdot s = s\}$.
+    \item Kernel of action: $\text{ker} = \{g \in G \mid g \cdot s = s \quad \forall s \in S\}$.
+\end{enumerate}
+\end{defi}
+
+\begin{ther}{Stabilizer and Kernel Subgroup Property}
+If $G$ acts on $S \implies G_s \leq G \quad \forall s \in S \land \text{ker} \leq G$.
+\end{ther}
+
+\begin{ther}{Structural Derivations via Actions}
+Let $\mathcal{P}(G)$ be the power set of $G$ (all possible subsets).
+\begin{enumerate}
+    \item \textbf{The Normalizer as a Stabilizer:} Conjugation action $G \times \mathcal{P}(G) \to \mathcal{P}(G)$ via $g \cdot B = gBg^{-1}$:
+    $$N_G(A) = G_A = \{g \in G \mid gAg^{-1} = A\} \implies N_G(A) \leq G$$
+
+    \item \textbf{The Centralizer as an Action Kernel:} Define a new action $N_G(A) \times A \to A$ via $g \cdot a = gag^{-1}$:
+    $$\text{ker} = \{g \in N_G(A) \mid gag^{-1} = a \quad \forall a \in A\} = C_G(A) \implies C_G(A) \leq N_G(A) \leq G$$
+
+    \item \textbf{The Center as a Global Kernel:} Conjugation action $G \times G \to G$ via $g \cdot x = gxg^{-1}$:
+    $$\text{ker} = \{g \in G \mid gxg^{-1} = x \quad \forall x \in G\} = Z(G) \implies Z(G) \leq G$$
+\end{enumerate}
+\end{ther}
+
+\subsection{Cyclic groups and subgroups}
+
+\begin{defi}{Cyclic Group}
+$H$ is \key{cyclic} if generated by one element $x \in H$.
+\begin{itemize}
+    \item \textbf{Multiplicative:} $H = \langle x \rangle = \{x^n \mid n \in \mathbb{Z}\}$.
+    \item \textbf{Additive:} $H = \langle x \rangle = \{nx \mid n \in \mathbb{Z}\}$.
+\end{itemize}
+$x$ is a \key{generator} of $H$.
+\end{defi}
+
+\begin{add}
+\textbf{Basic Properties of Cyclic Groups:}
+\begin{enumerate}
+    \item \textbf{Multiple Generators:} $\langle x \rangle = \langle x^{-1} \rangle$.
+    \item \textbf{Commutativity:} Cyclic groups are abelian: $x^a x^b = x^{a+b} = x^b x^a$.
+    \item \textbf{Elements vs Exponents:} $\langle x \rangle$ contains structural group elements (mod n), not exponents. Distinct exponents can yield identical elements (e.g., in $\langle i \rangle \subseteq \mathbb{C}^\times$, $|i|=4 \implies i^1 = i^5 = i^9$).
+\end{enumerate}
+\end{add}
+
+Up to isomorphism, a cyclic group of finite order $n$ is unique ($\mathbb{Z}/n\mathbb{Z}$), and an infinite cyclic group is unique ($\mathbb{Z}$).
+
+\begin{ther}{Subgroups of Cyclic Groups}
+Let $H = \langle x \rangle$.
+\begin{enumerate}
+    \item $K \leq H \implies K$ is cyclic. $K = \{1\}$ or $K = \langle x^d \rangle$ where $d = \min\{m \in \mathbb{Z}^+ \mid x^m \in K\}$.
+    \item If $|H| = n < \infty \land K \leq H \implies K = \langle x^d \rangle$ where $d \mid n \land |K| = \frac{n}{d}$.
+\end{enumerate}
+\end{ther}
+
+\begin{defi}{Maximal subgorup}
+A subgroup $M$ of a group $G$ is called a \textbf{Maximal Subgroup} if $M \neq G$ and the only subgroups containing $M$ are $M$ and $G$ themselves:
+\[
+M < G \ \wedge \ (\forall K \leq G, \ M \leq K \leq G \implies K = M \ \vee \ K = G)
+\]
+\end{defi}
+
+\begin{ther}{Subgroup Inclusion Criteria for Cyclic Groups} Let $G = \langle x \rangle$ be a finite cyclic group. The subgroup $\langle x^k \rangle$ is contained within the subgroup $\langle x^a \rangle$ if and only if $a$ divides $k$ in $\mathbb{Z}$:
+\[
+\langle x^k \rangle \leq \langle x^a \rangle \iff a \mid k
+\]
+\end{ther}
+
+\begin{add}
+$H \cong Z_n \cong \mathbb{Z}/n\mathbb{Z}$ if $|H|=n$, and $H \cong \mathbb{Z}$ if $|H|=\infty$.
+\end{add}
+
+\begin{ther}{Orders of Powers of Generators}
+Let $x\in G$ and $a \in \mathbb{Z} \setminus \{0\}$.
+\begin{enumerate}
+    \item $|x| = \infty \implies |x^a| = \infty$.
+    \item $|x| = n < \infty \implies |x^a| = \frac{n}{\gcd(n, a)}$.
+    \item $a \mid n \implies |x^a| = \frac{n}{a}$.
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Powers of Cycles application} 
+    Let $\sigma$ be a cycle of length $m$ in the symmetric group $S_n$. For any integer $k$, the permutation $\sigma^k$ is a product of $\gcd(m, k)$ disjoint cycles, each of which has length:
+\[
+\frac{m}{\gcd(m, k)}
+\]
+\end{ther}
+
+\begin{ther}{Generators of Cyclic Groups}
+Let $H = \langle x \rangle$.
+\begin{enumerate}
+    \item $|x| = \infty \implies H = \langle x^a \rangle \iff a = \pm 1$.
+    \item $|x| = n < \infty \implies H = \langle x^a \rangle \iff \gcd(a, n) = 1$. Total generators $= \varphi(n)$.
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Subgroup Structure of Cyclic Groups}
+Let $H = \langle x \rangle$.
+\begin{enumerate}
+    \item $K \leq H \implies K = \langle x^d \rangle$ where $d = \min\{m \in \mathbb{Z}^+ \mid x^m \in K\}$ or $K=\{1\}$.
+    \item $|H| = \infty \text{and if a and b are non negative and } a \neq b \implies \langle x^a \rangle \neq \langle x^b \rangle$ for $a, b \geq 0$. $\langle x^m \rangle = \langle x^{|m|} \rangle \implies$ bijection between nontrivial subgroups and $\mathbb{Z}^+$, namely betweem k that genereates $<x^k>$ and $kZ$.
+    \item $|H| = n < \infty \implies \forall a \mid n$, $\exists ! \text{subgroup of each divisor a } \, K \leq H$ s.t. $|K| = a$, where $K = \langle x^{n/a} \rangle$. If one tries to divise by m, where m isn't a divisor of n then $\langle x^m \rangle = \langle x^{\gcd(n, m)} \rangle \implies$ bijection between subgroups and divisors of $n$.
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Closure under containment}
+Let $G$ be a group, and let $X\leq G$. If an element $a$ belongs to $X$, then the cyclic subgroup generated by $a$ is a subgroup of $X$, that is:
+$$a \in X \implies \langle a \rangle \le X$$
+\end{ther}
+
+\begin{defi}{Cyclic Group of Order 4} 
+($C_4$) is a group generated by a single element of order 4:
+\[
+C_4 = \langle x \mid x^4 = 1 \rangle = \{1, x, x^2, x^3\}
+\]
+where $\exists x \in C_4$ such that $|x| = 4$.
+\end{defi}
+
+\begin{defi}{Klein Four-Group} 
+($V_4$) is the smallest non-cyclic group, structurally equivalent to the direct product $C_2 \times C_2$:
+\[
+V_4 = \langle a, b \mid a^2 = 1, b^2 = 1, ab = ba \rangle = \{1, a, b, ab\}
+\]
+where every non-identity element satisfies $x^2 = 1$.
+\end{defi}
+
+\begin{ther}{Classification of Groups of Order 4} 
+Any group $G$ with order $|G| = 4$ is isomorphic to either the cyclic group $C_4$ or the Klein four-group $V_4$, otherwise it is not a group of order 4 (including cyclic).
+\end{ther}
+
+\subsection{Subgroups genereated by subsets of a group}
+
+\begin{ther}{Intersection of Subgroups}
+If $\mathcal{A} \neq \emptyset \land H \leq G \text{; following is also a subgroup of G }\forall H \in \mathcal{A} \implies \bigcap_{H \in \mathcal{A}} H \leq G$.
+\end{ther}
+
+\begin{defi}{Subgroup Generated by a Subset}
+Let $A \subseteq G$. The \key{subgroup generated by $A$} is:
+$$\langle A \rangle = \bigcap_{\substack{A \subseteq H \\ H \leq G}} H$$
+$\langle A \rangle \leq G$ is the unique minimal subgroup containing $A \implies A \subseteq K \leq G \implies \langle A \rangle \leq K$.
+\end{defi}
+
+\begin{aha}
+\textbf{The Top-Down vs. Bottom-Up Approach:}
+\begin{itemize}
+    \item \textbf{Top-Down:} $\bigcap H$ proves existence and uniqueness of the minimal subgroup.
+    \item \textbf{Bottom-Up:} Constructive characterization defining elements explicitly via words.
+\end{itemize}
+\end{aha}
+
+\begin{defi}{The Set of Words $\bar{A}$}
+Let $A \subseteq G$. The set of \key{words} $\bar{A}$ is:
+$$\bar{A} = \{ a_1^{\epsilon_1} a_2^{\epsilon_2} \cdots a_n^{\epsilon_n} \mid n \in \mathbb{Z}_{\geq 0}, \; a_i \in A, \; \epsilon_i = \pm 1 \}$$
+Convention: $A = \emptyset \implies \bar{A} = \{1\}$.
+\end{defi}
+
+\begin{ther}{Constructive Characterization of $\langle A \rangle$}
+$$\bar{A} = \langle A \rangle$$
+\end{ther}
+
+\begin{add}
+\textbf{Simplification and Special Cases:}
+By simplifying $\bar{A}$ $\implies$ reduced word form:
+$$\langle A \rangle = \{ a_1^{\alpha_1} a_2^{\alpha_2} \cdots a_n^{\alpha_n} \mid a_i \in A, \; \alpha_i \in \mathbb{Z}, \; a_i \neq a_{i+1}, \; n \in \mathbb{Z}^+ \}$$
+\begin{itemize}
+    \item \textbf{Abelian Case:} $G$ abelian $\land$ $A = \{a_1, \dots, a_k\} \implies \langle A \rangle = \{ a_1^{\alpha_1} \cdots a_k^{\alpha_k} \mid \alpha_i \in \mathbb{Z} \}$.
+    \item \textbf{Finite Abelian Bound:} $G$ abelian $\land \; |a_i| = d_i < \infty \implies 0 \leq \alpha_i < d_i$: $|\langle A \rangle| \leq d_1 d_2 \cdots d_k$
+    \item \textbf{Non-Abelian Case:} Complex structural expansion; cannot collect bases cleanly.
+\end{itemize}
+\end{add}
+
+\begin{add}
+\textbf{Add element y to cycle <x>:}
+\begin{itemize}
+    \item \textbf{Centralizer Extension:} $y \in C_G(x) \implies \langle x, y \rangle$ is abelian $\implies |\langle x, y \rangle| \leq |x||y|$.
+    \item \textbf{Normalizer Extension:} $y \in N_G(\langle x \rangle) \implies$ preserves cycle layout but might permute and not be abelian therfor.
+\end{itemize}
+\end{add}
+
+\section{Chapter 3}
+\subsection{Quotient Groups and Homomorphisms}
+
+\begin{defi}{Fibers of a Homomorphism}
+Let $\varphi : G \to H$ be a homomorphism. The \key{fiber} over $a \in \text{Im}(\varphi) \subseteq H$ is:
+$$X_a = \varphi^{-1}(a) = \{g \in G \mid \varphi(g) = a\}$$
+\end{defi}
+
+\begin{aha}
+\textbf{Visualizing the Partition:}
+Fibers partition the domain $G$ into disjoint blocks, each projecting under $\varphi$ to a single target point in $H$.
+\end{aha}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Bilder/yes.png}
+    \label{fig:homomorphism_fibers}
+\end{figure}
+
+\begin{ther}{Fiber Multiplication and Quotient Structure}
+Target operations induce a valid group structure on the set of fibers. Let $X_a, X_b$ be fibers over $a, b \in H$:
+$$X_a X_b = X_{ab}$$
+Group properties are inherited from $H$:
+\begin{enumerate}
+    \item \textbf{Associativity:} $(X_a X_b) X_c = X_{(ab)c} = X_{a(bc)} = X_a (X_b X_c)$.
+    \item \textbf{Identity:} Identity fiber is $X_{1_H} = \varphi^{-1}(1_H)$.
+    \item \textbf{Inverses:} $(X_a)^{-1} = X_{a^{-1}} = \varphi^{-1}(a^{-1})$.
+\end{enumerate}
+This group of fibers is the \key{quotient group} of $G$, and $(G/\ker\varphi) \cong \text{Im}(\varphi) \leq H$.
+\end{ther}
+
+\begin{defi}{Kernel of a Homomorphism}
+The \key{kernel of $\varphi$} is the fiber mapping to the codomain identity $1_H$:
+$$\ker \varphi = \{g \in G \mid \varphi(g) = 1\} = \varphi^{-1}(1_H)$$
+\end{defi}
+
+\begin{ther}{Basic Properties of Homomorphisms}
+Let $\varphi : G \to H$ be a homomorphism:
+\begin{enumerate}
+    \item $\varphi(1_G) = 1_H$
+    \item $\varphi(g^{-1}) = \varphi(g)^{-1}$
+    \item $\varphi(g^n) = \varphi(g)^n$
+    \item $\ker \varphi \leq G$
+    \item $\text{Im}(\varphi) \leq H$
+\end{enumerate}
+\end{ther}
+
+\begin{defi}{Quotient Group $G/K$}
+Let $K = \ker \varphi$. The \key{quotient group} $G/K$ consists of the fibers of $\varphi$, under multiplication:
+$$X Y = \varphi^{-1}(ab) \qquad \text{where } X=\varphi^{-1}(a), \; Y=\varphi^{-1}(b)$$
+\end{defi}
+
+\begin{add}
+\textbf{Algebraic Structural Notes:}
+\begin{itemize}
+    \item Identity element $1_{G/K} = K$.
+    \item Elements are translates (cosets) of $K$, collapsing $K$ to the identity via equivalence mod $K$.
+    \item Direct construction: $a \in X, b \in Y \implies XY = \text{unique fiber containing } ab$.
+\end{itemize}
+\end{add}
+
+\begin{ther}{Fibers as Cosets}
+Let $K = \ker \varphi$ and fiber $X = \varphi^{-1}(a)$. For any fixed $u \in X$:
+$$X = uK = Ku = \{uk \mid k \in K\}$$
+\end{ther}
+
+\begin{defi}{Left and Right Cosets}
+Let $N \leq G$ and $g \in G$:
+\begin{itemize}
+    \item Left coset: $gN = \{gn \mid n \in N\}$, \qquad Right coset: $Ng = \{ng \mid n \in N\}$.
+\end{itemize}
+$x \in gN$ acts as a \key{representative} for that coset.
+\end{defi}
+
+\begin{aha}
+    It is like a shifted copy of the subset.
+\end{aha}
+
+\begin{ther}{Cosets contains representative}
+Let $H\leq G$. $\forall g \in G$, the coset $Hg$ contains its representative element $g$. That is, since $1 \in H$, it follows that $1 \cdot g = g \in Hg$.
+\end{ther}
+
+\begin{ther}{Generators of cosets}
+Let $H\leq G$ and let $x, y \in G$. If $x \in yH$, then the left cosets generated by $x$ and $y$ are identical, i.e., $xH = yH$.
+\end{ther}
+
+\begin{ther}{Well-Defined Quotient Operation via Cosets}
+Let $K = \ker \varphi$. The set of left cosets (set of fibers) $G/K$ forms a group (similar to Im) under:
+$$(uK) \circ (vK) = (uv)K$$
+Well-defined: $u_1 \in uK \land v_1 \in vK \implies u_1v_1 \in (uv)K \implies u_1v_1K = uvK$.
+\end{ther}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Bilder/yes3.png}
+    \caption{Coset multiplication in $G/K$ computed via independent representative points $u \in X$ and $v \in Y$ mapping to $ab \in H$.}
+    \label{fig:coset_multiplication}
+\end{figure}
+
+\begin{add}
+\textbf{Bar Notation for Quotient Elements:}
+Coset unification: $\bar{u} = uK \implies \bar{G} = G/K$ with operation:
+$$\bar{u} \cdot \bar{v} = \overline{uv}$$
+\end{add}
+
+\begin{add}
+\textbf{The Well-Definedness Condition for Arbitrary Subgroups:}
+Coset space multiplication $(uN)(vN) = (uv)N$ fails for arbitrary $N \leq G$ due to representative dependency. A group structure forms $\iff N$ is the kernel of a homomorphism, which uniquely characterizes normal subgroups.
+\end{add}
+
+\begin{ther}{Coset Partition Property}
+Two elements u and v land in the exact same shifted neighborhood (coset) if and only if the "distance" or relative step between them lives inside the base subgroup N. Left cosets of $N \leq G$ partition $G$, satisfying:
+$$uN = vN \iff v^{-1}u \in N$$
+\end{ther}
+
+\begin{ther}{Normality and Well-Defined Coset Multiplication}
+Let $N \leq G$: then $(uN)(vN) = (uv)N$ is well-defined $\iff gng^{-1} \in N \quad \forall g \in G, \; n \in N$. can only multiply shifted neighborhoods (cosets) cleanly if the base subgroup N is normal. Well-definedness endows $G/N$ with a group structure where $1_{G/N} = 1N \land (gN)^{-1} = g^{-1}N$.
+\end{ther}
+
+\begin{defi}{Normal Subgroup}
+A subgroup $N \leq G$ is \textbf{normal} in $G$ (denoted $N \triangleleft G$) if:
+\[
+gNg^{-1} \subseteq N \quad \forall g \in G
+\]
+Equivalently, this structural containment means that conjugating any element of the subgroup by any element of the parent group forces the result to remain invariant within the subgroup.
+\end{defi}
+
+\begin{ther}{Equivalences of Normality}
+Let $N \leq G$. The following are equivalent:
+\begin{enumerate}
+    \item $N \triangleleft G$
+    \item $N_G(N) = G$
+    \item $gN = Ng \quad \forall g \in G$
+    \item $(uN)(vN) = (uv)N$ is well-defined
+    \item $gNg^{-1} \subseteq N \quad \forall g \in G$
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Normality via Kernels}
+$N \triangleleft G \iff N = \ker \varphi$ for some homomorphism $\varphi$.
+\end{ther}
+
+\subsubsection{Cosets and Lagrange's Therom}
+
+\begin{defi}{Index of a Subgroup and Lagranges Therom}
+For any subgroup $H \leq G$, the number of left cosets (${index}$) of $H$ in $G$, denoted by $|G : H|$. For finite groups, $|G : H| = \frac{|G|}{|H|}$, i.e the order of H divides G perfectly.
+\end{defi}
+
+\begin{ther}{Tower Rule / Transitivity of Index} 
+Let $G$ be a finite group, and let $H$ and $K$ be subgroups of $G$ such that $H \leq K \leq G$. Then the index of $H$ in $G$ satisfies the multiplicative relation:
+\[
+[G : H] = [G : K][K : H]
+\]
+\end{ther}
+
+\begin{ther}{Orders of Elements and Prime Groups}
+This states that the total size of a group strictly controls the behavior of its individual elements and completely forces the structure of the group if its size is a prime number.
+\begin{enumerate}
+    \item For any $x \in G$, $|x| \ \Big| \ |G|$. Consequently, $x^{|G|} = 1$ for all $x \in G$.
+    \item If $|G| = p$ (where $p$ is prime), then $G$ is cyclic $\implies G \cong Z_p$.
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Fermat's Little Theorem}
+Let $p$ be a prime number. For any integer $a$ such that $p \nmid a$:
+\[
+a^{p-1} \equiv 1 \pmod p
+\]
+Alternatively, for any integer $a$:
+\[
+a^p \equiv a \pmod p
+\]
+\end{ther}
+
+\begin{ther}{Euler's Theorem} 
+Let $n$ be a positive integer. For any integer $a$ such that $\gcd(a, n) = 1$:
+\[
+a^{\varphi(n)} \equiv 1 \pmod n
+\]
+where $\varphi(n)$ denotes Euler's totient function.
+\end{ther}
+
+\begin{ther}{Inverses to Lagrange's Theorem}
+\begin{enumerate}
+    \item \textbf{Cauchy's Theorem:} Lagrange says if an element has order p, then p must divide |G|. Cauchy reverses this only for prime numbers: if a prime p divides the total group size, you are guaranteed to find a localized cyclic loop of exactly that prime length. If $G$ is a finite group and $p \ \Big| \ |G|$ ($p$ prime), then $G$ contains an element of order $p$.
+    \item \textbf{Sylow's Theorem:} Sylow's Theorem takes Cauchy's prime concept and scales it up to the absolute maximum possible power of that prime ($p^a$) that divides the group size. If $G$ is a finite group of order $p^\alpha m$ where $p \nmid m$ ($p$ prime), then $G$ has a subgroup of order $p^\alpha$.
+\end{enumerate}
+\end{ther}
+
+\begin{defi}{Subgroup Product Set $HK$}
+For subgroups $H, K \leq G$, the product set is $HK = \{hk \mid h \in H, \; k \in K\}$.
+\end{defi}
+
+\begin{ther}{Cardinality and Subgroup Criteria for $HK$}
+\begin{enumerate}
+    \item If $H$ and $K$ are finite subgroups of a group, then:
+    $$|HK| = \frac{|H||K|}{|H \cap K|}$$
+    \item $HK \leq G$ if and only if $HK = KH$.
+    \item If $H, K \leq G$ and $H \leq N_G(K)$ (i.e., $H$ normalizes $K$), then $HK \leq G$. In particular, if $K \triangleleft G$, then $HK \leq G$ for any $H \leq G$.
+\end{enumerate}
+\end{ther}
+
+\subsection{Isomorphism Theorems}
+
+\begin{ther}{The First Isomorphism Theorem}
+Let $\varphi: G \to H$ be a group homomorphism. Then:
+$$\ker \varphi \trianglelefteq G \qquad \text{and} \qquad G/\ker \varphi \cong \varphi(G)$$
+\end{ther}
+
+\begin{aha}
+    Is used to link together homomorhisms with qoutient groups to use whichever is simpler.
+\end{aha}
+
+\begin{add}
+\textbf{Core Injective Link:}
+\begin{enumerate}
+    \item $\varphi \text{ is injective} \iff \ker \varphi = \{1\}$.
+    \item Index-image identity: $|G : \ker \varphi| = |\varphi(G)|$.
+\end{enumerate}
+\end{add}
+
+\begin{ther}{The Second (Diamond) Isomorphism Theorem}
+Let $A, B \leq G$ and $A \leq N_G(B)$ ($A$ normalizes $B$, keeping it safe). Then:
+$$B \triangleleft AB, \qquad A \cap B \triangleleft A, \qquad AB \leq G$$
+$$\text{Quotient Shapes Match (Diamond Rule):} \quad AB/B \cong A/(A \cap B)$$
+\end{ther}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.25\textwidth]{Bilder/pic.png}
+    \caption{Diamond subgroup lattice configuration.}
+\end{figure}
+
+\begin{aha}
+    Compares products with simpler intersections of subgroups.
+\end{aha}
+
+\begin{ther}{The Third Isomorphism Theorem}
+Let $H, K \triangleleft G$ with $H \leq K$ (nested normal buckets). Then:
+$$K/H \triangleleft G/H \qquad \text{and} \qquad (G/H)/(K/H) \cong G/K$$
+$$\text{Bar Notation (Fraction Cancel Rule):} \quad \bar{G}/\bar{K} \cong G/K \quad \text{where } \bar{G}=G/H, \; \bar{K}=K/H$$
+\end{ther}
+
+\begin{aha}
+    Simplifies nested qoutient gorups to understand hierachies of subgroups.
+\end{aha}
+
+\begin{ther}{The Fourth (Lattice) Isomorphism Theorem}
+Let $N \triangleleft G$. There is a perfect $1$-to-$1$ structural bijection between subgroups $A \leq G$ containing $N$ ($N \leq A$) and subgroups $\bar{A} = A/N \leq G/N$.
+\\ Properties for all $A, B \leq G$ containing $N$:
+\begin{enumerate}
+    \item \textbf{Inclusion:} $A \leq B \iff \bar{A} \leq \bar{B}$.
+    \item \textbf{Index Match:} $|B : A| = |\bar{B} : \bar{A}|$.
+    \item \textbf{Join Map:} $\langle A, B \rangle / N = \langle \bar{A}, \bar{B} \rangle$.
+    \item \textbf{Intersection Map:} $(A \cap B)/N = \bar{A} \cap \bar{B}$.
+    \item \textbf{Normality:} $A \triangleleft G \iff \bar{A} \triangleleft \bar{G}$.
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Induced Homomorphisms on Quotients}
+Let $\Phi : G \to H$ be a homomorphism and $N \triangleleft G$. An induced mapping function $\varphi : G/N \to H$ defined by $\varphi(gN) = \Phi(g)$ is well-defined $\iff N \leq \ker \Phi$.
+\\ If above is true, the triangular tracking path commutes completely: $\Phi = \varphi \circ \pi$ where $\pi: G \to G/N$.
+\end{ther}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.3\textwidth]{Bilder/pic2.png}
+    \caption{Commutative mapping triangle diagram.}
+\end{figure}
+
+\subsection{Transpositions and the Alternating Group}
+
+\begin{defi}{Transposition}
+A $2$-cycle $(i \; j)$ is a \key{transposition} (swaps two items, leaves the rest untouched).
+\end{defi}
+
+\begin{ther}{Generation of $S_n$ via Transpositions}
+Every permutation $\sigma \in S_n$ can be written as a finite product of transpositions (not uniquely disjoint):
+$$S_n = \langle T \rangle \qquad \text{where} \qquad T = \{(i \; j) \mid 1 \leq i < j \leq n\}$$
+\end{ther}
+
+\begin{defi}{Sign of a Permutation}
+Let $\sigma \in S_n$ act on polynomial $\Delta = \prod_{1 \leq i < j \leq n} (x_i - x_j)$ by index switching. Then $\sigma(\Delta) = \pm \Delta$.
+\\ The tracking signature map is defined by:
+$$\epsilon(\sigma) = \begin{cases} +1, & \text{if } \sigma(\Delta) = \Delta \implies \sigma \text{ is an \key{even permutation}} \\ -1, & \text{if } \sigma(\Delta) = -\Delta \implies \sigma \text{ is an \key{odd permutation}} \end{cases}$$
+\end{defi}
+
+\begin{ther}{Sign Homomorphism}
+The signature tracking map $\epsilon : S_n \to \{\pm 1\}$ is a surjective homomorphism:
+$$\epsilon(\text{transposition}) = -1 \qquad (\text{all transpositions are odd}) \quad \text{}$$
+\end{ther}
+
+\begin{defi}{Alternating Group $A_n$}
+The \key{alternating group of degree $n$}, denoted $A_n$, is the kernel of the sign homomorphism $\epsilon$ (the group of all even permutations).
+\end{defi}
+
+\begin{ther}{Properties of $A_n$}
+By the First Isomorphism Theorem, $S_n/A_n \cong \{\pm 1\}$. Thus:
+\begin{enumerate}
+    \item Size index rule: $|A_n| = \frac{1}{2}|S_n| = \frac{1}{2}(n!)$.
+    \item Odd/Even sign math: $(\text{even})(\text{even}) = (\text{odd})(\text{odd}) = \text{even}$, and $(\text{even})(\text{odd}) = \text{odd}$.
+    \item Parity rule from factorization counts:
+    $$\epsilon(\sigma) = \begin{cases} +1, & \text{if } \sigma \text{ is a product of an even number of transpositions} \\ -1, & \text{if } \sigma \text{ is a product of an odd number of transpositions} \end{cases}$$
+    \item Cycle length parity link: An $m$-cycle is an even permutation $\iff m$ is odd (an $m$-cycle is odd $\iff m$ is even).
+    \item Sub-cycle parity count rule: $\sigma$ is odd (i.e has an odd number of cycles) $\iff$ the number of cycles of \textbf{even length} in its disjoint cycle decomposition is odd.
+    \item Simplicity boundary: $A_n$ is a non-abelian simple group $\forall n \geq 5$.
+\end{enumerate}
+\end{ther}
+
+??? help understand pic
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Bilder/snpic.png}
+    \caption{The planar subgroup lattice structure graph of $A_4$.}
+\end{figure}
+
+\section{Chapter 4}
+
+\subsection{Group Actions: Orbits and Stabilizers}
+
+\begin{defi}{Orbit of an Element}
+Let $G$ act on a nonempty set $A$. The \key{orbit} of an element $a \in A$ is the subset of all points in $A$ that $a$ can be moved to by the elements of $G$:
+$$\mathcal{O}_a = \{g \cdot a \mid g \in G\}$$
+\end{defi}
+
+\begin{ther}{Action Equivalence and Partition}
+Let $G$ act on $A$. The relation defined by:
+$$a \sim b \iff a = g \cdot b \quad \text{for some } g \in G$$
+is an equivalence relation. Consequently, the distinct orbits partition the set $A$ into non-overlapping cells.
+\end{ther}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Bilder/orbit2.png}
+    \caption{??? True}
+\end{figure}
+
+\begin{ther}{The Orbit-Stabilizer Theorem}
+Let $G$ be a group acting on a nonempty set $A$. For each $a \in A$, there is a perfect $1$-to-$1$ structural bijection between the left cosets of the stabilizer $G_a$ in $G$ and the elements of the orbit $\mathcal{O}_a$. In the finite case, this establishes:
+$$|\mathcal{O}_a| = |G : G_a| = \frac{|G|}{|G_a|}$$
+\end{ther}
+
+\begin{defi}{Transitive Action}
+An action of $G$ on $A$ is \key{transitive} $\iff$ it has exactly one orbit (any element in $A$ can be mapped to any other element in $A$ by the action of $G$).
+$$\forall a, b \in A, \; \exists g \in G \quad \text{s.t.} \quad a = g \cdot b$$
+\end{defi}
+
+\begin{ther}{Conjugacy of Stabilizers and Kernel of Transitive Action}
+Let $G$ be a group acting on a set $A$.
+\begin{enumerate}
+    \item If $a, b \in A$ and $b = g \cdot a$ for some $g \in G$, then the stabilizers are conjugate:
+    $$G_b = g G_a g^{-1}$$
+    \item If $G$ acts transitively on $A$, then the kernel of the action is the intersection of all conjugate stabilizers:
+    $$\text{ker} = \bigcap_{g \in G} g G_a g^{-1}$$
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Existence of Cycle Decompositions}
+Let $\sigma \in S_n$ and let cyclic group $G = \langle \sigma \rangle$ act on $A = \{1, 2, \dots, n\}$. The orbits of $\langle \sigma \rangle$ are the sets of integers comprising the cycles in the unique cycle decomposition of $\sigma$. On an orbit of size $d$, $\sigma$ acts as a $d$-cycle.
+\end{ther}
+
+??? help rewrite above simpler
+
+\subsection{Left Multiplication Actions and Cayley's Theorem}
+
+\begin{defi}{Left Multiplication Action on Itself}
+A group $G$ acts on itself ($A = G$) via left multiplication tracking paths:
+$$g \cdot a = ga \quad \forall g \in G, \; a \in G \quad \text{}$$
+This action is always transitive $\land$ faithful, and the stabilizer of any point is trivial ($G_a = 1$).
+\end{defi}
+
+\begin{defi}{Left Multiplication Action on Left Cosets}
+Let $H \leq G$ and $A = G/H = \{aH \mid a \in G\}$ be the set of all left cosets. The left multiplication action of $G$ on $A$ is:
+$$g \cdot aH = gaH \quad \forall g \in G, \; aH \in G/H \quad \text{}$$
+\end{defi}
+
+^??? how is this applied
+
+
+\begin{ther}{Properties of Left Coset Multiplication Action}
+Let $\pi_H : G \to S_{G/H}$ be the permutation representation map afforded by the left coset action. Then:
+\begin{enumerate}
+    \item \textbf{Transitivity:} $G$ acts transitivity on $G/H$.
+    \item \textbf{Stabilizer:} The stabilizer of the baseline point $1H \in G/H$ is exactly $H$.
+    \item \textbf{Kernel:} The kernel of the action is the intersection of all conjugate subgroups:
+    $$\ker \pi_H = \bigcap_{x \in G} xHx^{-1} \quad \text{}$$
+    $\ker \pi_H$ is a normal subgroup ($\ker \pi_H \triangleleft G$) and constitutes the **largest normal subgroup** of $G$ completely contained within $H$.
+\end{enumerate}
+\end{ther}
+
+^??? help wtf
+
+
+\begin{ther}{Cayley's Theorem}
+Every group is isomorphic to a subgroup of some symmetric group. If $|G| = n < \infty \implies G$ is isomorphic to a subgroup of $S_n$.
+\end{ther}
+
+\begin{add}
+\textbf{The Left Regular Representation:} The embedding map $G \hookrightarrow S_n$ given by Cayley's theorem (by evaluating cosets of $H=1$) provides coordinate-free concrete representations of abstract groups as permutation clusters. ??? check I understood
+\end{add}
+
+\begin{ther}{Smallest Prime Index Normality Criterion}
+Let $G$ be a finite group of order $n$ and $p$ be the **smallest prime divisor** of $|G|$. If $H \leq G$ has index $|G:H| = p \implies H \triangleleft G$ (subgroups matching the lowest prime divisor cell floor must be normal).
+\end{ther}
+
+\section{Examples Compilation}
+
+\subsection{Ex: Chapter 0}
+
+\subsubsection{Relations}
+\begin{ex}{Relation}
+\begin{itemize}
+    \item Let $A = \{1, 2, 3\}$ and $R \implies$ "$<$": $\{(1,2), (1,3), (2,3)\}$ (binary relation link).
+    \item Parity link on $\mathbb{Z}$: $a \sim b \iff a \equiv b \pmod 2$ (equivalence relation). $5\sim 5$, $4\sim 6$, $3\sim 7\sim 11 \implies 3\sim 11$.
+    \item Equivalence class cell bucket for $2$: $[2] = 2\mathbb{Z} = \{\dots, -2, 0, 2, 4, \dots\}$ (all even integers).
+\end{itemize}
+\end{ex}
+
+\subsubsection{Divisibility And Modulo Basics}
+\begin{ex}{Prime Factorization vs. Euclidean Algorithm}
+Let $a = 57970 = 2 \cdot 5 \cdot 11 \cdot 17 \cdot 31$ and $b = 10353 = 3 \cdot 7 \cdot 17 \cdot 29$. Intersecting prime bases $\implies \gcd(a, b) = 17$. 
+\\ Note: Large scale factorizations are slow; Euclidean Algorithm is the optimal path for finding $\gcd(a, b)$.
+\end{ex}
+
+\begin{ex}{Modular Arithmetic in $\mathbb{Z}/12\mathbb{Z}$}
+Let $\mathbb{Z}/12\mathbb{Z} = \{\bar{0}, \bar{1}, \dots, \overline{11}\}$, with $\bar{a}=\bar{5}, \bar{b}=\bar{8}$.
+\begin{enumerate}
+    \item \textbf{Addition Invariance:} 
+    \\ Representatives $5 \in \bar{5}, 8 \in \bar{8} \implies \bar{5} + \bar{8} = \overline{5 + 8} = \overline{13} = \bar{1}$.
+    \\ Alternate reps $17 \in \bar{5}, -28 \in \bar{8} \implies \overline{17 + (-28)} = \overline{-11} = \bar{1}$.
+    \item \textbf{Multiplication Invariance:} $\bar{5} \cdot \bar{8} = \overline{5 \cdot 8} = \overline{40} = \bar{4}$ (since $40 \equiv 4 \pmod{12}$).
+\end{enumerate}
+Well-definedness: $a_1 \equiv b_1 \land a_2 \equiv b_2 \implies a_1+a_2 \equiv b_1+b_2 \land a_1a_2 \equiv b_1b_2 \pmod n$.
+\end{ex}
+
+\begin{ex}{Units and Inverses modulo 9}
+Let $n = 9 \implies \varphi(9) = 9(1 - \frac{1}{3}) = 6$. Units group cell:
+$$(\mathbb{Z}/9\mathbb{Z})^\times = \{\bar{1}, \bar{2}, \bar{4}, \bar{5}, \bar{7}, \bar{8}\}$$
+Multiplicative pairings ($\bar{a} \cdot \bar{a}^{-1} = \bar{1}$):
+$$\bar{1}^{-1} = \bar{1}, \quad \bar{2}^{-1} = \bar{5}, \quad \bar{4}^{-1} = \bar{7}, \quad \bar{5}^{-1} = \bar{2}, \quad \bar{7}^{-1} = \bar{4}, \quad \bar{8}^{-1} = \bar{8}$$
+\end{ex}
+
+\begin{ex}{Multiplicative Inverse modulo 60}
+Find $\overline{17}^{-1}$ in $\mathbb{Z}/60\mathbb{Z}$:
+\begin{enumerate}
+    \item \textbf{Euclidean Algorithm Pass:} 
+    \\ $60 = 3 \cdot 17 + 9$
+    \\ $17 = 1 \cdot 9 + 8$
+    \\ $9 = 1 \cdot 8 + 1 \implies \gcd(17, 60) = 1$.
+    \item \textbf{Bézout Back-Substitution:}
+    \\ $1 = 9 - 1 \cdot 8$
+    \\ $1 = 9 - 1 \cdot (17 - 1 \cdot 9) = 2 \cdot 9 - 1 \cdot 17$
+    \\ $1 = 2 \cdot (60 - 3 \cdot 17) - 1 \cdot 17 = 2 \cdot 60 - 7 \cdot 17$.
+\end{enumerate}
+$\implies -7 \cdot 17 \equiv 1 \pmod{60}$. Reduce: $\overline{-7} = \overline{-7 + 60} = \overline{53} \implies \overline{17}^{-1} = \overline{53}$.
+\end{ex}
+
+\begin{ex}
+Compute $d = \gcd(120, 35)$ using the Euclidean algorithm, and find integers $x, y \in \mathbb{Z}$ such that $120x + 35y = d$.
+
+\subsubsection*{1. Forward Pass (Euclidean Algorithm)}
+Perform successive Euclidean divisions until the remainder is $0$:
+\begin{align*}
+120 &= 35 \cdot 3 + 15 \implies 15 = 120 - 35 \cdot 3 \\
+35 &= 15 \cdot 2 + 5 \,\,\,\implies 5 = 35 - 15 \cdot 2 \\
+15 &= 5 \cdot 3 + 0
+\end{align*}
+The last non-zero remainder is the greatest common divisor, so $\gcd(120, 35) = 5$.
+
+\subsubsection*{2. Backward Pass (Substitution)}
+Start from the equation for the remainder $5$ and substitute the expression for $15$:
+\begin{align*}
+5 &= 35 - 15 \cdot 2 \\
+&= 35 - (120 - 35 \cdot 3) \cdot 2 \\
+&= 35 - 120 \cdot 2 + 35 \cdot 6 \\
+&= 120 \cdot (-2) + 35 \cdot 7
+\end{align*}
+
+\subsubsection*{Conclusion}
+The Bézout coefficients are $x = -2$ and $y = 7$, yielding:
+\[
+120 \cdot (-2) + 35 \cdot 7 = 5
+\]
+\end{ex}
+
+\subsection{Ex: Chapter 1}
+
+\subsubsection{Operations And Group Structures}
+\begin{ex}{Binary Operations}
+\begin{itemize}
+    \item $+$, $\times$ are commutative binary operations on $\mathbb{Z}, \mathbb{Q}, \mathbb{R}, \mathbb{C}$.
+    \item $-$ is a non-commutative operation on $\mathbb{Z}$. It is not a binary operation on $\mathbb{Z}^+$ (e.g., $1, 2 \in \mathbb{Z}^+$ but $1 - 2 = -1 \notin \mathbb{Z}^+$).
+    \item Vector cross-product on $\mathbb{R}^3$ is non-associative $\land$ non-commutative.
+\end{itemize}
+\end{ex}
+
+\begin{ex}{Groups}
+\begin{itemize}
+    \item $(\mathbb{Z}, +), (\mathbb{Q}, +), (\mathbb{R}, +), (\mathbb{C}, +)$ are groups with $e=0, a^{-1}=-a$.
+    \item $\mathbb{Q}^\times, \mathbb{R}^\times, \mathbb{C}^\times, \mathbb{Q}^+, \mathbb{R}^+$ are groups under $\times$ with $e=1, a^{-1}=\frac{1}{a}$. Note: $\mathbb{Z}^\times \implies$ not a group.
+    \item Any vector space $V$ (e.g., $\mathbb{R}^n$) is an abelian group under vector addition $+$.
+    \item $(\mathbb{Z}/n\mathbb{Z}, +)$ is an abelian group with identity $\bar{0}$ and inverse $\overline{-a}$.
+    \item $(\mathbb{Z}/n\mathbb{Z})^\times$ is an abelian group under $\cdot$ with identity $\bar{1}$.
+    \item \textbf{Direct Product:} Components addition plane: $A \times B = \{(a, b) \mid a \in A, b \in B\}$ under $(a_1, b_1)(a_2, b_2) = (a_1 \star a_2, b_1 \diamond b_2)$. Ex: $\mathbb{R} \times \mathbb{R} = \mathbb{R}^2$.
+\end{itemize}
+\end{ex}
+
+\subsubsection{Element Orders And Presentations}
+\begin{ex}{Order of Elements \And Group Tables}
+\begin{itemize}
+    \item $|x| = 1 \iff x = e$.
+    \item In $(\mathbb{Z}, +)$, $\forall x \neq 0 \implies |x| = \infty$.
+    \item In $\mathbb{R}^\times$, $|-1| = 2$, and $\forall x \notin \{-1, 1\} \implies |x| = \infty$.
+    \item In $(\mathbb{Z}/9\mathbb{Z}, +)$: $|\bar{6}| = 3$ since $\bar{6}+\bar{6}+\bar{6}=\bar{0}$, and $|\bar{5}| = 9$.
+    \item In $(\mathbb{Z}/7\mathbb{Z})^\times$: $|\bar{3}| = 6$ since $3^6 \equiv 1 \pmod 7$ is the lowest power.
+\end{itemize}
+\end{ex}
+
+\begin{ex}{Symmetry}
+Let $s$ be a clockwise rotation of $\frac{2\pi}{n}$ radians on an $n$-gon $\implies$ vertex map is cycle $\sigma = (1 \; 2 \; 3 \; \dots \; n)$.
+\end{ex}
+
+\begin{ex}{Dihedral Group $D_{2n}$}
+$D_{2n}$ is the symmetry group of an $n$-gon under function composition, tracking rigid maps from the origin. Size $|D_{2n}| = 2n$.
+\end{ex}
+
+\begin{ex}{Generators and relations}
+\begin{enumerate}
+    \item $(\mathbb{Z}, +) = \langle 1 \rangle$ since elements are sums of $1$ and $-1$.
+    \item $D_{2n} = \langle r, s \rangle$ (reflections + rotations generate the system).
+    \item The bounds $r^n = 1, s^2 = 1, rs = sr^{-1}$ provide a complete presentation:
+    $$D_{2n} = \langle r, s \mid r^n = s^2 = 1, \; rs = sr^{-1} \rangle$$
+\end{enumerate}
+\end{ex}
+
+\subsubsection{Permutations And Morphisms}
+\begin{ex}{Non abelian symmetries}
+$(1 \; 2) \circ (1 \; 3) = (1 \; 3 \; 2) \neq (1 \; 3) \circ (1 \; 2) = (1 \; 2 \; 3) \implies S_{n \geq 3}$ is non-abelian.
+\end{ex}
+
+\begin{ex}{Cycle Decomposition Calculation}
+Let $\sigma \in S_{13}$ map inputs to target tracking positions:
+$$\sigma = (1 \; 12 \; 8 \; 10 \; 4)(2 \; 13)(3)(5 \; 11 \; 7)(6 \; 9)$$
+\end{ex}
+
+\begin{ex}{Cycle Decomposition Algorithm}
+To split $\sigma \in S_n$ into disjoint cycles, run three loops:
+\begin{enumerate}
+    \item \textbf{Initialize:} Pick smallest unvisited $a \in \{1, \dots, n\} \implies$ open cycle: $(a$.
+    \item \textbf{Trace Orbit:} Track images sequentially: $(a \;\; \sigma(a) \;\; \sigma^2(a) \;\dots)$.
+    \item \textbf{Close:} When $\sigma^k(a) = a \implies$ close cycle: $)$. Remove all 1-cycles $(x)$.
+\end{enumerate}
+\end{ex}
+
+\begin{ex}{The Symmetric Group $S_3$}
+Elements profile ($|S_3|=3!=6$):
+\\ $\text{Identity} = 1$, $\text{Transpositions} = \{(2 \; 3), (1 \; 3), (1 \; 2)\}$, $\text{3-cycles} = \{(1 \; 2 \; 3), (1 \; 3 \; 2)\}$.
+\end{ex}
+
+\begin{ex}{Inversion and Composition Calculation}
+\begin{itemize}
+    \item \textbf{Inversion:} Reverse entry paths inside cycles:
+    \\ $\sigma = (1 \; 12 \; 8 \; 10 \; 4)(2 \; 13)(5 \; 11 \; 7)(6 \; 9) \implies \sigma^{-1} = (4 \; 10 \; 8 \; 12 \; 1)(13 \; 2)(7 \; 11 \; 5)(9 \; 6)$.
+    \item \textbf{Composition (Right-to-Left Tracking):} $(1 \; 2 \; 3) \circ (1 \; 2)(3 \; 4) = (1 \; 3 \; 4)$.
+\end{itemize}
+\end{ex}
+
+\subsubsection{Isomorphisms And Actions}
+\begin{ex}{Group Isomorphisms}
+\begin{enumerate}
+    \item \textbf{Exponential Mapping:} $\exp : (\mathbb{R}, +) \xrightarrow{\cong} (\mathbb{R}^+, \times)$ via $\exp(x)=e^x$ is bijective, and $\exp(x+y) = e^{x+y} = e^x \cdot e^y = \exp(x) \times \exp(y)$.
+    \item \textbf{Set Change Bijection:} $\theta : \Delta \xrightarrow{\cong} \Omega \implies \varphi : S_\Delta \xrightarrow{\cong} S_\Omega$ via conjugation framework shifting $\varphi(\sigma) = \theta \circ \sigma \circ \theta^{-1}$.
+\end{enumerate}
+\end{ex}
+
+\begin{ex}{Classification Applications}
+Order 6 template sorting ensures: $D_6 \cong S_3$ and $GL_2(\mathbb{F}_2) \cong S_3$.
+\end{ex}
+
+\begin{ex}{Proving Non-Isomorphism via Invariants}
+\begin{enumerate}
+    \item $S_3 \not\cong \mathbb{Z}/6\mathbb{Z}$ since $\mathbb{Z}/6\mathbb{Z}$ is abelian and $S_3$ is non-abelian.
+    \item $\mathbb{R}^\times \not\cong (\mathbb{R}, +)$ since $|-1|=2$ in $\mathbb{R}^\times$, but $(\mathbb{R}, +)$ lacks finite non-identity orders.
+\end{enumerate}
+\end{ex}
+
+\begin{ex}{Homomorphisms and Classifications via Presentations}
+\begin{enumerate}
+    \item \textbf{Dihedral Quotient Map:} Let $k \mid n$. Map $\varphi : D_{2n} \to D_{2k}$ via $\varphi(r) = r_1, \varphi(s) = s_1$ is a well-defined surjective homomorphism.
+    \item \textbf{Proving $D_6 \cong S_3$:} Let $D_6 = \langle r, s \mid r^3=s^2=1, rs=sr^{-1} \rangle$. In $S_3$, pick $a = (1 \; 2 \; 3), b = (1 \; 2)$. Evals match relations ($a^3=1, b^2=1, ba=a^{-1}b$) $\implies \exists! \, \varphi: D_6 \to S_3$. Surjective $\land \; |D_6|=|S_3|=6 \implies D_6 \cong S_3$.
+\end{enumerate}
+\end{ex}
+
+\begin{ex}{Canonical Group Actions}
+\begin{enumerate}
+    \item \textbf{Trivial Action:} $g \cdot a = a \implies \text{ker} = G$ (no shifting movement occurs).
+    \item \textbf{Vector Space Scaling:} Multiplicative group $\mathbb{R}^\times$ acts on $\mathbb{R}^n$ via $\alpha \cdot (r_1, \dots, r_n) = (\alpha r_1, \dots, \alpha r_n)$.
+    \item \textbf{Natural Symmetric Action:} $S_A$ acts on $A$ via evaluation map $\sigma \cdot a = \sigma(a)$.
+    \item \textbf{Dihedral Vertex Action:} $D_{2n}$ acts faithfully on vertices $A = \{1, \dots, n\}$. For $n=3$, representation $\varphi: D_6 \to S_3$ is injective $\land \; |D_6|=|S_3|=6 \implies D_6 \cong S_3$.
+    \item \textbf{Left Regular Action:} $G$ acts on itself via $g \cdot a = ga$. Cancellation laws ($g_1a=g_2a \implies g_1=g_2$) ensure it is a faithful action setup.
+\end{enumerate}
+\end{ex}
+
+\subsection{Ex: Chapter 2}
+
+\subsubsection{Subgroups And Inclusions}
+\begin{ex}{Subgroups and Non-Subgroups}
+\begin{enumerate}
+    \item \textbf{Numerical Subgroups:} $\mathbb{Z} \leq \mathbb{Q} \leq \mathbb{R}$ under $+$.
+    \item \textbf{Trivial Boundaries:} $1 = \{1\} \leq G$ and $G \leq G$.
+    \item \textbf{Rotational Subgroup:} $H = \langle r \rangle = \{1, r, \dots, r^{n-1}\} \leq D_{2n}$ where $|H| = n$.
+    \item \textbf{Transitivity:} $K \leq H \leq G \implies K \leq G$.
+    \item \textbf{Non-Subgroup Failures:}
+    \begin{enumerate}
+        \item $(\mathbb{Q}^\times, \times) \not\leq (\mathbb{R}, +)$ (operations mismatch).
+        \item $\mathbb{Z}^+ \not\leq (\mathbb{Z}, +)$ ($0 \notin \mathbb{Z}^+$).
+        \item $D_6 \not\leq D_8$ (sets do not match: $D_6 \not\subseteq D_8$).
+    \end{enumerate}
+\end{enumerate}
+\end{ex}
+
+\subsubsection{Local Subgroups And Generation}
+\begin{ex}{Centralizers, Normalizers, and Centers}
+\begin{enumerate}
+    \item \textbf{Abelian Base Case:} $G$ abelian $\implies Z(G) = G \land C_G(A) = N_G(A) = G \quad \forall A \subseteq G$.
+    \item \textbf{Centralizer of Rotations in $D_8$:} $A = \langle r \rangle = \{1, r, r^2, r^3\} \implies C_{D_8}(A) = A$ since reflection $s \notin C_{D_8}(A)$ via $sr = r^{-1}s \neq rs$.
+    \item \textbf{Normalizer of Rotations in $D_8$:} $sAs^{-1} = \{1, r^3, r^2, r\} = A \implies s \in N_{D_8}(A) \implies N_{D_8}(A) = D_8$.
+    \item \textbf{Center of $D_8$:} $Z(D_8) = \{1, r^2\}$, since $r, r^3$ do not commute with reflection $s$, but $sr^2 = r^{-2}s = r^2s$.
+    \item \textbf{Subgroups and Center of $S_3$:} Let $A = \{1, (1 \; 2)\} \implies C_{S_3}(A) = N_{S_3}(A) = A$, and center collapses to identity: $Z(S_3) = 1$.
+\end{enumerate}
+\end{ex}
+
+\begin{ex}{Cyclic Groups}
+\begin{enumerate}
+    \item \textbf{Rotational Subgroup in $D_{2n}$:} $H = \langle r \rangle \leq D_{2n}$ with $|H|=n$. Index reduction via Division Algorithm $t = nq + r \implies r^t = r^r$. Ex: In $D_8$, $r^{105}=r, r^{-42}=r^2$.
+    \item \textbf{Additive Integers:} $(\mathbb{Z}, +) = \langle 1 \rangle = \langle -1 \rangle$. $|\mathbb{Z}|=\infty, |1|=\infty$.
+\end{enumerate}
+\end{ex}
+
+\begin{ex}{Subgroup Lattice (nesting) of $\mathbb{Z}/12\mathbb{Z}$ and Local Subgroups of Cyclic Groups}
+\begin{enumerate}
+    \item \textbf{Subgroups of $\mathbb{Z}/12\mathbb{Z}$:} Divisors of $12$ partition unique cyclic subgroups:
+    \\ $\text{Order 12:} \; \langle \bar{1} \rangle = \langle \bar{5} \rangle = \langle \bar{7} \rangle = \langle \overline{11} \rangle$, $\text{Order 6:} \; \langle \bar{2} \rangle = \langle \overline{10} \rangle$, $\text{Order 4:} \; \langle \bar{3} \rangle = \langle \bar{9} \rangle$,
+    \\ $\text{Order 3:} \; \langle \bar{4} \rangle = \langle \bar{8} \rangle$, $\text{Order 2:} \; \langle \bar{6} \rangle$, $\text{Order 1:} \; \langle \bar{0} \rangle$.
+    \\ Inclusion rule: $\langle \bar{a} \rangle \leq \langle \bar{b} \rangle \iff \gcd(b, 12) \mid \gcd(a, 12)$.
+    \item \textbf{Centralizers and Normalizers of Cyclic Subgroups:} $C_G(\langle x \rangle) = C_G(x)$.
+    \\ Ex: In $Q_8$, $C_{Q_8}(\langle i \rangle) = \langle i \rangle = \{\pm 1, \pm i\}$, but $N_{Q_8}(\langle i \rangle) = Q_8$ since $j \langle i \rangle j^{-1} = \langle i \rangle \implies$ normalizer can be strictly larger than the subgroup: $\langle i \rangle \subsetneq N_{Q_8}(\langle i \rangle)$.
+\end{enumerate}
+\end{ex}
+
+\begin{ex}{Generators of Modulo Residue Classes}
+$\bar{a} \in \mathbb{Z}/n\mathbb{Z}$ generates $(\mathbb{Z}/n\mathbb{Z}, +) \iff \gcd(a, n) = 1$.
+\end{ex}
+
+\subsubsection{Actions, Spans, And Word Generation}
+\begin{ex}{Stabilizers and Kernels under $D_8$ Actions}
+\begin{enumerate}
+    \item \textbf{Action on Vertices:} $D_8$ on square vertices $\{1, 2, 3, 4\} \implies G_1 = \{1, t\} \leq D_8$ (diagonal reflection axis), $\text{ker} = 1$.
+    \item \textbf{Action on Diagonal Vertex Pairs:} $D_8$ on pairs $S = \{\{1, 3\}, \{2, 4\}\} \implies \text{ker} = \{1, s, r^2, sr^2\} \leq D_8$. $\forall s \in S \implies G_s = \text{ker}$.
+\end{enumerate}
+\end{ex}
+
+\begin{ex}{Minimal Subobjects}
+\begin{itemize}
+    \item \textbf{Vector Space Analogy:} $A = \{v_1, \dots, v_n\} \subseteq V \implies \text{span}(A) = \{ \sum k_i v_i \mid k_i \in \mathbb{R} \} \leq V$. If $A = \{v\} \implies \text{span}(v) = \{kv\}$, a 1D line (analogue to cyclic group $\langle x \rangle$).
+    \item \textbf{Group Extension:} Minimal subgroup containing subset $A$ is the intersection of containing subgroups $\langle A \rangle = \bigcap_{A \subseteq H \leq G} H$.
+\end{itemize}
+\end{ex}
+
+\begin{ex}{Non-Abelian Generating Sets and Unbounded Subgroup Orders}
+\begin{enumerate}
+    \item \textbf{Generating $D_8$ via Involutions:} Let $a=s, b=rs \implies |a|=|b|=2$. Product $ba = r \implies \langle a, b \rangle = D_8$ ($|D_8|=8$). For general $D_{2n \geq 3} = \langle s, rs \rangle \implies$ individual generator orders do not bound total group order.
+    \item \textbf{Generating Symmetric Group $S_n$:} $S_n = \langle (1 \; 2), (1 \; 2 \; \dots \; n) \rangle \implies$ order expands to $|S_n| = n!$.
+    \item \textbf{Infinite Subgroup from Finite Order Matrices:} In $GL_2(\mathbb{R})$, let $a = \begin{pmatrix} 0 And 1 \\ 1 And 0 \end{pmatrix}, b = \begin{pmatrix} 0 And 2 \\ 1/2 And 0 \end{pmatrix} \implies |a|=|b|=2$. Product $ab = \begin{pmatrix} 1/2 And 0 \\ 0 And 2 \end{pmatrix} \implies |ab| = \infty \implies |\langle a, b \rangle| = \infty$.
+\end{enumerate}
+\end{ex}
+
+\subsection{Ex: Chapter 3}
+
+\subsubsection{Fibers, Kernels, And Morphisms}
+\begin{ex}{Quotient Groups and Homomorphism Profiles}
+\begin{enumerate}
+    \item \textbf{Integers Modulo $n$:} $\varphi: \mathbb{Z} \to Z_n \implies \ker\varphi = n\mathbb{Z} \implies \mathbb{Z}/n\mathbb{Z} \cong Z_n$.
+    \item \textbf{Isomorphism Limit:} $\varphi : G \xrightarrow{\cong} H \implies \ker\varphi = 1 \implies G/1 \cong G$.
+    \item \textbf{Trivial Homomorphism Case:} $\varphi: G \to \{1\} \implies \ker\varphi = G \implies G/G \cong \{1\}$.
+    \item \textbf{Linear Projection ($\mathbb{R}^2 \to \mathbb{R}$):} $\varphi(x,y) = x \implies \ker\varphi = \{(0,y)\} \text{ ($y$-axis)}$. Fiber over $a \in \mathbb{R}$ is the vertical line $x=a$: $\overline{(a,0)} = (a,0) + y\text{-axis}$.
+    \item[\textbf{(5)}] \textbf{Non-Abelian Domain Case ($Q_8 \to V_4$):} $\varphi: Q_8 \to V_4$ via $\varphi(\pm 1)=1, \varphi(\pm i)=a, \varphi(\pm j)=b, \varphi(\pm k)=c$. Here $\ker\varphi = \{\pm 1\}$. Fibers are four 2-element cosets: $E=\{\pm 1\}, A=\{\pm i\}, B=\{\pm j\}, C=\{\pm k\}$, collapsing to elements of $Q_8/{\pm 1} \cong V_4$.
+\end{enumerate}
+\end{ex}
+
+\begin{ex}{Fibers of a Homomorphism from $\mathbb{Z}$ to $Z_n$}
+\begin{itemize}
+    \item Homomorphism $\varphi: (\mathbb{Z}, +) \to Z_n = \langle x \rangle$ via $\varphi(a) = x^a \implies \varphi(a+b) = \varphi(a)\varphi(b)$.
+    \item Fiber over $x^a \implies \varphi^{-1}(x^a) = \{m \in \mathbb{Z} \mid n \mid (m-a)\} = \bar{a}$ (residue classes mod $n$).
+\end{itemize}
+
+
+
+Fibers set $\mathbb{Z}/n\mathbb{Z}$ properties under projection:
+\begin{enumerate}
+    \item \textbf{Operation Isomorphism:} In $Z_n$: $\varphi(a)\varphi(b) = x^{a+b} = \varphi(a+b) \implies (\mathbb{Z}/n\mathbb{Z}, +) \cong Z_n$.
+    \item \textbf{Identity Fiber:} $\bar{0} = \varphi^{-1}(x^0) = n\mathbb{Z} \leq \mathbb{Z}$.
+    \item \textbf{Fiber Translates (Cosets):} $\bar{a} = a + n\mathbb{Z}$.
+    \item \textbf{Representative Computation:} $(a + n\mathbb{Z}) + (b + n\mathbb{Z}) = (a+b) + n\mathbb{Z} = \overline{a+b}$.
+\end{enumerate}
+\end{ex}
+
+\subsubsection{Quotient Structures And Index Properties}
+\begin{ex}{Quotient Structure Computations}
+\begin{enumerate}
+    \item \textbf{Abelian Groups:} $G$ abelian $\implies gng^{-1}=n \in N \implies N \triangleleft G \;\forall N \leq G$. For $n\mathbb{Z} \leq \mathbb{Z} \implies \mathbb{Z}/n\mathbb{Z}$.
+    \item \textbf{Cyclic Quotients:} $G = \langle x \rangle \implies G/N = \langle xN \rangle$ is cyclic. If finite, $|G/N| = |G|/|N|$.
+    \item \textbf{Center Containment:} $N \leq Z(G) \implies N \triangleleft G$ via global element commutation.
+    \item \textbf{The Quotient $D_8/Z(D_8)$:} Let $Z = Z(D_8) = \langle r^2 \rangle$. $D_8/Z = \{1Z, rZ, sZ, rsZ\}$. Non-identity squares: $(rZ)^2 = r^2Z = 1Z$, $(sZ)^2 = s^2Z = 1Z$, $(rsZ)^2 = (rs)^2Z = 1Z$. Every non-identity element has order $2 \implies D_8/Z(D_8) \cong V_4$.
+\end{enumerate}
+\end{ex}
+
+\begin{ex}{Normality, Index, and Simple Groups}
+\begin{enumerate}
+    \item \textbf{Normalizer Estimation in $S_3$:} Let $H = \langle (1\;2\;3) \rangle \leq S_3 \implies |H|=3$. Index $|S_3:H|=2 \implies N_{S_3}(H)=S_3 \implies H \triangleleft S_3$.
+    \item \textbf{Subgroups of Index 2:} $|G : H| = 2 \implies H \triangleleft G$. The two cosets are $H$ and $G \setminus H$ from both sides $\implies gH = Hg \;\forall g \in G$.
+    \item \textbf{Non-Transitivity of Normality:} $\langle s \rangle \triangleleft \langle s, r^2 \rangle \triangleleft D_8$, but $\langle s \rangle \not\triangleleft D_8$ because $rsr^{-1} = sr^2 \notin \langle s \rangle$.
+    \item \textbf{Simple Groups:} $G$ is \key{simple} $\iff$ its only normal subgroups are $1$ and $G$.
+    \item \textbf{Lagrange's Converse Failure:} $|A_4| = 12$. Although $6 \mid 12$, $A_4$ has no subgroup of order 6.
+\end{enumerate}
+\end{ex}
+
+\begin{ex}{Subgroup Product Layout in $S_4$}
+Let $G = S_4$, $H = D_8$, and $K = \langle (1\;2\;3) \rangle$. By Lagrange's Theorem, $H \cap K = 1$ because their orders are 8 and 3 (which are coprime). Applying product formula:
+$$|HK| = \frac{|H||K|}{|H \cap K|} = \frac{8 \cdot 3}{1} = 24$$
+Since $|S_4| = 24$, we must have $HK = S_4$. Neither $H$ nor $K$ normalizes the other.
+\end{ex}
+
+\begin{ex}{Lattice Quotients of $Q_8$ and $D_8$}
+\begin{enumerate}
+    \item \textbf{Quaternion Quotient to Klein 4-Group:} Let $G = Q_8, N = \langle -1 \rangle = \{\pm 1\} \triangleleft Q_8$. 
+    Subgroups containing $N$ track directly to the subgroups of the quotient group:
+    $$\bar{G} = Q_8/\{\pm 1\} = \{E, A, B, C\} \cong V_4$$
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.25\textwidth]{Bilder/pic3.png}
+        \caption{Lattice projection profile of $Q_8/\langle -1 \rangle$.}
+    \end{figure}
+    
+    \item \textbf{Dihedral Rotation Center Quotient:} Let $G = D_8, N = \langle r^2 \rangle \triangleleft D_8$. Subgroups containing $\langle r^2 \rangle$ match the lattice structure of the collapsed quotient group:
+    $$\bar{G} = D_8/\langle r^2 \rangle \cong V_4$$
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.25\textwidth]{Bilder/pic4.png}
+        \caption{Lattice projection profile of $D_8/\langle r^2 \rangle$.}
+    \end{figure}
+    
+    \item \textbf{Subgroup Containment Failure:} Subgroups $H \leq G$ not containing $N$ do not have a $1$-to-$1$ match in $G/N$. They collapse under the natural projection map $\pi(H) = HN/N$.
+\end{enumerate}
+\end{ex}
+
+\begin{ex}{Transposition Layout and Parity Compilations}
+\begin{enumerate}
+    \item \textbf{Non-Disjoint Cycle Decomposition of $(1 \; 2 \; 3)$:} An item can be factored in infinite ways into non-disjoint products of 2-cycles:
+    $$\sigma = (1 \; 2 \; 3) = (1 \; 3)(1 \; 2) = (1 \; 2)(1 \; 3)(1 \; 2)(1 \; 3)$$
+    All expansions contain an **even** number of transpositions ($2$ and $4$ terms) $\implies \epsilon(\sigma) = (-1)^2 = +1$.
+    
+    \item \textbf{Arbitrary $m$-cycle Transposition Factoring Template:} 
+    $$(a_1 \; a_2 \; \dots \; a_m) = (a_1 \; a_m)(a_1 \; a_{m-1})\dots(a_1 \; a_2) \qquad (\text{exactly } m-1 \text{ transpositions}) \quad \text{}$$
+    
+    \item \textbf{Sign Polynomial Shift Evaluation ($n=4$):} Let $\sigma = (1 \; 2 \; 3 \; 4) \in S_4$.
+    $$\sigma(\Delta) = (x_2 - x_3)(x_2 - x_4)(x_2 - x_1)(x_3 - x_4)(x_3 - x_1)(x_4 - x_1) = (-1)^3\Delta = -\Delta \quad \text{}$$
+    $$\implies \epsilon((1 \; 2 \; 3 \; 4)) = -1 \qquad (\text{an even length } 4\text{-cycle is odd}) \quad \text{}$$
+    
+    \item \textbf{Tracking Product Sign Rules:} Let $n=4$, $\sigma = (1 \; 2 \; 3 \; 4) \implies \epsilon(\sigma)=-1$, and $\tau = (4 \; 2 \; 3) \implies \epsilon(\tau)=+1$.
+    $$\tau\sigma = (1 \; 3 \; 2 \; 4) \implies \epsilon(\tau\sigma) = \epsilon(\tau)\epsilon(\sigma) = (+1)(-1) = -1 \quad \text{}$$
+    
+    \item \textbf{Complex Permutation Parity Count:} Let $\sigma = (1 \; 2 \; 3 \; 4 \; 5 \; 6)(7 \; 8 \; 9)(10 \; 11)(12 \; 13 \; 14 \; 15)(16 \; 17 \; 18) \in S_{18}$.
+    \\ Cycles of even length are $(1 \; 2 \; 3 \; 4 \; 5 \; 6)$, $(10 \; 11)$, and $(12 \; 13 \; 14 \; 15)$.
+    \\ Count of even-length cycles $= 3 \implies 3$ is odd $\implies \epsilon(\sigma) = -1$ (odd permutation).
+    
+    \item \textbf{Small Scale Alternating Group Borders:}
+    \begin{itemize}
+        \item $A_1 \land A_2$ are trivial groups of order 1.
+        \item $|A_3| = \frac{3!}{2} = 3 \implies A_3 = \langle (1 \; 2 \; 3) \rangle \cong Z_3$.
+        \item $|A_4| = \frac{4!}{2} = 12$. $A_4$ is isomorphic to the rigid symmetry tracking group of a regular tetrahedron.
+    \end{itemize}
+\end{enumerate}
+\end{ex}
+
+\subsection{Ex: Chapter 4}
+
+\begin{ex}{Orbit Configurations and Size Computations}
+\begin{enumerate}
+    \item \textbf{Trivial Action Bounds:} If $G$ acts trivially on $A$ ($g \cdot a = a \;\forall g$), the stabilizer satisfies $G_a = G \;\forall a \in A$. Every single orbit is a singleton set: $\mathcal{O}_a = \{a\}$. This action is transitive $\iff |A| = 1$.
+    
+    \item \textbf{Natural Symmetric Orbit Index:} The natural action of $S_n$ on $A = \{1, 2, \dots, n\}$ is transitive, forming a single orbit of size $n$. The stabilizer of any point $i$ satisfies $|G_i| = (n-1)!$, yielding index:
+    $$|S_n : G_i| = \frac{n!}{(n-1)!} = n = |\mathcal{O}_i|$$
+    
+    \item \textbf{Dihedral Vertex Transitivity:} The natural action of $D_8$ on the four vertices of a square is transitive, forming $1$ single orbit of size $4$. The stabilizer $G_1 = \langle s \rangle$ has order $2$, satisfying:
+    $$|\mathcal{O}_1| = |D_8 : G_1| = \frac{8}{2} = 4$$
+    
+    \item \textbf{Dihedral Axis Non-Faithful Orbits:} Let $D_8$ act on the set of opposite vertex pairs $S = \{\{1, 3\}, \{2, 4\}\}$. The action is transitive $\implies 1$ orbit of size $2$. For any pair $s \in S$, its stabilizer is $G_s = \{1, s, r^2, sr^2\}$, yielding:
+    $$|\mathcal{O}_s| = |D_8 : G_s| = \frac{8}{4} = 2$$
+    
+    \item \textbf{Cycle Disjoint Orbit Tracking:} Let $\sigma = (1 \; 2)(3 \; 4 \; 5) \in S_5$. Under the action of $\langle \sigma \rangle$ on $\{1, 2, 3, 4, 5\}$, the distinct structural orbits are precisely the sets of numbers inside the cycles:
+    $$\mathcal{O}_1 = \{1, 2\} \qquad \text{and} \qquad \mathcal{O}_3 = \{3, 4, 5\}$$
+\end{enumerate}
+\end{ex}
+
+\subsection{Ex: Left Multiplication Actions}
+
+\begin{ex}{Left Regular Shifts and Index Normality Layouts}
+\begin{enumerate}
+    \item \textbf{Left Multiplication on the Klein 4-Group:} Let $G = V_4 = \{1, a, b, c\}$. Label elements $1 \mapsto 1, a \mapsto 2, b \mapsto 3, c \mapsto 4$. Left action maps yield permutations:
+    $$\sigma_1 = \text{id}, \quad \sigma_a = (1 \; 2)(3 \; 4), \quad \sigma_b = (1 \; 3)(2 \; 4), \quad \sigma_c = (1 \; 4)(2 \; 3) \quad \text{}$$
+    This matches the structural embedding injection $V_4 \hookrightarrow S_4$ given by Cayley's theorem.
+    
+    \item \textbf{Dihedral Left Multiplication on Left Cosets:} Let $G = D_8$ and $H = \langle s \rangle = \{1, s\}$. Label left cosets $1H \mapsto 1, rH \mapsto 2, r^2H \mapsto 3, r^3H \mapsto 4$. Element $s$ shifts these targets via left action:
+    $$s \cdot 1H = 1H, \quad s \cdot rH = r^3H, \quad s \cdot r^2H = r^2H, \quad s \cdot r^3H = rH \quad \text{}$$
+    $$\implies \sigma_s = (2 \; 4) \qquad \text{and tracking generators yields } \sigma_r = (1 \; 2 \; 3 \; 4) \quad \text{}$$
+    Kernel of this action is $\bigcap_{x \in D_8} x \langle s \rangle x^{-1} = 1$ (the only normal subgroup of $D_8$ inside $\langle s \rangle$ is $1$).
+    
+    \item \textbf{Failure of Index 2 Normality Converse for General Indices:} $A_4$ has size 12. The lowest prime dividing $12$ is $p=2$. Subgroups of index 2 are normal, but $A_4$ contains **no** subgroup of index 2 (order 6).
+\end{enumerate}
+\end{ex}
+
+\section{English math}
+\begin{itemize}
+    \item Adjacent = närliggande
+    \item Edge = linje mellan två hörn
+    \item Vertex = corner (but not 90 degress always)
+    \item Verticies = several vertex
+    \item Face = side of object
+    \item Cardinality = nr of elements
+    \item canonical = the standard, unique, or natural choice
+    \item Lattice = gitter, nesting in group theory
+    \item Involution = is a function or operation that is its own inverse, ex reflection
+    \item Edow = inherets 
+    \item succicient = nogrann
+    
+\end{itemize}
+
+\end{document}

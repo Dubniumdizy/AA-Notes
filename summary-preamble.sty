@@ -1,0 +1,134 @@
+\usepackage{xstring}
+\tcbuselibrary{breakable}
+
+% Colors
+\definecolor{KeywordColor}{HTML}{308741}
+\definecolor{SubKeywordColor}{HTML}{144f20}
+\definecolor{TopicColor}{HTML}{4c4c4c}
+\definecolor{IntuitionColor}{HTML}{0f424c}
+\definecolor{TopicBorderColor}{HTML}{888888}
+\newcommand{\keyword}[1]{\textcolor{KeywordColor}{#1}}
+\newcommand{\subkeyword}[1]{\textcolor{SubKeywordColor}{#1}}
+\newcommand{\intuition}[1]{\textcolor{IntuitionColor}{#1}}
+
+% Arrow
+% \DeclareFontFamily{U}{mathb}{}
+% \DeclareFontShape{U}{mathb}{m}{n}{
+%   <5.5-6.5> mathb6
+%   <6.5-7.5> mathb7
+%   <7.5-8.5> mathb8
+%   <8.5-9.5> mathb9
+%   <9.5-11>  mathb10
+%   <11->     mathb12
+% }{}
+% \DeclareSymbolFont{mathb}{U}{mathb}{m}{n}
+% \DeclareMathSymbol{\relatedtopicarrow}{3}{mathb}{"EB}
+\newcommand{\relatedtopicarrow}{\rightarrow}
+
+% Topics
+\NewDocumentCommand{\topic}{m +g +g}{
+    % Args:
+    % Topic name
+    % Keyword name (If #3 exists, else Content)
+    % Content
+    \textcolor{TopicColor}{\uline{#1}}:
+    \IfNoValueTF{#3}{\relax}{(\color{SubKeywordColor}\textbf{#2}\color{black})}
+    \nopagebreak\begin{tcolorbox}[
+        % breakable,
+        boxrule=0pt,
+        colback=black!2,
+        left=1mm,
+        frame hidden,
+        sharp corners,
+        enhanced,
+        borderline west={2pt}{0pt}{TopicBorderColor}]
+        \IfNoValueTF{#3}{#2}{#3}
+    \end{tcolorbox}
+}
+
+\NewDocumentCommand{\topiccomment}{s m +m}{
+    % Args:
+    % *: Omit linebreak
+    % Comment name
+    % Content
+    \begin{itemize}[leftmargin=*]
+        \item[$\relatedtopicarrow$] \color{TopicColor}\uline{#2}:
+        \color{black}\IfBooleanTF{#1}{\relax}{\\}#3
+        \color{black}
+    \end{itemize}
+}
+
+\NewDocumentCommand{\topicintuition}{m +m}{
+    % Args:
+    % Comment name
+    % Content
+    \begin{itemize}[leftmargin=*]
+        \item[$\relatedtopicarrow$] \color{IntuitionColor}\uline{#1}: #2\color{black}
+    \end{itemize}
+}
+
+\NewDocumentCommand{\proof}{s +m}{
+    % Args:
+    % *: Omit linebreak
+    % Content
+    \IfBooleanTF{#1}{\topiccomment*{Proof}{#2}}{\topiccomment{Proof}{#2}}
+}
+
+% Återställ eventuella tidigare definitioner så att de inte krockar
+\let\defi\relax
+\let\enddefi\relax
+\let\ther\relax
+\let\endther\relax
+\let\prf\relax
+\let\endprf\relax
+\let\add\relax
+\let\endadd\relax
+\let\aha\relax
+\let\endaha\relax
+
+% Färgdefinitioner (Naturteman)
+\definecolor{natureblue}{HTML}{1A5276}   
+\definecolor{natureyellow}{HTML}{D4AC0D} 
+\definecolor{naturered}{HTML}{922B21}    
+\definecolor{naturebrown}{HTML}{6E2C00}  
+\definecolor{naturepurple}{HTML}{5B2C6F} 
+\definecolor{examplecolor}{HTML}{696969}
+
+\usepackage{xcolor}
+\usepackage{soul} % För \uline
+
+% Gemensamt hjälpkommando för överstruken/markerad rubrik
+\newcommand{\myboxstyle}[2]{\colorbox{#1!30}{\uline{\textbf{\textcolor{black}{#2}}}}}
+
+% 1) Definitioner
+\newenvironment{defi}[1]
+  {\vspace{0.8em}\noindent\myboxstyle{natureblue}{Definition (#1):}\par\vspace{0.3em}\noindent}
+  {\vspace{0.8em}}
+
+% 2) Satser / Theorems
+\newenvironment{ther}[1]
+  {\vspace{0.8em}\noindent\myboxstyle{natureyellow}{Theorem (#1):}\par\vspace{0.3em}\noindent}
+  {\vspace{0.8em}}
+
+% 3) Bevis
+\newenvironment{prf}[1]
+  {\vspace{0.5em}\noindent\colorbox{naturered!30}{\uline{\textit{\textcolor{black}{Proof Summary (#1):}}}}\par\vspace{0.3em}\noindent\itshape}
+  {\hfill$\square$\vspace{0.5em}}
+
+% 4) Kommentarer (med pil utanför markeringen)
+\newenvironment{add}
+  {\vspace{0.5em}\noindent\textbf{\textcolor{black}{$\hookrightarrow$}}\,\colorbox{naturebrown!30}{\uline{\textbf{\textcolor{black}{Comment:}}}}\quad\small}
+  {\vspace{0.5em}}
+
+% 5) Intuition (med pil utanför markeringen)
+\newenvironment{aha}
+  {\vspace{0.5em}\noindent\textbf{\textcolor{black}{$\hookrightarrow$}}\,\colorbox{naturepurple!30}{\uline{\textbf{\textcolor{black}{Inntuition:}}}}\quad\small}
+  {\vspace{0.5em}}
+
+% 6) Exempel 
+%\newenvironment{ex}[1]
+%  {\vspace{0.5em}\noindent\colorbox{examplecolor!30}{\uline{\textit{\textcolor{black}{Proof Summary (#1):}}}}\par\vspace{0.3em}\noindent\itshape}
+%  {\hfill$\square$\vspace{0.5em}}
+
+% 7) Keywords
+\providecommand{\key}[1]{\colorbox{magenta!30}{\textbf{\textcolor{black}{#1}}}}

@@ -1,0 +1,1685 @@
+\documentclass[a4paper]{article}
+
+\usepackage{fontspec}
+
+\setmainfont{OpenDyslexic3-Regular.ttf}[
+    Path = {OpenDyslexic 3 (Beta - Windows, MacOS, Linux TTF)/},
+    BoldFont = OpenDyslexic3-Bold.ttf,
+    ItalicFont = OpenDyslexic3-Regular.ttf,
+    ItalicFeatures = {AutoFakeSlant=0.2},
+    BoldItalicFont = OpenDyslexic3-Bold.ttf,
+    BoldItalicFeatures = {AutoFakeSlant=0.2}
+]
+
+\usepackage{titlesec}
+
+\setcounter{secnumdepth}{4} 
+\setcounter{tocdepth}{4}
+\titleformat{\subsubsection}
+{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+\titlespacing*{\subsubsection}
+{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+
+\input{preamble.sty}
+\input{summary-preamble.sty}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+
+\title{Crash Course in Abstract Algebra MM5020}
+\author{Disa Degerholm}
+\date{\today}
+
+\lhead{MM5020}
+\chead{\textbf{Formula Sheet - AA}}
+\rhead{Disa Degerholm | \today}
+
+\begin{document}
+\makemytitlepage
+
+\section{Chapter 0}
+
+\subsection{Basics}
+
+\begin{defi}{Set Theory Basics} 
+\begin{itemize}
+    \item Subsets are defined by conditions: $B = \{a \in A \mid \text{conditions on } a\}$.
+    \item The \key{order} or \key{cardinality} of a set $A$ is denoted by $|A|$ (the element count for finite sets).
+    \item The \key{Cartesian product} is $A \times B = \{(a, b) \mid a \in A, \; b \in B\}$.
+\end{itemize}
+\end{defi}
+
+\begin{defi}{Well-Definedness}
+A mathematical rule or function is \key{well-defined} if its assignment is completely unambiguous. This means that:
+\begin{itemize}
+    \item Every valid input maps to exactly one unique output.
+    \item The output depends strictly on the value of the input, not on how that input is structurally represented or written (e.g., $\frac{1}{2}$ vs $\frac{2}{4}$, or coset representatives $gH$ vs $g'H$).
+\end{itemize}
+To formally prove a function $f: A \to B$ is well-defined when elements can have multiple representations:
+\begin{enumerate}
+    \item Assume two representatives yield the same input element: $x = y$.
+    \item Apply the structural definition to evaluate both $f(x)$ and $f(y)$.
+    \item Show that the outputs are identical: $f(x) = f(y)$.
+    \item Redo this $\forall x, y$.
+\end{enumerate}
+\end{defi}
+
+\begin{defi}{Image, Preimage, and Fibers}
+Let $f : A \to B$ be a function.
+\begin{enumerate}
+    \item The \key{range} or \key{image} of $f$ is the subset:
+    $$f(A) = \{b \in B \mid \exists a \in A \text{ s.t. } f(a) = b\}$$
+    \item For a subset $C \subseteq B$, the \key{preimage} or \key{inverse image} is:
+    $$f^{-1}(C) = \{a \in A \mid f(a) \in C\}$$
+    \item For a single point $b \in B$, the preimage $f^{-1}(\{b\})$ is called the \key{fiber} of $f$ over $b$.
+\end{enumerate}
+\end{defi}
+
+\begin{ther}{Inverse Invariants and Finite Bijections}
+Let $f : A \to B$.
+\begin{enumerate}
+    \item $f$ is injective $\iff f$ has a left inverse.
+    \item $f$ is surjective $\iff f$ has a right inverse.
+    \item $f$ is a bijection $\iff \exists ! \, f^{-1} : B \to A \text{ s.t. } f \circ f^{-1} = \text{id}_B \text{ and } f^{-1} \circ f = \text{id}_A$.
+    \item If $|A| = |B| < \infty$, then: $f \text{ is bijective} \iff f \text{ is injective} and f \text{ is surjective}$.
+\end{enumerate}
+\end{ther}
+
+\begin{defi}{Permutations, Restrictions, and Extensions}
+\begin{enumerate}
+    \item A \key{permutation} of $A$ is a bijection $f : A \xrightarrow{\cong} A$.
+    \item For $A \subseteq B$ and $f : B \to C$, the \key{restriction} of $f$ to $A$ is $f\vert_A : A \to C$. Ex domain is not range we want injective.
+    \item For $A \subseteq B$ and $g : A \to C$, an \key{extension} of $g$ to $B$ is any $f : B \to C$ satisfying $f\vert_A = g$. Opposite restriction and has to perserve original funciton.
+\end{enumerate}
+\end{defi}
+
+\begin{defi}{Binary Relations and Equivalence Relations}
+Let $A$ be a nonempty set.
+\begin{enumerate}
+    \item A \key{binary relation} on $A$ is a subset $R \subseteq A \times A$. We write $a \sim b$ if $(a, b) \in R$.
+    \item An equavalence relation is a type of binary relation that generalizes =. A relation $\sim$ is an \key{equivalence relation} if it satisfies:
+    \begin{enumerate}
+        \item \textbf{Reflexivity:} $\forall a \in A \implies a \sim a$. Everything must be related to itself.
+        \item \textbf{Symmetry:} $a \sim b \implies b \sim a \quad \forall a, b \in A$. It's a two way street.
+        \item \textbf{Transitivity:} $a \sim b \text{ and } b \sim c \implies a \sim c \quad \forall a, b, c \in A$. Connections follow each other.
+    \end{enumerate}
+    \item The \key{equivalence class} of $a \in A$ is $[a] = \{x \in A \mid x \sim a\}$. Any element $x \in [a]$ is a \key{representative} of that class.
+\end{enumerate}
+\end{defi}
+
+\begin{defi}{Partition of a Set}
+A \key{partition} of $A$ is a collection of nonempty subsets $\{A_i \mid i \in I\}$ satisfying:
+\begin{enumerate}
+    \item \textbf{Covering:} $A = \bigcup_{i \in I} A_i$.
+    \item \textbf{Disjointness:} $A_i \cap A_j = \emptyset \quad \forall i, j \in I \text{ with } i \neq j$.
+\end{enumerate}
+\end{defi}
+
+\begin{ther}{Equivalence Relations and Partitions}
+Let $A \neq \emptyset$.
+\begin{enumerate}
+    \item Every equivalence relation $\sim$ on $A$ induces a partition of $A$ via its distinct equivalence classes (equivalence relation induces partitions which are equivalence classes). An equivalence class $[a]$ is the bucket containing all elements that are related to $a$. Pieces do not overlap.
+    \item Every partition $\{A_i \mid i \in I\}$ of $A$ defines a unique equivalence relation on $A$ where $a \sim b \iff a, b \in A_i$ for the same index $i$ (partition and equalience classes are almost the same). A representative is just any element you pick out of the bucket to name the bucket. Because $2 \sim 4$, the class $[2]$ is exactly the same set as the class $[4]$. Pieces put back together creates the original set.
+\end{enumerate}
+\end{ther}
+
+\begin{ex}{Relation}
+    \begin{itemize}
+        \item If $A = \{1, 2, 3\}$, then if R is "<" then: $1~2$, $1~3$, $2~3$. This is a binary relation.
+        \item Let A=Z and define $a~b$ if they both are even or odd (parity). Then $5~5$, 4~6 and $6~4$, $3~7$ and $7~11$ leads to $3~11$. This is an equavalence relation.
+        \item Using the parity example above: The equivalence class of 2 is $[2] = \{\dots, -4, -2, 0, 2, 4, 6, \dots\}$ (all even numbers).
+    \end{itemize}
+\end{ex}
+
+\subsection{Integers}
+
+\begin{ther}{Fundamental Properties of the Integers $\mathbb{Z}$}
+\begin{enumerate}
+    \item \textbf{Well-Ordering Principle:} Every nonempty subset $A \subseteq \mathbb{Z}^+$ contains a unique minimal element $m \in A$ such that $m \leq a$ for all $a \in A$.
+    \item \textbf{Divisibility:} For $a, b \in \mathbb{Z}$ with $a \neq 0$, we say $a$ \key{divides} $b$ (written $a \mid b$) if $\exists c \in \mathbb{Z}$ such that $b = ac$. Otherwise, $a \nmid b$.
+    \item \textbf{Greatest Common Divisor (gcd):} For $a, b \in \mathbb{Z} \setminus \{0\}$, there is a unique positive integer $d = (a, b)$ satisfying:
+    \begin{enumerate}
+        \item $d \mid a$ and $d \mid b$, and
+        \item if $e \mid a$ and $e \mid b$, -> $e \mid d$.
+    \end{enumerate}
+    If $(a, b) = 1$, meaning gcb(a, b)=1, then $a$ and $b$ are \key{relatively prime}.
+    \item \textbf{Least Common Multiple (lcm):} For $a, b \in \mathbb{Z} \setminus \{0\}$, there is a unique positive integer $l = \text{lcm}(a, b)$ satisfying: (ex 1/3+2/9)
+    \begin{enumerate}
+        \item $a \mid l$ and $b \mid l$, and
+        \item if $a \mid m$ and $b \mid m$, then $l \mid m$. 
+    \end{enumerate}
+    \textbf{Product identity:} $(a, b) \cdot \text{lcm}(a, b) = |ab|$.
+    \item \textbf{Division Algorithm:} For $a, b \in \mathbb{Z} \setminus \{0\}$, there exist unique $q, r \in \mathbb{Z}$ such that:
+    $$a = qb + r \qquad \text{where} \qquad 0 \leq r < |b|$$
+    \item \textbf{Euclidean Algorithm:} The gcd of $a, b \in \mathbb{Z} \setminus \{0\}$ can be computed via iterative division algorithm steps yielding a strictly decreasing sequence of remainders $|b| > r_0 > r_1 > \dots > r_n > 0$:
+    \begin{align*}
+        a &= q_0 b + r_0 \\
+        b &= q_1 r_0 + r_1 \\
+        r_0 &= q_2 r_1 + r_2 \\
+        &\;\vdots \\
+        r_{n-2} &= q_n r_{n-1} + r_n \\
+        r_{n-1} &= q_{n+1} r_n
+    \end{align*}
+    The last nonzero remainder $r_n$ is exactly the greatest common divisor: $r_n = (a, b)$.
+    \item[\textbf{(7)}] \textbf{Bézout's Identity:} For $a, b \in \mathbb{Z} \setminus \{0\}$, there exist (non-unique) integers $x, y \in \mathbb{Z}$ such that:
+    $$(a, b) = ax + by$$
+    Thus, the gcd is a $\mathbb{Z}$-linear combination of $a$ and $b$. The coefficients $x, y$ are computed via \key{Back-Substitution} in the Euclidean Algorithm, expressing each remainder $r_k$ in terms of $r_{k-1}$ and $r_{k-2}$. ??? when use this
+    
+    \item[\textbf{(8)}] \textbf{Primes:} An integer $p \in \mathbb{Z}^+$ is a \key{prime} if $p > 1$ and its only positive divisors are $1$ and $p$. Otherwise, $n > 1$ is \key{composite}. 
+    $$\textbf{Euclid's Lemma:} \quad \text{If } p \text{ is prime and } p \mid ab \implies p \mid a \text{ or } p \mid b.$$
+    
+    \item[\textbf{(9)}] \textbf{Fundamental Theorem of Arithmetic:} Every integer $n > 1$ factors uniquely into a product of prime powers:
+    $$n = \prod_{i=1}^s p_i^{\alpha_i} = p_1^{\alpha_1} p_2^{\alpha_2} \cdots p_s^{\alpha_s}$$
+    where $p_1 < p_2 < \dots < p_s$ are distinct primes and $\alpha_i \in \mathbb{Z}^+$.
+\end{enumerate}
+\end{ther}
+
+\begin{add}
+\textbf{GCD and LCM via Prime Factorization:} 
+Let $a = \prod p_i^{\alpha_i}$ and $b = \prod p_i^{\beta_i}$ over an identical set of prime bases (allowing exponents $\alpha_i, \beta_i \geq 0$). Then: ??? wtf is this
+$$(a, b) = \prod_{i=1}^s p_i^{\min(\alpha_i, \beta_i)} \qquad \text{and} \qquad \text{lcm}(a, b) = \prod_{i=1}^s p_i^{\max(\alpha_i, \beta_i)}$$
+\end{add}
+
+\begin{ex}{Prime Factorization vs. Euclidean Algorithm}
+Let $a = 57970 = 2 \cdot 5 \cdot 11 \cdot 17 \cdot 31$ and $b = 10353 = 3 \cdot 7 \cdot 17 \cdot 29$. Their intersecting primes immediately yield $(a, b) = 17$. 
+However, because prime factorization becomes computationally unfeasible for large integers, it is an inefficient method for finding divisors in practice. The Euclidean Algorithm remains the optimal algorithmic pathway for determining greatest common divisors rapidly without factoring.
+\end{ex}
+
+\begin{defi}{Euler $\varphi$-function}
+For $n \in \mathbb{Z}^+$, the \key{Euler $\varphi$-function} (totient function) $\varphi(n)$ counts the number of positive integers $a \leq n$ such that $(a, n) = 1$. ??? What does this mean
+\end{defi}
+
+\begin{ther}{Properties and Evaluation of $\varphi(n)$}
+\begin{enumerate}
+    \item \textbf{Prime Powers:} For a prime $p$ and $a \in \mathbb{Z}^+$: ??? all of this when used what is
+    $$\varphi(p^a) = p^a - p^{a-1} = p^{a-1}(p - 1)$$
+    For a single prime power ($a=1$), this collapses to $\varphi(p) = p - 1$.
+    \item \textbf{Multiplicativity:} The function $\varphi$ is multiplicative across coprime boundaries:
+    $$\varphi(ab) = \varphi(a)\varphi(b) \qquad \text{if } (a, b) = 1$$
+    \item \textbf{General Formula:} Combining these properties with the Fundamental Theorem of Arithmetic, if $n = p_1^{\alpha_1} p_2^{\alpha_2} \cdots p_s^{\alpha_s}$, then:
+    $$\varphi(n) = \prod_{i=1}^s \varphi(p_i^{\alpha_i}) = \prod_{i=1}^s p_i^{\alpha_i-1}(p_i - 1)$$
+\end{enumerate}
+\end{ther}
+
+\subsection{Integers modulo n}
+
+\begin{defi}{Modular Congruence and $\mathbb{Z}/n\mathbb{Z}$}
+Fix $n \in \mathbb{Z}^+$. Define a binary relation on $\mathbb{Z}$ by:
+$$a \sim b \iff n \mid (b - a)$$
+This relation is an equivalence relation, denoted $a \equiv b \pmod n$ (\key{congruence modulo $n$}). 
+
+The equivalence class of $a \in \mathbb{Z}$ is its \key{congruence class} (or \key{residue class}):
+$$\bar{a} = [a] = \{a + kn \mid k \in \mathbb{Z}\} = \{a, a \pm n, a \pm 2n, \dots\}$$
+There are exactly $n$ distinct congruence classes, partitioning $\mathbb{Z}$ into:
+$$\mathbb{Z}/n\mathbb{Z} = \{\bar{0}, \bar{1}, \bar{2}, \dots, \overline{n-1}\}$$
+This set of classes is called the \key{integers modulo $n$}. Mapping an integer to its unique representative in $[0, n-1]$ is called \key{reducing $a$ mod $n$}.
+\end{defi}
+
+\begin{defi}{Modular Arithmetic in $\mathbb{Z}/n\mathbb{Z}$}
+For any classes $\bar{a}, \bar{b} \in \mathbb{Z}/n\mathbb{Z}$, addition and multiplication are defined by:
+$$\bar{a} + \bar{b} = \overline{a + b} \qquad \text{and} \qquad \bar{a} \cdot \bar{b} = \overline{ab}$$
+\end{defi}
+
+\begin{ex}{Modular Arithmetic in $\mathbb{Z}/12\mathbb{Z}$}
+Consider $\mathbb{Z}/12\mathbb{Z} = \{\bar{0}, \bar{1}, \dots, \overline{11}\}$. Let $\bar{a} = \bar{5}$ and $\bar{b} = \bar{8}$.
+\begin{enumerate}
+    \item \textbf{Addition Consistency:}
+    $$\text{Standard Representatives: } 5 \in \bar{5}, \; 8 \in \bar{8} \implies \bar{5} + \bar{8} = \overline{5 + 8} = \overline{13} = \bar{1}$$
+    $$\text{Alternate Representatives: } 17 \in \bar{5}, \; -28 \in \bar{8} \implies \bar{5} + \bar{8} = \overline{17 + (-28)} = \overline{-11} = \bar{1}$$
+    \item \textbf{Multiplication Consistency:}
+    $$\bar{5} \cdot \bar{8} = \overline{5 \cdot 8} = \overline{40} = \bar{4} \qquad (\text{since } 40 = 3 \cdot 12 + 4)$$
+\end{enumerate}
+The operations of addition and multiplication on $\mathbb{Z}/n\mathbb{Z}$ are well-defined. If $a_1 \equiv b_1 \pmod n$ and $a_2 \equiv b_2 \pmod n$, then:
+$$a_1 + a_2 \equiv b_1 + b_2 \pmod n \qquad \text{and} \qquad a_1 a_2 \equiv b_1 b_2 \pmod n$$
+\end{ex}
+
+\begin{add}
+\textbf{Quotient Analogy:} Adding and multiplying equivalence classes via arbitrary representatives is a structural precursor to \key{quotient constructions}. A familiar instance is the field of rational numbers $\mathbb{Q}$, where a single fraction represents a full equivalence class of equivalent expressions (e.g., $\frac{1}{2} = \frac{2}{4} = \frac{-3}{-6}$). Arithmetic operations require tracking equivalence under a common denominator representation, proving invariant regardless of the initial fractions picked.
+\end{add}
+
+\begin{add}
+\textbf{Coprimality of Classes:} If $(a, n) = 1$ for some representative $a \in \bar{a}$, then $(a + kn, n) = 1$ for all $k \in \mathbb{Z}$. Thus, the property of being relatively prime to the modulus is an invariant ??? whole and this ??? of the entire congruence class.
+\end{add}
+
+\begin{defi}{The Group of Units $(\mathbb{Z}/n\mathbb{Z})^\times$}
+The set of congruence classes relatively prime to $n$ forms a group under multiplication modulo $n$, denoted $(\mathbb{Z}/n\mathbb{Z})^\times$:
+$$(\mathbb{Z}/n\mathbb{Z})^\times = \{\bar{a} \in \mathbb{Z}/n\mathbb{Z} \mid (a, n) = 1\}$$
+The order of this group is given by the Euler totient function: $|(\mathbb{Z}/n\mathbb{Z})^\times| = \varphi(n)$.
+\end{defi}
+
+\begin{ex}{Units and Inverses modulo 9}
+For $n = 9$, we have $\varphi(9) = 9(1 - \frac{1}{3}) = 6$. The set of units is:
+$$(\mathbb{Z}/9\mathbb{Z})^\times = \{\bar{1}, \bar{2}, \bar{4}, \bar{5}, \bar{7}, \bar{8}\}$$
+Their corresponding multiplicative inverses ($\bar{a} \cdot \bar{a}^{-1} = \bar{1}$) are paired as follows: ??? welp ex
+$$\bar{1}^{-1} = \bar{1}, \quad \bar{2}^{-1} = \bar{5}, \quad \bar{4}^{-1} = \bar{7}, \quad \bar{5}^{-1} = \bar{2}, \quad \bar{7}^{-1} = \bar{4}, \quad \bar{8}^{-1} = \bar{8}$$
+\end{ex}
+
+\begin{ther}{Computing Multiplicative Inverses via Bézout's Identity}
+If $(a, n) = 1$, the Extended Euclidean Algorithm produces coefficients $x, y \in \mathbb{Z}$ satisfying:
+$$ax + ny = 1 \implies ax \equiv 1 \pmod n$$
+Thus, the class $\bar{x}$ is the unique multiplicative inverse of $\bar{a}$ in $(\mathbb{Z}/n\mathbb{Z})^\times$. ??? wtf
+\end{ther}
+
+\begin{ex}{Multiplicative Inverse modulo 60}
+Find the multiplicative inverse of $\overline{17}$ in $\mathbb{Z}/60\mathbb{Z}$. ??? help whole ex
+\begin{enumerate}
+    \item \textbf{Forward Euclidean Pass:}
+    \begin{align*}
+        60 &= 3 \cdot 17 + 9 \\
+        17 &= 1 \cdot 9 + 8 \\
+        9 &= 1 \cdot 8 + 1 \implies (17, 60) = 1
+    \end{align*}
+    \item \textbf{Backward Bézout substitution:}
+    \begin{align*}
+        1 &= 9 - 1 \cdot \mathbf{8} \\
+        &= 9 - 1 \cdot (17 - 1 \cdot 9) &&= 2 \cdot \mathbf{9} - 1 \cdot 17 \\
+        &= 2 \cdot (60 - 3 \cdot 17) - 1 \cdot 17 &&= 2 \cdot 60 - 7 \cdot 17
+    \end{align*}
+\end{enumerate}
+Since $(-7) \cdot 17 + 2 \cdot 60 = 1$, we have $-7 \cdot 17 \equiv 1 \pmod{60}$. 
+Reducing the coefficient: $\overline{-7} = \overline{-7 + 60} = \overline{53}$. Thus, $\overline{17}^{-1} = \overline{53}$.
+\end{ex}
+
+\section{Chapter 1}
+
+\subsection{Binary operations and groups}
+
+\begin{defi}{Binary Operation}
+A binary operation $\star$ on a set $G$:
+\begin{itemize}
+    \item is a function $\star : G \times G \to G$. For any $a, b \in G$ we shall write $a \star b$ for $\star(a, b)$.
+    \item is associative if for all $a, b, c \in G$ we have $a \star (b \star c) = (a \star b) \star c$.
+    \item we say elements $a$ and $b$ of $G$ commute if $a \star b = b \star a$. We say $\star$ (or $G$) is commutative if for all $a, b \in G, a \star b = b \star a$.
+\end{itemize}
+\end{defi}
+
+\begin{ex}{Binary Operations}
+\begin{itemize}
+    \item $+$ is a commutative binary operation on $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$.
+    \item $\times$ is a commutative binary operation on $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$.
+    \item $-$ is a noncommutative binary operation on $\mathbb{Z}$, where $-(a, b) = a - b$. The map $a \mapsto -a$ is not a binary operation (not binary). Howevere this is not tue on $\mathbb{Z}^+$ as in N withotu 0 nor $\mathbb{Q}^+$, $\mathbb{R}^+$ because for $a, b \in \mathbb{Z}^+$ with $a < b$, $a - b \notin \mathbb{Z}^+$, that is, $-$ does not map $\mathbb{Z}^+ \times \mathbb{Z}^+$ into $\mathbb{Z}^+$.
+    \item Taking the vector cross-product of two vectors in $\mathbb{R}^3$ is a binary operation which is not associative and not commutative.
+\end{itemize}
+\end{ex}
+
+\begin{defi}{Group}
+\begin{itemize}
+    \item A group is an ordered pair $(G, \star)$ where $G$ is a set and $\star$ is a binary operation on $G$ (meaning under closure) and satisfying the following axioms:
+    \begin{enumerate}
+        \item \textbf{Associative}: $(a \star b) \star c = a \star (b \star c)$, for all $a, b, c \in G$, i.e., $\star$ is associative,
+        \item \textbf{Unit element}: there exists an element $e$ in $G$, called an identity of $G$, such that for all $a \in G$ we have $a \star e = e \star a = a$,
+        \item \textbf{Inverse}: for each $a \in G$ there is an element $a^{-1}$ of $G$, called an inverse of $a$, such that $a \star a^{-1} = a^{-1} \star a = e$.
+    \end{enumerate}
+    \item The group $(G, \star)$ is called abelian (or commutative) if $a \star b = b \star a$ for all $a, b \in G$.
+\end{itemize}
+\end{defi}
+
+\begin{ex}{Groups}
+\begin{itemize}
+    \item $\mathbb{Z}, \mathbb{Q}, \mathbb{R}$ and $\mathbb{C}$ are groups under $+$ with $e = 0$ and $a^{-1} = -a$, for all $a$.
+    \item $\mathbb{Q} - \{0\}, \mathbb{R} - \{0\}, \mathbb{C} - \{0\}, \mathbb{Q}^+, \mathbb{R}^+$ are groups under $\times$ with $e = 1$ and $a^{-1} = \frac{1}{a}$, for all $a$. Note however that $\mathbb{Z} - \{0\}$ is not a group under $\times$.
+    \item The axioms for a vector space $V$ include those axioms which specify that $(V, +)$ is an abelian group (the operation $+$ is called vector addition). Thus any vector space such as $\mathbb{R}^n$ is, in particular, an additive group.
+    \item For $n \in \mathbb{Z}^+$, $\mathbb{Z}/n\mathbb{Z}$ is an abelian group under the operation $+$ of addition of residue classes. This binary operation $+$ is well defined and associative. The identity in this group is the element $\bar{0}$ and for each $\bar{a} \in \mathbb{Z}/n\mathbb{Z}$, the inverse of $\bar{a}$ is $\overline{-a}$. Henceforth, when we talk about the group $\mathbb{Z}/n\mathbb{Z}$ it will be understood that the group operation is addition of classes mod $n$. Not a group without +.
+    \item For $n \in \mathbb{Z}^+$, the set $(\mathbb{Z}/n\mathbb{Z})^\times$ of equivalence classes $\bar{a}$ which have multiplicative inverses mod $n$ is an abelian group under multiplication of residue classes. It is well defined and associative. The identity of this group is the element $\bar{1}$ and, by definition of $(\mathbb{Z}/n\mathbb{Z})^\times$, each element has a multiplicative inverse. Henceforth, when we talk about the group $(\mathbb{Z}/n\mathbb{Z})^\times$ it will be understood that the group operation is multiplication of classes mod $n$. Same reason as above example.
+    \item If $(A, \star)$ and $(B, \diamond)$ are groups, we can form a new group $A \times B$, called their \textit{direct product}, whose elements are those in the Cartesian product $A \times B = \{(a, b) \mid a \in A, \; b \in B\}$ and whose operation is defined componentwise: $(a_1, b_1)(a_2, b_2) = (a_1 \star a_2, \; b_1 \diamond b_2).$ For example, if we take $A = B = \mathbb{R}$ (both operations addition), $\mathbb{R} \times \mathbb{R}$ is the familiar Euclidean plane. 
+\end{itemize}
+\end{ex}
+
+\begin{ther}{Properties of Groups}
+If $G$ is a group under the operation $\star$, then:
+\begin{enumerate}
+    \item the identity of $G$ is unique
+    \item for each $a \in G$, $a^{-1}$ is uniquely determined
+    \item $(a^{-1})^{-1} = a$ for all $a \in G$
+    \item $(a \star b)^{-1} = (b^{-1}) \star (a^{-1})$
+    \item for any $a_1, a_2, \dots, a_n \in G$ the value of $a_1 \star a_2 \star \dots \star a_n$ is independent of how the expression is bracketed (\textit{generalized associative law}).
+\end{enumerate}
+\end{ther}
+
+\begin{add}
+    Proof exists in KTH lecture notes Ipad and Dummit book. Also genreally a random operation will be written $\circ$ or omitted and identity we denote as 1. This implies $a\circ a \circ \dots \circ a = a^n$ where $a^0=1$.
+\end{add}
+
+\begin{ther}{Cancellation Laws}
+Let $G$ be a group and let $a, b \in G$. The equations $a$x $= b$ and $ya = b$ have unique solutions for $x, y \in G$. In particular, the left and right cancellation laws hold in $G$, i.e.,
+\begin{enumerate}
+    \item if $au = av$, then $u = v$, and
+    \item if $ub = vb$, then $u = v$.
+\end{enumerate}
+\begin{add}
+To prove that an element is the unique inverse or identity in a group, you only need to verify the equation holds from one side rather than checking both sides for all elements. This is because of left and right cancellation laws. See proof in Dummit or Ipad notes KTH.
+\end{add}
+\end{ther}
+
+\begin{defi}{Order of an Element}
+For $G$ a group and $x \in G$ define the \textit{order} of $x$ to be the smallest positive integer $n$ such that $x^n = 1$, and denote this integer by $|x|$. In this case $x$ is said to be of \textit{order $n$}. If no positive power of $x$ is the identity, the order of $x$ is defined to be infinity and $x$ is said to be of infinite order.
+\end{defi}
+
+\begin{add}
+OBS: |x| can bu used for many things like absolute value and cardinality/order (nr of elements in a set) but they are related.
+\end{add}
+
+\begin{ex}{Order of Elements \& Group Tables}
+\begin{itemize}
+    \item An element of a group has order 1 if and only if it is the identity.
+    \item In the additive groups $\mathbb{Z}, \mathbb{Q}, \mathbb{R}$ or $\mathbb{C}$ every nonzero (i.e., nonidentity) element has infinite order.
+    \item In the multiplicative groups $\mathbb{R} - \{0\}$ or $\mathbb{Q} - \{0\}$ the element $-1$ has order 2 and all other nonidentity elements have infinite order.
+    \item In the additive group $\mathbb{Z}/9\mathbb{Z}$ the element $\bar{6}$ has order 3, since $\bar{6} \neq \bar{0}$, $\bar{6} + \bar{6} = \overline{12} = \bar{3} \neq \bar{0}$, but $\bar{6} + \bar{6} + \bar{6} = \overline{18} = \bar{0}$, the identity in this group. Similarly, the order of the element $\bar{5}$ is 9.
+    \item In the multiplicative group $(\mathbb{Z}/7\mathbb{Z})^\times$ the element $\bar{3}$ has order 6, since $3^6$ is the smallest positive power of 3 that is congruent to 1 modulo 7.
+\end{itemize}
+\end{ex}
+
+\begin{defi}{Multiplication Table / Group Table}
+Let $G = \{g_1, g_2, \dots, g_n\}$ be a finite group with $g_1 = 1$. The \textit{multiplication table} or \textit{group table} of $G$ is the $n \times n$ matrix whose $i, j$ entry is the group element $g_i g_j$.
+\end{defi}
+
+\begin{aha}
+    This is used for like dots of information but one can also use graphs like homomorphism to see the relations easier.
+\end{aha}
+
+\subsubsection{Dihedral Groups}
+
+\begin{defi}{Symmetry}
+For each $n \in \mathbb{Z}^+, n \geq 3$ let $D_{2n}$ be the set of symmetries of a regular $n$-gon. Label each verticies. Then each symmetry $s$ can be described uniquely by the corresponding permutation $\sigma$ of $\{1, 2, 3, \dots, n\}$ where if the symmetry $s$ puts vertex $i$ in the place where vertex $j$ was originally, then $\sigma$ is the permutation sending $i$ to $j$. 
+\end{defi}
+
+\begin{ex}{Symmetry}
+For instance, if $s$ is a rotation of $2\pi/n$ radians clockwise about the center of the $n$-gon, then $\sigma$ is the permutation sending $i$ to $i + 1, 1 \leq i \leq n - 1$, and $\sigma(n) = 1$. 
+\end{ex}
+
+\begin{ex}{Dihedral Group $D_{2n}$}
+Now make $D_{2n}$ into a group by defining $st$ for $s, t \in D_{2n}$ to be the symmetry obtained by first applying $t$ then $s$ to the $n$-gon. If $s, t$ effect the permutations $\sigma, \tau$, respectively on the vertices, then $st$ effects $\sigma \circ \tau$. The binary operation on $D_{2n}$ is associative (composition of functions is associative). The identity of $D_{2n}$ is the identity symmetry denoted by $1$, and the inverse of $s \in D_{2n}$ is the symmetry which reverses all rigid motions of $s$. $|D_{2n}| = 2n$ is called the \textit{dihedral group of order $2n$}. ($D_{2n}=D_n$ where in the right n is verticies but 2n means the order of the group i.e the amount of symmetries of both reflection and rotation). OBS origin should always be included.
+\end{ex}
+
+\begin{ther}{Calculations in Dihedral Groups}
+\begin{enumerate}
+    \item $1, r, r^2, \dots, r^{n-1}$ are all distinct and $r^n = 1$, so $|r| = n$.
+    \item $|s| = 2$.
+    \item $s \neq r^i$ for any $i$. Meaning reflections can't become rotations and vice versa.
+    \item $sr^i \neq sr^j$, for all $0 \leq i, j \leq n - 1$ with $i \neq j$, so
+    $$D_{2n} = \{1, r, r^2, \dots, r^{n-1}, s, sr, sr^2, \dots, sr^{n-1}\}$$
+    i.e., each element can be written \textit{uniquely} in the form $s^k r^i$ for some $k = 0$ or $1$ and $0 \leq i \leq n - 1$.
+    \item $rs = sr^{-1}$. $r$ and $s$ do not commute.
+    \item $r^i s = sr^{-i}$, for all $0 \leq i \leq n$. 
+\end{enumerate}
+\end{ther}
+
+\begin{defi}{Generators, Relations \& Presentations}
+\begin{itemize}
+    \item A subset $S\subset G$ with the property that $\forall g\in G$ can be written as a (finite) product of elements of $S$ and their inverses is called a \textit{set of generators} of $G$. In other words, $G = \langle S \rangle$ and say $G$ \textit{is generated by $S$} or $S$ \textit{generates $G$}. 
+    \item Any equations in a general group $G$ that the generators satisfy are called \textit{relations} in $G$. For ex, ???.
+    \item ??? all of it ! In general, if some group $G$ is generated by a subset $S$ and there is some collection of relations, say $R_1, R_2, \dots, R_m$ (here each $R_i$ is an equation in the elements from $S \cup \{1\}$) such that any relation among the elements of $S$ can be deduced from these, we shall call these generators and relations a \textit{presentation} of $G$ and write $G = \langle S \mid R_1, R_2, \dots, R_m \rangle$.
+\end{itemize}
+\end{defi}
+
+\begin{ex}{Generators and relations}
+\begin{enumerate}
+    \item The integer 1 is a generator for the additive group $\mathbb{Z}$ of integers since every integer is a sum of a finite number of $+1$'s and $-1$'s, so $\mathbb{Z} = \langle 1 \rangle$.
+    \item By property (4) of $D_{2n}$ the set $S = \{r, s\}$ is a set of generators of $D_{2n}$, so $D_{2n} = \langle r, s \rangle$. We shall see later that in a finite group $G$ the set $S$ generates $G$ if every element of $G$ is a finite product of elements of $S$ (i.e., it is not necessary to include the inverses of the elements of $S$ as well).
+    \item The three relations $r^n = 1$, $s^2 = 1$, and $rs = sr^{-1}$ form a complete presentation for $D_{2n}$ because any other group relation can be derived entirely from them.
+    \item One presentation for the dihedral group $D_{2n}$ (using the generators and relations above) is then
+    $$D_{2n} = \langle r, s \mid r^n = s^2 = 1, \; rs = sr^{-1} \rangle.$$
+\end{enumerate}
+\end{ex}
+
+\begin{add}
+Be careful how groups are represented. Small changes can make intfinite/finite gorups or hidden relations may cause new properties to a group.
+\end{add}
+
+\subsubsection{Symmetric Groups}
+
+\begin{defi}{Symmetric Group $S_\Omega$}
+Let $\Omega \neq \emptyset$. The \key{symmetric group on $\Omega$} is $(S_\Omega, \circ)$, where $S_\Omega = \{\sigma : \Omega \xrightarrow{\cong} \Omega\}$ is the set of all permutations (bijections) of $\Omega$, not the elements of $\Omega$ itself.
+\end{defi}
+
+\begin{prf}{Group Axioms for $(S_\Omega, \circ)$}
+\begin{enumerate}
+    \item \textbf{Closure:} $\forall \sigma, \tau \in S_\Omega \implies \sigma \circ \tau \in S_\Omega$ (composition of bijections is bijective).
+    \item \textbf{Associativity:} $\forall \sigma, \tau, \rho \in S_\Omega \implies (\sigma \circ \tau) \circ \rho = \sigma \circ (\tau \circ \rho)$ (inherent to function composition).
+    \item \textbf{Identity:} $\exists 1 \in S_\Omega \text{ s.t. } 1(a) = a, \forall a \in \Omega \implies \sigma \circ 1 = 1 \circ \sigma = \sigma, \forall \sigma \in S_\Omega$.
+    \item \textbf{Inverse:} $\forall \sigma \in S_\Omega, \exists \sigma^{-1} \in S_\Omega \text{ s.t. } \sigma \circ \sigma^{-1} = \sigma^{-1} \circ \sigma = 1$.
+\end{enumerate}
+\end{prf}
+
+\begin{ther}{Order and Cycle Decomposition of $S_n$}
+\begin{enumerate}
+    \item \textbf{Order of $S_n$:} The order of the symmetric group is $|S_n| = n!$.
+    \item \textbf{Cycle Decomposition:} Every permutation $\sigma \in S_n$ can be uniquely decomposed into a product of disjoint cycles. 
+    \item \textbf{abelian:} for $n\geq 3$ $S_n$ is non abilian. 
+\end{enumerate}
+\end{ther}
+\begin{prf}{Order and Cycle Decomposition}
+\begin{enumerate}
+    \item Since $\Omega = \{1, 2, \dots, n\}$ is finite, its bijections are exactly its injections. Constructing an injection $\sigma : \Omega \to \Omega$ yields $n$ choices for $\sigma(1)$, $n-1$ choices for $\sigma(2)$, down to $1$ choice for $\sigma(n)$. Totaling:
+    $$|S_n| = n \cdot (n-1) \cdot (n-2) \cdots 2 \cdot 1 = n!$$
+    
+    \item A cycle $(a_1 \; a_2 \; \dots \; a_m)$ defines the permutation:
+    $$\sigma(a_i) = a_{i+1} \quad (1 \leq i \leq m-1), \quad \sigma(a_m) = a_1$$
+    For any general $\sigma \in S_n$, partitioning $\Omega$ into $k$ disjoint cycles yields:
+    $$\sigma = (a_1 \; \dots \; a_{m_1})(a_{m_1+1} \; \dots \; a_{m_2})\dots(a_{m_{k-1}+1} \; \dots \; a_{m_k})$$
+    where the action on any $x \in \Omega$ maps to its right-neighbor inside its cycle, or wraps around to the start if $x$ hits a right parenthesis since for example $(2 \; 1 \; 3)$ is the permutation which maps 2 to 1, 1 to 3 and 3 to 2.
+\end{enumerate}
+\end{prf}
+
+\begin{ex}{Cycle Decomposition Calculation}
+Let $\sigma \in S_{13}$ be the permutation defined by:
+\begin{align*}
+    \sigma(1) &= 12, & \sigma(2) &= 13, & \sigma(3) &= 3,  & \sigma(4) &= 1,  & \sigma(5) &= 11, \\
+    \sigma(6) &= 9,  & \sigma(7) &= 5,  & \sigma(8) &= 10, & \sigma(9) &= 6,  & \sigma(10) &= 4, \\
+    \sigma(11) &= 7, & \sigma(12) &= 8, & \sigma(13) &= 2.
+\end{align*}
+\textbf{Decomposition Result:}
+$$\sigma = (1 \; 12 \; 8 \; 10 \; 4)(2 \; 13)(3)(5 \; 11 \; 7)(6 \; 9)$$
+\end{ex}
+
+\begin{ex}{Cycle Decomposition Algroithm}
+To decompose any permutation $\sigma \in S_n$ into disjoint cycles, iterate through the unvisited elements of $\{1, 2, \dots, n\}$ using these three core execution phases:
+
+\begin{enumerate}
+    \item \textbf{Initialize:} Choose the smallest unvisited element $a \in \{1, 2, \dots, n\}$ to open a new tracking path. Open a left parenthesis: $(a$
+    \item \textbf{Trace Orbit:} Evaluate successive images $\sigma^k(a)$ to build out the sequence: $(a \;\; \sigma(a) \;\; \sigma^2(a) \;\; \dots)$
+    \item \textbf{Close:} When an image maps directly back to the starting anchor element ($\sigma^k(a) = a$), close the sub-cycle with a right parenthesis $)$. Loop back to step 1 until all elements $1$ through $n$ have been exhausted.
+    \item \textbf{Remove cycle of 1:} Remove all cyckles of 1 in your disjoint cycles. 
+\end{enumerate}
+\end{ex}
+
+\begin{add}
+Cycles of length 1 (such as $(3)$ above) denote fixed points where $\sigma(x) = x$. In standard mathematical practice, these singletons are often omitted from the final product string when the total context $n$ is clearly understood.
+\end{add}
+
+\begin{defi}{Length of a Cycle \& Disjoint Cycles}
+The \textit{length} of a cycle is the number of integers which appear in it. A cycle of length $t$ is called a \textit{$t$-cycle}. Two cycles are called \textit{disjoint} if they have no numbers in common. This allows a permutation to represent the same action across any $S_m$ for $m \geq n$ (e.g., $(1 \; 2)$ transposes $1$ and $2$ in $S_2, S_3,$ or $S_{100}$) ??? meaning.
+\end{defi}
+
+\begin{ex}{The Symmetric Group $S_3$}
+The $3! = 6$ elements of $S_3$ and their corresponding cycle decompositions are:
+\begin{align*}
+    \text{Identity:} \quad &\sigma_1 = \text{id} &&\implies 1 \\
+    \text{Transpositions:} \quad &\sigma_2 = (2 \mapsto 3, 3 \mapsto 2) &&\implies (2 \; 3) \\
+    &\sigma_3 = (1 \mapsto 3, 3 \mapsto 1) &&\implies (1 \; 3) \\
+    &\sigma_4 = (1 \mapsto 2, 2 \mapsto 1) &&\implies (1 \; 2) \\
+    \text{3-Cycles:} \quad &\sigma_5 = (1 \mapsto 2 \mapsto 3 \mapsto 1) &&\implies (1 \; 2 \; 3) \\
+    &\sigma_6 = (1 \mapsto 3 \mapsto 2 \mapsto 1) &&\implies (1 \; 3 \; 2)
+\end{align*}
+\end{ex}
+
+\begin{ther}{Inverses and Composition in $S_n$}
+\begin{enumerate}
+    \item \textbf{Inverses:} The cycle decomposition of $\sigma^{-1}$ is obtained by reversing the sequence of every individual cycle in $\sigma$. Have the smallest element first in any cycle (convention, the rearanging doesn't change the permutation) how?!?! ??? Bc cycle of decomposition of each permutation is a unique way of expreesing a permutatation as a product of disjoint cycles (up to rearranging and cyclically permuting the numbers in each cycle) ??????????
+    \item \textbf{Composition Direction:} Function compositions $\sigma \circ \tau$ are explicitly evaluated from \textbf{right to left} by tracking the serial orbit of each element. ??? why. Rearranging cycles in any product of disjoint cycles does not change the permutation (even the number of cycles and be permuted withotu altering the permutation), i.e $(a_1,...,a_m)=(a_m,...,a_1)$ etc. ??? so diffrence between this rearanging vs permutation?
+\end{enumerate}
+\end{ther}
+
+\begin{ex}{Inversion and Composition Calculation}
+\textbf{1. Inversion Example:} Given $\sigma = (1 \; 12 \; 8 \; 10 \; 4)(2 \; 13)(5 \; 11 \; 7)(6 \; 9) \in S_{13}$:
+$$\sigma^{-1} = (4 \; 10 \; 8 \; 12 \; 1)(13 \; 2)(7 \; 11 \; 5)(9 \; 6)$$
+
+\textbf{2. Composition Example:} Compute the product $(1 \; 2 \; 3) \circ (1 \; 2)(3 \; 4)$:
+\begin{align*}
+    1 &\overset{\text{right}}{\longmapsto} 2 \overset{\text{left}}{\longmapsto} 3 \implies 1 \mapsto 3 \\
+    3 &\overset{\text{right}}{\longmapsto} 4 \overset{\text{left}}{\longmapsto} 4 \implies 3 \mapsto 4 \\
+    4 &\overset{\text{right}}{\longmapsto} 3 \overset{\text{left}}{\longmapsto} 1 \implies 4 \mapsto 1 \quad \text{(closes the cycle: } (1 \; 3 \; 4)\text{)} \\
+    2 &\overset{\text{right}}{\longmapsto} 1 \overset{\text{left}}{\longmapsto} 2 \implies 2 \mapsto 2 \quad \text{(fixed point, omitted) also if back to 1 in end??? why}
+\end{align*}
+$$\text{Final Result:} \quad (1 \; 2 \; 3) \circ (1 \; 2)(3 \; 4) = (1 \; 3 \; 4)$$
+
+\textbf{Non-Commutativity Examples:}
+$$(1 \; 2) \circ (1 \; 3) = (1 \; 3 \; 2) \qquad \text{whereas} \qquad (1 \; 3) \circ (1 \; 2) = (1 \; 2 \; 3)$$
+\end{ex}
+
+\begin{add}
+Because $(1 \; 2) \circ (1 \; 3) \neq (1 \; 3) \circ (1 \; 2)$, the symmetric group $S_n$ is \key{non-abelian} for all $n \geq 3$ (where n represents amount of elements - not lenght of chain but amoutn of diffrent numbers). Opposite holds ???
+\end{add}
+
+\begin{ther}{Commutativity of Disjoint Cycles}
+Let $\sigma, \tau \in S_n$ be cycles. If $\sigma$ and $\tau$ are \key{disjoint} (meaning they permute mutually exclusive sets of integers), then they commute: $\sigma \circ \tau = \tau \circ \sigma$. permute mutually exlusive ??? mean what
+\end{ther}
+
+\begin{ther}{Order of a Permutation with Equal Cycle Lengths}
+Let $\sigma \in S_m$ be a permutation whose disjoint cycle decomposition consists entirely of cycles of length $n$. Then, the order of $\sigma$ is $n$, meaning:
+$$\sigma^n = \text{id}$$
+\end{ther}
+
+\subsubsection{Matrix Groups}
+
+\begin{defi}{Field and $F^\times$}
+A \key{field} $(F, +, \cdot)$ is a set with two binary operations satisfying:
+\begin{enumerate}
+    \item $(F, +)$ is an abelian group with identity $0$.
+    \item $(F^\times, \cdot)$ is an abelian group, where $F^\times = F \setminus \{0\}$.
+    \item \textbf{Distributivity:} $\forall a, b, c \in F \implies a \cdot (b + c) = (a \cdot b) + (a \cdot c)$.
+\end{enumerate}
+In this part, we primarily use $\mathbb{Q}$, $\mathbb{R}$, and the finite field $\mathbb{Z}/p\mathbb{Z}$ (denoted $\mathbb{F}_p$ for prime $p$).
+\end{defi}
+
+\begin{defi}{General Linear Group $GL_n(F)$}
+For $n \in \mathbb{Z}^+$, the \key{general linear group of degree $n$} is the group of invertible matrices under matrix multiplication: $GL_n(F) = \{A \in M_{n \times n}(F) \mid \det(A) \neq 0\}$. 
+\end{defi}
+
+\begin{aha}
+    Think of $GL_n(F)$ like a cube that can do anything from the origin (without adding or subtracting) besides becoming zero.
+\end{aha}
+
+\begin{ther}{Orders of Finite Fields and $GL_n(F)$}
+Let $F$ be a finite field.
+\begin{enumerate}
+    \item The cardinality of $F$ must be a prime power: $|F| = p^m$ for a prime $p$ and $m \in \mathbb{Z}^+$.
+    \item If $|F| = q$, the order of the general linear group is:
+    $$|GL_n(F)| = \prod_{i=0}^{n-1} (q^n - q^i) = (q^n - 1)(q^n - q)(q^n - q^2) \cdots (q^n - q^{n-1})$$
+\end{enumerate}
+\end{ther}
+
+\subsubsection{The Quaternion Group}
+
+\begin{defi}{Quaternion Group $Q_8$}
+The \key{quaternion group} $Q_8$ is a non-abelian group of order $|Q_8| = 8$ defined on the set:
+$$Q_8 = \{\pm 1, \pm i, \pm j, \pm k\}$$
+under a multiplication operation governed by the following core generation rules:
+\begin{enumerate}
+    \item \textbf{Identity:} $1 \cdot a = a \cdot 1 = a \quad \forall a \in Q_8$.
+    \item \textbf{Central Element $-1$:} $(-1)^2 = 1$ and $(-1)a = a(-1) = -a \quad \forall a \in Q_8$.
+    \item \textbf{Squares:} $i^2 = j^2 = k^2 = -1$.
+    \item \textbf{Cyclic Products:} 
+    \begin{align*}
+        ij &= k, & jk &= i, & ki &= j \\
+        ji &= -k, & kj &= -i, & ik &= -j
+    \end{align*}
+\end{enumerate}
+\end{defi}
+
+\begin{add}
+The cyclic multiplication rules can be easily memorized using a directed clock cycle $(i \to j \to k \to i)$: multiplying along the arrow (clockwise) gives the positive remaining element, while multiplying against the arrow yields the negative remaining element.
+\end{add}
+
+\subsection{Homomorphisms and Isomorphisms}
+
+\begin{defi}{Homomorphism and Isomorphism}
+Let $(G, \star)$ and $(H, \diamond)$ be groups.
+\begin{enumerate}
+    \item A map $\varphi : G \to H$ is a \key{homomorphism} if it preserves the group operations: $\forall x, y \in G : \varphi(x \star y) = \varphi(x) \diamond \varphi(y)$.
+    \item A map $\varphi : G \to H$ is an \key{isomorphism} if it is a homomorphism and a bijection. We write $G \cong H$, meaning $G$ and $H$ share identical structural properties (e.g., commutativity).
+\end{enumerate}
+\end{defi}
+
+\begin{add}
+A group G is always isomorphic to itself. 
+\end{add}
+
+\begin{ther}{Invariance of Abelian Property under Morphisms}
+Let $G$ and $H$ be groups, and let $\varphi: G \to H$ be a group homomorphism.
+\begin{enumerate}
+    \item If $\varphi$ is an isomorphism, then $G$ is abelian if and only if $H$ is abelian.
+    \item If $\varphi$ is a homomorphism, the condition that $\varphi$ is surjective (onto) is sufficient to ensure that if $G$ is abelian, then so is $H$.
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Group Isomorphism Properties}
+\begin{enumerate}
+    \item On any collection of groups, the isomorphism relation $\cong$ is an \key{equivalence relation}. ??? expand
+    \item If $|\Delta| = |\Omega|$, then their symmetric groups are structurally identical: $S_\Delta \cong S_\Omega$. ??? expand
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Basic Properties of Homomorphisms}
+Let $\varphi : G \to H$ be a group homomorphism from $(G, \star)$ to $(H, \diamond)$. Then:
+\begin{enumerate}
+    \item \textbf{Identity Preservation:} $\varphi(1_G) = 1_H$.
+    \item \textbf{Inverse Preservation:} $\forall x \in G : \varphi(x^{-1}) = \varphi(x)^{-1}$.
+\end{enumerate}
+\end{ther}
+
+\begin{prf}{Core Properties of Homomorphisms}
+\begin{enumerate}
+    \item By the properties of the identity element in $G$, we can write $1_G \star 1_G = 1_G$. Applying $\varphi$ to both sides yields:
+    $$\varphi(1_G \star 1_G) = \varphi(1_G)$$
+    Since $\varphi$ is a homomorphism, we can expand the left side:
+    $$\varphi(1_G) \diamond \varphi(1_G) = \varphi(1_G)$$
+    Multiplying both sides on the right by $\varphi(1_G)^{-1}$ in $H$ using the group cancellation laws:
+    $$\varphi(1_G) = 1_H$$
+
+    \item For any $x \in G$, the defining property of an inverse ensures $x \star x^{-1} = 1_G$. Applying $\varphi$:
+    $$\varphi(x \star x^{-1}) = \varphi(1_G)$$
+    Using the homomorphism property on the left and identity preservation on the right:
+    $$\varphi(x) \diamond \varphi(x^{-1}) = 1_H$$
+    Similarly, starting from $x^{-1} \star x = 1_G$ yields $\varphi(x^{-1}) \diamond \varphi(x) = 1_H$. By the uniqueness of inverses within the target group $H$, it follows that:
+    $$\varphi(x^{-1}) = \varphi(x)^{-1}$$
+\end{enumerate}
+\end{prf}
+
+\begin{ex}{Group Isomorphisms}
+\begin{enumerate}
+    \item \textbf{Exponential Mapping:} The map $\exp : (\mathbb{R}, +) \to (\mathbb{R}^+, \times)$ defined by $\exp(x) = e^x$ is an isomorphism because it is bijective (with inverse $\ln x$) and satisfies the structural preservation law:
+    $$\exp(x + y) = e^{x+y} = e^x \cdot e^y = \exp(x) \times \exp(y)$$
+    
+    \item \textbf{Symmetric Groups Symmetry:} Let $\theta : \Delta \xrightarrow{\cong} \Omega$ be a bijection between sets. The isomorphism $\varphi : S_\Delta \to S_\Omega$ maps a permutation $\sigma \in S_\Delta$ to a permutation in $S_\Omega$ by shifting the underlying sets dynamically via $\theta$: ??? help much plz
+    $$\varphi(\sigma) = \theta \circ \sigma \circ \theta^{-1}$$
+    $$\text{If } \sigma(x) = y \implies \varphi(\sigma)(\theta(x)) = \theta(y)$$
+\end{enumerate}
+\end{ex}
+
+\begin{ther}{Finite Symmetric Group Isomorphisms}
+Let $\Delta$ and $\Omega$ be finite sets. If $S_\Delta \cong S_\Omega$, then $|\Delta| = |\Omega|$.
+\end{ther}
+
+\begin{prf}{Finite Symmetric Group Isomorphisms}
+An isomorphism $S_\Delta \cong S_\Omega$ implies $|S_\Delta| = |S_\Omega|$. Let $|\Delta| = n$ and $|\Omega| = m$. Since the order of a symmetric group on a set of size $k$ is $k!$, we have:
+$$n! = m! \implies n = m \implies |\Delta| = |\Omega|$$
+\end{prf}
+
+\begin{add}
+\textbf{Classification Theorems:} A major objective in abstract algebra is determining which properties $\mathcal{P}$ uniquely specify an isomorphism type. A theorem proving that any object satisfying $\mathcal{P}$ is isomorphic to a canonical group $G$ is a \key{classification theorem}.
+\end{add}
+
+\begin{ther}{Classification of Groups of Order 6}
+Up to isomorphism, there are exactly two groups of order 6:
+\begin{enumerate}
+    \item \textbf{Non-abelian case:} Any non-abelian group of order 6 is isomorphic to $S_3$.
+    \item \textbf{Abelian case:} Any abelian group of order 6 is isomorphic to $\mathbb{Z}/6\mathbb{Z}$.
+\end{enumerate}
+\end{ther}
+
+\begin{ex}{Classification Applications}
+By using the order 6 classification, we instantly establish structural equivalences without constructing explicit mappings:
+$$D_6 \cong S_3 \qquad \text{and} \qquad GL_2(\mathbb{F}_2) \cong S_3$$
+Since $S_3 \not\cong \mathbb{Z}/6\mathbb{Z}$, these groups are definitively non-abelian. ??? expand
+\end{ex}
+
+\begin{ther}{Invariants under Isomorphism}
+If $\varphi : G \xrightarrow{\cong} H$ is a group isomorphism, then the following structural properties must be preserved:
+\begin{enumerate}
+    \item \textbf{Cardinality:} $|G| = |H|$.
+    \item \textbf{Commutativity:} $G$ is abelian $\iff H$ is abelian.
+    \item \textbf{Element Orders:} $\forall x \in G : |x| = |\varphi(x)|$.
+\end{enumerate}
+\end{ther}
+
+\begin{ex}{Proving Non-Isomorphism via Invariants}
+\begin{enumerate}
+    \item $S_3 \not\cong \mathbb{Z}/6\mathbb{Z}$ because $\mathbb{Z}/6\mathbb{Z}$ is abelian while $S_3$ is non-abelian.
+    \item $(\mathbb{R}-\{0\}, \times) \not\cong (\mathbb{R}, +)$ because $(\mathbb{R}-\{0\}, \times)$ contains an element of order 2 (namely, $x = -1$ since $(-1)^2 = 1$), whereas $(\mathbb{R}, +)$ has no non-identity element of finite order. ??? explalain
+\end{enumerate}
+\end{ex}
+
+\begin{ther}{Isomorphism Criteria via Presentations}
+Let $G$ be a finite group of order $n$ with presentation $\langle s_1, \dots, s_m \mid \mathcal{R} \rangle$, and let $H$ be a group containing elements $\{r_1, \dots, r_m\}$. If the elements $r_i$ satisfy all defining relations in $\mathcal{R}$ when replacing $s_i \mapsto r_i$, then: ??? better title summary
+\begin{enumerate}
+    \item There exists a unique homomorphism $\varphi : G \to H$ mapping $\varphi(s_i) = r_i$.
+    \item \textbf{Surjectivity:} If $H = \langle r_1, \dots, r_m \rangle$, then $\varphi$ is surjective.
+    \item \textbf{Isomorphism:} If $\varphi$ is surjective and $|H| = |G| = n$, then $\varphi$ is an isomorphism ($G \cong H$).
+\end{enumerate}
+\end{ther}
+
+\begin{add}
+\textbf{Vector Space Analogy:} This matches linear transformations on finite-dimensional spaces. A linear map $T : V \to W$ is uniquely defined by choosing arbitrary images for a basis $S \subset V$ (with no structural relations to satisfy). If $\dim V = \dim W = n$ and the images span $W$, $T$ is a vector space isomorphism.
+\end{add}
+
+\begin{ex}{Homomorphisms and Classifications via Presentations}
+\begin{enumerate}
+    \item \textbf{Quotient Map of Dihedral Groups:} Let $D_{2n} = \langle r, s \mid r^n = s^2 = 1, sr = r^{-1}s \rangle$. Let $k$ divide $n$ ($n = km$) with $k \geq 3$. The generators $r_1, s_1$ of $D_{2k}$ satisfy $r_1^n = (r_1^k)^m = 1$, $s_1^2 = 1$, and $s_1r_1 = r_1^{-1}s_1$. Thus, there is a unique, surjective homomorphism:
+    $$\varphi : D_{2n} \longrightarrow D_{2k}, \qquad \varphi(r) = r_1, \quad \varphi(s) = s_1$$
+    This map is a non-bijective factory setting when $k < n$.
+
+    \item \textbf{Proving $D_6 \cong S_3$:} Let $D_6 = \langle r, s \mid r^3 = s^2 = 1, sr = r^{-1}s \rangle$. In $S_3$, choose $a = (1 \; 2 \; 3)$ and $b = (1 \; 2)$. Evaluating these permutations yields:
+    $$a^3 = 1, \qquad b^2 = 1, \qquad ba = (1 \; 2)(1 \; 2 \; 3) = (2 \; 3) = (1 \; 3 \; 2)(1 \; 2) = a^{-1}b$$
+    Because the relations hold, a unique homomorphism exists. Since $\langle a, b \rangle = S_3$ ??? symbol and total ???, the map is surjective. Since $|D_6| = |S_3| = 6$, it is an isomorphism: $D_6 \cong S_3$.
+\end{enumerate}
+\end{ex}
+
+\begin{add}
+\textbf{Note on Sub-Orders:} The target elements $r_i \in H$ do not need to share the exact minimal orders of the generators $s_i \in G$; they merely need to satisfy the algebraic conditions $r_i^m = 1$. For instance, mapping $s \mapsto 1$ is completely valid if the remaining relations collapse consistently. ??? WTF ALL
+\end{add}
+
+\subsection{Group Actions}
+
+\begin{defi}{Group Action}
+A \key{group action} of a group $G$ on a set $A$ is a map $G \times A \longrightarrow A$ (denoted $g \cdot a$ or $ga$) satisfying:
+\begin{enumerate}
+    \item \textbf{Compatibility:} $g_1 \cdot (g_2 \cdot a) = (g_1 g_2) \cdot a \quad \forall g_1, g_2 \in G, \; a \in A$.
+    \item \textbf{Identity:} $1 \cdot a = a \quad \forall a \in A$.
+\end{enumerate}
+\end{defi}
+
+\begin{ther}{Permutation Representation of an Action}
+Let $G$ act on $A$. For each fixed $g \in G$, define the shift map $\sigma_g : A \to A$ by $\sigma_g(a) = g \cdot a$.
+\begin{enumerate}
+    \item \textbf{Permutation Property:} $\sigma_g$ is a permutation of $A$ ($\sigma_g \in S_A$).
+    \item \textbf{Permutation Representation:} The assignment $\varphi : G \to S_A$ given by $\varphi(g) = \sigma_g$ is a group homomorphism.
+\end{enumerate}
+\end{ther}
+\begin{prf}{Permutation Representation of an Action}
+\begin{enumerate}
+    \item To show $\sigma_g \in S_A$, we verify it has a two-sided inverse $\sigma_{g^{-1}}$. For any $a \in A$: ?????????????????
+    $$(\sigma_{g^{-1}} \circ \sigma_g)(a) = g^{-1} \cdot (g \cdot a) = (g^{-1}g) \cdot a = 1 \cdot a = a \implies \sigma_{g^{-1}} \circ \sigma_g = \text{id}_A$$
+    Symmetrically, interchanging $g$ and $g^{-1}$ gives $\sigma_g \circ \sigma_{g^{-1}} = \text{id}_A$. Thus, $\sigma_g$ is bijective.
+    
+    \item To prove $\varphi(g_1 g_2) = \varphi(g_1) \circ \varphi(g_2)$, evaluate both permutations on an arbitrary element $a \in A$:
+    $$\varphi(g_1 g_2)(a) = (g_1 g_2) \cdot a = g_1 \cdot (g_2 \cdot a) = \sigma_{g_1}(\sigma_{g_2}(a)) = (\varphi(g_1) \circ \varphi(g_2))(a)$$
+\end{enumerate}
+\end{prf}
+
+\begin{add}
+\textbf{The Action-Representation Bijection:} Group actions of $G$ on $A$ are in bijective correspondence with homomorphisms $\varphi : G \to S_A$. Given a homomorphism $\varphi$, the corresponding action is defined by: $g \cdot a = \varphi(g)(a) \quad \forall g \in G, \; a \in A$. The homomorphism $\varphi$ is called the \key{permutation representation} of the action. Symmetrically, the setup above defines a \key{left action}; a \key{right action} can be analogously defined with group elements acting on the right. ??? check intuition
+\end{add}
+
+\begin{defi}{Faithful Actions and Kernels}
+Let $G$ act on a set $A$ with permutation representation $\varphi : G \to S_A$.
+\begin{enumerate}
+    \item The \key{kernel} of the action is the set of group elements that fix every element in $A$:
+    $$\text{ker}(\varphi) = \{g \in G \mid g \cdot a = a \quad \forall a \in A\}$$
+    \item The action is \key{faithful} if distinct group elements induce distinct permutations on $A$ ???. This occurs if and only if $\varphi$ is injective ($\text{ker}(\varphi) = \{1\}$).
+\end{enumerate}
+\end{defi}
+
+\begin{ex}{Canonical Group Actions}
+\begin{enumerate}
+    \item \textbf{Trivial Action:} Defined by $g \cdot a = a \quad \forall g \in G, \; a \in A$. Every element maps to the identity permutation ($\varphi(g) = \text{id}_A$). The kernel is the entire group $G$. It is non-faithful for $|G| > 1$.
+    \item \textbf{Vector Space Scalar Multiplication:} The axioms of a vector space $V$ over a field $F$ dictate that the multiplicative group $F^\times$ ??? acts on the set $V$. For $V = \mathbb{R}^n$:
+    $$\alpha \cdot (r_1, \dots, r_n) = (\alpha r_1, \dots, \alpha r_n) \quad \forall \alpha \in \mathbb{R}^\times, \; (r_1, \dots, r_n) \in \mathbb{R}^n$$
+    \item \textbf{Natural Symmetric Action:} The group $S_A$ acts naturally on its underlying set $A$ via evaluation: ??? wtf
+    $$\sigma \cdot a = \sigma(a) \quad \forall \sigma \in S_A, \; a \in A$$
+    The associated permutation representation $\varphi : S_A \to S_A$ is the identity automorphism.
+    \item[\textbf{(4)}] \textbf{Dihedral Vertex Action:} Fixing a labeling of the vertices of a regular $n$-gon defines a group action of $D_{2n}$ on $A = \{1, 2, \dots, n\}$ via $\alpha \cdot i = \sigma_\alpha(i)$. This action is \key{faithful} since distinct geometric symmetries uniquely permute the physical vertices.
+    When $n = 3$, the faithful vertex action of $D_6$ on a triangle yields an injective permutation representation / homomorphism $\varphi : D_6 \rightarrow S_3$. Since $|D_6| = |S_3| = 6$, this map is a structural isomorphism: $D_6 \cong S_3$. Geometrically, this means \textit{any} arbitrary permutation of a triangle's vertices constitutes a valid rigid symmetry. For $n \geq 4$, $D_{2n} \not\cong S_n$ by simple order considerations ($2n < n!$). WTFWTFWTF ?????
+    \item[\textbf{(5)}] \textbf{Left Regular Action:} Let $G$ be a group acting on itself ($A = G$) via left multiplication:
+    $$g \cdot a = ga \quad \forall g \in G, \; a \in G$$
+    Each element $g$ permutes the group via left translation $a \mapsto ga$ (or $a \mapsto g + a$ in additive notation). This action is \key{faithful} by the group cancellation laws: ??? help summarize
+    $$g_1 \cdot a = g_2 \cdot a \implies g_1 a = g_2 a \implies g_1 = g_2$$
+\end{enumerate}
+\end{ex}
+
+\section{Chapter 2}
+
+\subsection{Subgroups}
+
+\begin{add}
+\textbf{Structural Unraveling Pathways:} 
+Two foundational methods exist for decoding the architecture of an axiomatic object:
+\begin{enumerate}
+    \item \textbf{Sub-structures:} Isolating subsets that satisfy the identical axioms (e.g., subgroups, subrings, subspaces).
+    \item \textbf{Quotients:} Collapsing structural layers onto smaller homomorphic targets (e.g., quotient groups, quotient rings, quotient spaces).
+\end{enumerate}
+\end{add}
+
+\begin{defi}{Subgroup}
+Let $G$ be a group. A subset $H \subseteq G$ is a \key{subgroup} (denoted $H \leq G$) if $H \neq \emptyset$ and it is closed under products and inverses:
+$$\forall x, y \in H \implies x^{-1} \in H \quad \text{and} \quad xy \in H$$
+If $H \subseteq G$ is a proper subset (its like < but for sets) and $H \neq G$, we write $H < G$.
+\end{defi}
+
+\begin{add}
+\textbf{Identity and Invariant Constraints:} 
+A subgroup $H$ inherits its binary operation strictly by restricting the operation of $G$. By cancellation laws, the identity element of $H$ must match the identity element of $G$ ($1 \in H$), and element inversion is unambiguous. 
+\end{add}
+
+\begin{ex}{Subgroups and Non-Subgroups}
+\begin{enumerate}
+    \item \textbf{Numerical Subgroups:} $\mathbb{Z} \leq \mathbb{Q}$ and $\mathbb{Q} \leq \mathbb{R}$ under standard addition.
+    \item \textbf{Trivial Boundaries:} Any group $G$ has the trivial subgroup $1 = \{1\}$ and the improper subgroup $G \leq G$.
+    \item \textbf{Rotational Subgroup:} In $D_{2n}$, the rotation set $H = \{1, r, r^2, \dots, r^{n-1}\}$ forms a subgroup of order $n$.
+    \item \textbf{Transitivity:} The subgroup relation is transitive: $K \leq H \text{ and } H \leq G \implies K \leq G$.
+    \item \textbf{Non-Subgroup Failures:}
+    \begin{enumerate}
+        \item $(\mathbb{Q}^\times, \times)$ (meaning non zero elements of -) is not a subgroup of $(\mathbb{R}, +)$ because their operations do not match.
+        \item $\mathbb{Z}^+$ is not a subgroup of $(\mathbb{Z}, +)$ because it lacks the identity ($0 \notin \mathbb{Z}^+$) and inverses.
+        \item $D_6$ is not a subgroup of $D_8$ because $D_6 \not\subseteq D_8$.
+    \end{enumerate}
+\end{enumerate}
+\end{ex}
+
+\begin{ther}{The Subgroup Criterion}
+A subset $H$ of a group $G$ is a subgroup ($H \leq G$) if and only if:
+\begin{enumerate}
+    \item $H \neq \emptyset$.
+    \item $\forall x, y \in H \implies xy^{-1} \in H$.
+\end{enumerate}
+\textbf{Finite Case Constraint:} If $H$ is a finite subset, $H \leq G \iff H \neq \emptyset$ and $H$ is closed under multiplication ($\forall x, y \in H \implies xy \in H$).
+\end{ther}
+
+\begin{add}
+    Now, suppose $|H| < \infty$ and $H$ is closed under multiplication. Let $x \in H$. The cyclic sequence $x, x^2, x^3, \dots$ must eventually repeat by finiteness, so $x^a = x^b$ for $b > a$. Left-canceling $x^a$ gives $x^{b-a} = 1 \in H$. Thus every element has finite order $n = b-a$. The inverse is recovered via $x^{-1} = x^{n-1} \in H$, ensuring closure under inverses. ??? rexplain understand intuition
+\end{add}
+
+\subsection{Centralizers, normalizers, stabilizers, kernals}
+
+\begin{defi}{Centralizer of $A$ in $G$}
+Let $A \subseteq G$ be a nonempty subset. The \key{centralizer of $A$ in $G$} is the subset of elements that commute individually with every element of $A$:
+$$C_G(A) = \{g \in G \mid gag^{-1} = a \quad \forall a \in A\} = \{g \in G \mid ga = ag \quad \forall a \in A\}$$
+If $A = \{a\}$ is a \key{singleton}, it is denoted simply as $C_G(a)$. Note that $a^n \in C_G(a)$ for all $n \in \mathbb{Z}$.
+\end{defi}
+
+\begin{defi}{Center of $G$}
+The \key{center of $G$}, denoted $Z(G)$, is the set of elements that commute with every element in the entire group:
+$$Z(G) = \{g \in G \mid gx = xg \quad \forall x \in G\}$$
+\end{defi}
+
+\begin{add}
+\textbf{Structural Note:} The center is a specialized total boundary case of a centralizer where the target subset is the entire group: $Z(G) = C_G(G)$. Thus, $Z(G) \leq G$ follows automatically.
+\end{add}
+
+\begin{defi}{Normalizer of $A$ in $G$}
+Let $A \subseteq G$ be a nonempty subset. Define the set conjugate $gAg^{-1} = \{gag^{-1} \mid a \in A\}$. The \key{normalizer of $A$ in $G$} is the subset:
+$$N_G(A) = \{g \in G \mid gAg^{-1} = A\}$$
+\end{defi}
+
+\begin{ther}{Normalizer Subgroup Property}
+For any nonempty subset $A \subseteq G$, the normalizer is a subgroup of $G$: $N_G(A) \leq G$.
+\end{ther}
+
+\begin{add}
+\textbf{Centralizer vs. Normalizer Inclusion:}
+The condition for an element to belong to the centralizer is stricter than that of the normalizer:
+\begin{itemize}
+    \item $g \in C_G(A) \implies gag^{-1} = a$ for every individual element $a \in A$ (meaning all a stays in its own place).
+    \item $g \in N_G(A) \implies gAg^{-1} = A$ as an set permuted internally (meaning g permutates a but all are still in A).
+\end{itemize}
+Consequently, the centralizer is always contained as a subgroup within the normalizer: $C_G(A) \leq N_G(A)$.
+\end{add}
+
+\begin{ex}{Centralizers, Normalizers, and Centers}
+\begin{enumerate}
+    \item \textbf{Abelian Base Case:} If $G$ is abelian, every element commutes globally. Thus:
+    $$Z(G) = G, \qquad C_G(A) = N_G(A) = G \quad \forall A \subseteq G$$
+
+    \item \textbf{Centralizer of Rotations in $D_8$:} Let $G = D_8$ and $A = \langle r \rangle = \{1, r, r^2, r^3\}$. We show $C_{D_8}(A) = A$: TODO ipad notes
+    \begin{itemize}
+        \item Since $A$ is abelian, $A \leq C_{D_8}(A)$. 
+        \item Since $sr = r^{-1}s \neq rs$, the reflection $s \notin C_{D_8}(A)$.
+        \item Any remaining element is of the form $sr^i$. If $sr^i \in C_{D_8}(A)$, then because $r^{-i} \in C_{D_8}(A)$, the product $(sr^i)(r^{-i}) = s \in C_{D_8}(A)$, a contradiction.
+    \end{itemize}
+
+    \item \textbf{Normalizer of Rotations in $D_8$:} Let $G = D_8$ and $A = \langle r \rangle$. TODO PROOF We show $N_{D_8}(A) = D_8$:
+    \begin{itemize}
+        \item By containment, $A \leq C_{D_8}(A) \leq N_{D_8}(A)$.
+        \item Conjugating by $s$ preserves the set $A$ structurally by reversing rotation direction:
+        $$sAs^{-1} = \{1, srs^{-1}, sr^2s^{-1}, sr^3s^{-1}\} = \{1, r^3, r^2, r\} = A \implies s \in N_{D_8}(A)$$
+        \item Because the generators $r, s \in N_{D_8}(A)$, it follows that $\langle r, s \rangle = D_8 \leq N_{D_8}(A)$. Thus $N_{D_8}(A) = D_8$.
+    \end{itemize}
+
+    \item \textbf{Center of $D_8$:} We prove $Z(D_8) = \{1, r^2\}$:
+    \begin{itemize}
+        \item Since $Z(G) \leq C_G(A)$ universally, $Z(D_8) \leq C_{D_8}(A) = \{1, r, r^2, r^3\}$. 
+        \item Since $r$ and $r^3$ do not commute with $s$, they are excluded, leaving $Z(D_8) \leq \{1, r^2\}$.
+        \item Conversely, $r^2$ commutes with $r$ trivially, and with $s$ since $sr^2 = r^{-2}s = r^2s$. Because $r^2$ commutes with both generators, $\{1, r^2\} \leq Z(D_8)$.
+    \end{itemize}
+
+    \item \textbf{Subgroups and Center of $S_3$:} Let $G = S_3$ and let $A = \{1, (1 \; 2)\}$.
+    \begin{itemize}
+        \item \textbf{Centralizer:} $A \leq C_{S_3}(A)$. By Lagrange's Theorem, $|A| \vert |C_{S_3}(A)| \vert |S_3|$, so $|C_{S_3}(A)| \in \{2, 6\}$. If the order were $6$, then $C_{S_3}(A) = S_3 \implies (1 \; 2) \in Z(S_3)$ (if C=S3 then all elemnt in S3 need to commute with all elements in A, specfically (1, 2)), which fails since $(1 \; 2)(1 \; 2 \; 3) \neq (1 \; 2 \; 3)(1 \; 2)$. Thus $|C_{S_3}(A)| = 2 \implies C_{S_3}(A) = A$.
+        \item \textbf{Normalizer:} $\sigma \in N_{S_3}(A) \iff \{\sigma 1 \sigma^{-1}, \sigma(1 \; 2)\sigma^{-1}\} = \{1, (1 \; 2)\} \iff \sigma(1 \; 2)\sigma^{-1} = (1 \; 2) \iff \sigma \in C_{S_3}(A)$. Thus $N_{S_3}(A) = C_{S_3}(A) = A$.
+        \item \textbf{Center:} $Z(S_3) \leq C_{S_3}(A) = \{1, (1 \; 2)\}$. Since $(1 \; 2) \notin Z(S_3)$, the center collapses to the identity: $Z(S_3) = 1$.
+    \end{itemize}
+\end{enumerate}
+\end{ex}
+
+\begin{defi}{Stabilizer and Kernel of an Action}
+Let $G$ be a group acting on a set $S$.
+\begin{enumerate}
+    \item For a fixed element $s \in S$, the \key{stabilizer of $s$ in $G$} is the set of elements that fix $s$:
+    $$G_s = \{g \in G \mid g \cdot s = s\}$$
+    \item The \key{kernel of the action} is the set of elements that fix every element in $S$:
+    $$\text{ker} = \{g \in G \mid g \cdot s = s \quad \forall s \in S\}$$
+\end{enumerate}
+\end{defi}
+
+\begin{ther}{Stabilizer and Kernel Subgroup Property}
+If $G$ acts on $S$, then for any $s \in S$, the stabilizer $G_s \leq G$. Furthermore, the kernel of the action forms a subgroup of $G$.
+\end{ther}
+
+\begin{ex}{Stabilizers and Kernels under $D_8$ Actions}
+The subgroups $C_G(A)$, $N_G(A)$, and $Z(G)$ can be re-derived as stabilizers or kernels under specific conjugation actions. 
+\begin{enumerate}
+    \item \textbf{Action on Vertices:} Let $D_8$ act on the four vertices of a square $S = \{1, 2, 3, 4\}$. 
+    The stabilizer $G_1$ of vertex $1$ is the subgroup $\{1, t\} \leq D_8$, where $t$ is the reflection across the diagonal axis passing through vertex $1$. 
+    The kernel of this action is the trivial subgroup $1$, because only the identity symmetry fixes all four vertices simultaneously.
+
+    \item \textbf{Action on Diagonal Vertex Pairs:} Let $D_8$ act on the set of two opposite vertex pairs $S = \{\{1, 3\}, \{2, 4\}\}$. 
+    ??? office hours Conjugating or permuting these geometric axes shows that the kernel of the action is $\{1, s, r^2, sr^2\} \leq D_8$. For either block $s \in S$, its individual stabilizer $G_s$ equals this entire four-element kernel.
+\end{enumerate}
+\end{ex}
+
+\begin{ther}{Structural Derivations via Actions}
+??? HW Office hours fix it. The subgroups $N_G(A)$, $C_G(A)$, and $Z(G)$ arise naturally as special cases of stabilizers and kernels under the action of conjugation. Let $\mathcal{P}(G)$ denote the power set (the collection of all subsets) of $G$.
+\begin{enumerate}
+    \item \textbf{The Normalizer as a Stabilizer:} Let $G$ act on $S = \mathcal{P}(G)$ by subset conjugation:
+    $$g \cdot B = gBg^{-1} = \{gbg^{-1} \mid b \in B\} \quad \forall B \subseteq G$$
+    Under this action, the normalizer of a fixed subset $A \subseteq G$ is precisely the stabilizer of the element $A \in \mathcal{P}(G)$:
+    $$N_G(A) = G_A = \{g \in G \mid gAg^{-1} = A\} \implies N_G(A) \leq G$$
+
+    \item \textbf{The Centralizer as an Action Kernel:} Let the subgroup $N_G(A)$ act on the set $S = A$ by element-wise conjugation:
+    $$g \cdot a = gag^{-1} \quad \forall g \in N_G(A), \; a \in A$$
+    This map is well-defined because $g \in N_G(A) \implies gAg^{-1} = A$. The kernel of this restricted action consists of the elements fixing every individual point in $A$:
+    $$\text{ker} = \{g \in N_G(A) \mid gag^{-1} = a \quad \forall a \in A\} = C_G(A)$$
+    Thus, $C_G(A) \leq N_G(A)$. By transitivity of subgroup containment, $C_G(A) \leq G$.
+
+    \item \textbf{The Center as a Global Kernel:} Let $G$ act on itself ($S = G$) by global conjugation:
+    $$g \cdot x = gxg^{-1} \quad \forall g, x \in G$$
+    The kernel of this action consists of the elements that act trivially on every element of $G$:
+    $$\text{ker} = \{g \in G \mid gxg^{-1} = x \quad \forall x \in G\} = Z(G) \implies Z(G) \leq G$$
+\end{enumerate}
+\end{ther}
+
+\subsection{Cyclic groups and subgroups}
+
+\begin{defi}{Cyclic Group}
+A group $H$ is \key{cyclic} if it can be generated by a single element $x \in H$. 
+\begin{itemize}
+    \item \textbf{Multiplicative notation:} $H = \langle x \rangle = \{x^n \mid n \in \mathbb{Z}\}$.
+    \item \textbf{Additive notation:} $H = \langle x \rangle = \{nx \mid n \in \mathbb{Z}\}$.
+\end{itemize}
+In both cases, $x$ is called a \key{generator} of $H$.
+\end{defi}
+
+\begin{add}
+\textbf{Basic Properties of Cyclic Groups:}
+\begin{enumerate}
+    \item \textbf{Multiple Generators:} A cyclic group can have multiple distinct generators. For example, $\langle x \rangle = \langle x^{-1} \rangle$ because the set of all integer powers of $x$ matches the set of all integer powers of $x^{-1}$ as $n$ runs over $\mathbb{Z}$.
+    \item \textbf{Commutativity:} Every cyclic group is abelian by the standard exponent laws: $x^a x^b = x^{a+b} = x^b x^a$.
+    \item \textbf{Elements vs Exponents:} The elements of $\langle x \rangle$ are structural group elements (powers or multiples of $x$), not the integer exponents themselves. Powers of $x$ are not necessarily distinct. Ex <i> and ord(i)=4 making several exponents of i get back to i again hence making 1=5=9... while that is not true for elements. 
+\end{enumerate}
+\end{add}
+
+\begin{ex}{Cyclic Groups}
+\begin{enumerate}
+    \item \textbf{Rotational Subgroup in $D_{2n}$:} Let $G = D_{2n} = \langle r, s \mid r^n = s^2 = 1, rs = sr^{-1} \rangle$. The rotational subset $H = \langle r \rangle = \{1, r, r^2, \dots, r^{n-1}\}$ is a cyclic subgroup of order $n$. The powers of $r$ cycle periodically mod $n$: 
+    $$r^{n+k} = r^k \qquad \text{and} \qquad r^{-k} = r^{n-k}$$
+    To reduce an arbitrary power $r^t$ to its canonical form $r^k$ where $0 \leq k < n$, apply the Division Algorithm $t = nq + k$:
+    $$r^t = r^{nq+k} = (r^n)^q r^k = 1^q r^k = r^k$$
+    For instance, in $D_8$ ($n=4$), $r^{105} = r^{4(26)+1} = r$ and $r^{-42} = r^{4(-11)+2} = r^2$. Note that $D_{2n}$ itself is not cyclic because it is non-abelian for $n \geq 3$.
+
+    \item \textbf{The Additive Group of Integers:} The group $(\mathbb{Z}, +)$ is an infinite cyclic group generated by $1$:
+    $$\mathbb{Z} = \langle 1 \rangle = \{n \cdot 1 \mid n \in \mathbb{Z}\}$$
+    Unlike the finite case, all multiples of the generator are distinct, and it requires positive, negative, and zero coefficients to span the set. Both the group order $|\mathbb{Z}|$ and the element order $|1|$ are $\infty$. This group is also generated by $-1$: $\mathbb{Z} = \langle -1 \rangle$.
+\end{enumerate}
+\end{ex}
+
+\begin{prf}{Isomorphism Types of Cyclic Groups}
+    Write on Ipad togheter with above later ??? FORTSÄTT LEO
+\begin{enumerate}
+    \item[(1)] Suppose $\langle x \rangle$ and $\langle y \rangle$ both have order $n$. To show $\varphi$ is well defined, assume $x^a = x^b$. Then $x^{a-b} = 1$, so by Proposition 3, $n \mid (a - b)$, which means $a \equiv b \pmod n$. Since $|y| = n$, it follows that $y^{a-b} = 1$, hence $y^a = y^b$, so $\varphi(x^a) = \varphi(x^b)$. Thus $\varphi$ is well defined.
+    
+    To see that $\varphi$ is a homomorphism, notice that
+    $$\varphi(x^a x^b) = \varphi(x^{a+b}) = y^{a+b} = y^a y^b = \varphi(x^a)\varphi(x^b).$$
+    The map is clearly surjective since any element $y^k \in \langle y \rangle$ is the image of $x^k$. Since both groups are finite with $n$ elements, surjectivity implies injectivity by Proposition 1(4) of the Preliminaries, so $\varphi$ is an isomorphism.
+    
+    \item[(2)] Suppose $\langle x \rangle$ is an infinite cyclic group. The map $\varphi : \mathbb{Z} \to \langle x \rangle$ defined by $\varphi(k) = x^k$ is well defined because the exponent $k$ uniquely determines the element $x^k$.
+    
+    It is a homomorphism because the group operation in $\mathbb{Z}$ is addition and
+    $$\varphi(a + b) = x^{a+b} = x^a x^b = \varphi(a)\varphi(b).$$
+    The map is surjective by the definition of $\langle x \rangle$ as the set of all integer powers of $x$. To show injectivity, suppose $\varphi(a) = \varphi(b)$, so $x^a = x^b$. Then $x^{a-b} = 1$. Since $\langle x \rangle$ is infinite, Proposition 2(2) states that $x^n \neq 1$ for all $n \neq 0$, which forces $a - b = 0$, or $a = b$. Thus $\varphi$ is injective, hence an isomorphism.
+\end{enumerate}
+\end{prf}
+
+\vspace{0.5em}
+The validation of Theorem 4 means that up to isomorphism there is a unique cyclic group of order $n$ (namely $\mathbb{Z}/n\mathbb{Z}$) and a unique infinite cyclic group (namely $\mathbb{Z}$).
+
+We can now determine completely the subgroups and generators for any cyclic group. The next theorem gives the structure of all subgroups of a cyclic group.
+
+\begin{ther}{Subgroups of Cyclic Groups}
+Let $H = \langle x \rangle$ be a cyclic group.
+\begin{enumerate}
+    \item[(1)] Every subgroup of $H$ is cyclic. More precisely, if $K \leq H$, then either $K = \{1\}$ or $K = \langle x^d \rangle$, where $d$ is the smallest positive integer such that $x^d \in K$.
+    \item[(2)] If $|H| = n < \infty$ and $K \leq H$, then the order of $K$ divides $n$. More precisely, if $K = \langle x^d \rangle$, then $d$ divides $n$ and
+    $$|K| = \frac{n}{d}.$$
+\end{enumerate}
+\end{ther}
+
+\begin{prf}{Uniqueness of Cyclic Groups Up to Isomorphism}
+Ipad do later ???
+    
+Let $\langle x \rangle$ and $\langle y \rangle$ be two cyclic groups of finite order $n$. Define a map $\varphi : \langle x \rangle \to \langle y \rangle$ by $\varphi(x^k) = y^k$. 
+
+\begin{enumerate}
+    \item \textbf{Well-Definedness:} Suppose $x^r = x^s$, which implies $x^{r-s} = 1$. By the properties of element orders, $n \mid (r - s)$, so $r = tn + s$ for some $t \in \mathbb{Z}$. Evaluating the map:
+    $$\varphi(x^r) = \varphi(x^{tn+s}) = y^{tn+s} = (y^n)^t y^s = (1)^t y^s = y^s = \varphi(x^s)$$
+    Thus, the map is independent of the choice of exponent representative.
+    
+    \item \textbf{Homomorphism:} By exponent laws, $\varphi(x^a x^b) = \varphi(x^{a+b}) = y^{a+b} = y^a y^b = \varphi(x^a)\varphi(x^b)$.
+    
+    \item \textbf{Isomorphism:} Every element $y^k \in \langle y \rangle$ is the image of $x^k \in \langle x \rangle$, so $\varphi$ is surjective. Because both finite groups share the same cardinality $n$, this surjection is automatically a bijection, establishing $\langle x \rangle \cong \langle y \rangle$.
+\end{enumerate}
+
+Now suppose $\langle x \rangle$ is an infinite cyclic group. Define $\varphi : \mathbb{Z} \to \langle x \rangle$ by $\varphi(k) = x^k$. This map is well-defined since domain elements have unique representations. Since $x^a \neq x^b$ for all distinct $a, b \in \mathbb{Z}$ in an infinite cyclic group, $\varphi$ is injective. By definition of a cyclic group, $\varphi$ is surjective. Since exponent laws ensure it is a homomorphism, $\mathbb{Z} \cong \langle x \rangle$.
+\end{prf}
+
+\begin{add}
+\textbf{Isomorphism Class Representation Notation:}
+\begin{itemize}
+    \item Let $Z_n$ denote the canonical cyclic group of order $n$ written \key{multiplicatively}.
+    \item Up to isomorphism, $Z_n$ is unique, meaning any cyclic group of order $n$ satisfies $H \cong Z_n \cong \mathbb{Z}/n\mathbb{Z}$.
+    \item $(\mathbb{Z}, +)$ serves as the standard representative for all infinite cyclic groups.
+\end{itemize}
+\end{add}
+
+\begin{ther}{Orders of Powers of Generators}
+Let $G$ be a group, $x \in G$, and let $a \in \mathbb{Z} \setminus \{0\}$.
+\begin{enumerate}
+    \item If $|x| = \infty$, then $|x^a| = \infty$.
+    \item If $|x| = n < \infty$, then the order of the power $x^a$ is scaled by the greatest common divisor:
+    $$|x^a| = \frac{n}{(n, a)}$$
+    \item In particular, if $|x| = n < \infty$ and $a$ is a positive integer dividing $n$, then:
+    $$|x^a| = \frac{n}{a}$$
+\end{enumerate}
+\end{ther}
+
+\begin{prf}{Orders of Powers of Generators}
+    write ipad, talk through ???
+\begin{enumerate}
+    \item \textbf{Infinite Case:} Suppose by way of contradiction that $|x| = \infty$ but $|x^a| = m < \infty$. By the definition of element order:
+    $$1 = (x^a)^m = x^{am} \qquad \text{and} \qquad x^{-am} = (x^{am})^{-1} = 1^{-1} = 1$$
+    Since $a \neq 0$ and $m \neq 0$, either $am$ or $-am$ must be a strictly positive integer. This implies a positive power of $x$ equals the identity, directly contradicting the hypothesis $|x| = \infty$. Thus, $|x^a| = \infty$.
+
+    \item \textbf{Finite Case:} Let $|x| = n < \infty$, $y = x^a$, and $(n, a) = d$. Write $n = db$ and $a = dc$ for integers $b, c \in \mathbb{Z}$ with $b > 0$. Since $d$ is the greatest common divisor, the quotient integers are coprime: $(b, c) = 1$.
+    To show $|y| = b$, we evaluate the $b$-th power:
+    $$y^b = x^{ab} = x^{dcb} = (x^{db})^c = (x^n)^c = 1^c = 1$$
+    This implies that the true order $|y|$ must divide $b$. Let $k = |y|$. Then:
+    $$x^{ak} = y^k = 1 \implies n \mid ak \implies db \mid dck \implies b \mid ck$$
+    Since $(b, c) = 1$, Euclid's Lemma requires that $b \mid k$. Because $b$ and $k$ are positive integers that divide each other, it follows that $k = b$, establishing $|x^a| = \frac{n}{(n, a)}$.
+
+    \item[\textbf{(3)}] This is a direct corollary of (2) when $(n, a) = a$.
+\end{enumerate}
+\end{prf}
+
+\begin{ther}{Generators of Cyclic Groups}
+Let $H = \langle x \rangle$.
+\begin{enumerate}
+    \item If $|x| = \infty$, then $H = \langle x^a \rangle \iff a = \pm 1$.
+    \item If $|x| = n < \infty$, then $H = \langle x^a \rangle \iff (a, n) = 1$. 
+    Consequently, the total number of distinct generators of $H$ is exactly $\varphi(n)$.
+\end{enumerate}
+\end{ther}
+\begin{prf}{Generators of Cyclic Groups}
+    Gå igenom tsm ipad sen ???
+\begin{enumerate}
+    \item[\textbf{(2)}] Let $|x| = n < \infty$. The power $x^a$ generates a cyclic subgroup of order $|x^a|$. This subgroup equals all of $H$ if and only if their cardinalities match: $|x^a| = |x| = n$. By Proposition 5:
+    $$\frac{n}{(a, n)} = n \iff (a, n) = 1$$
+    By definition, $\varphi(n)$ counts the number of integers $a \in \{1, 2, \dots, n\}$ satisfying $(a, n) = 1$. Hence, there are exactly $\varphi(n)$ generators. help förstå ???
+\end{enumerate}
+\end{prf}
+
+\begin{ex}{Generators of Modulo Residue Classes}
+Last therom identifies exactly which residue classes generate the additive group $\mathbb{Z}/n\mathbb{Z}$: namely, $\bar{a}$ is a generator if and only if $(a, n) = 1$. 
+For instance, in $\mathbb{Z}/12\mathbb{Z}$, the distinct generators are $\bar{1}, \bar{5}, \bar{7},$ and $\overline{11}$, matching the totient count $\varphi(12) = 4$. ??? what is phi
+\end{ex}
+
+\begin{ther}{Subgroup Structure of Cyclic Groups}
+    Help understand ther + prf ???
+
+Let $H = \langle x \rangle$ be a cyclic group.
+\begin{enumerate}
+    \item \textbf{Fundamental Theorem of Cyclic Groups:} Every subgroup of $H$ is cyclic. If $K \leq H$, then either $K = \{1\}$ or $K = \langle x^d \rangle$, where $d$ is the smallest positive integer such that $x^d \in K$.
+    \item \textbf{Infinite Order Caso:} If $|H| = \infty$, then for distinct nonnegative integers $a \neq b$, $\langle x^a \rangle \neq \langle x^b \rangle$. For every integer $m$, $\langle x^m \rangle = \langle x^{|m|} \rangle$, establishing a bijection between the nontrivial subgroups of $H$ and the positive integers $\{1, 2, 3, \dots\}$.
+    \item \textbf{Finite Order Caso:} If $|H| = n < \infty$, then for each positive divisor $a$ of $n$, there is a \key{unique} subgroup of $H$ of order $a$. This subgroup is the cyclic group $\langle x^d \rangle$, where $d = \frac{n}{a}$. 
+    Furthermore, for every integer $m$, $\langle x^m \rangle = \langle x^{(n, m)} \rangle$, establishing a bijection between all subgroups of $H$ and the positive divisors of $n$.
+\end{enumerate}
+\end{ther}
+
+\begin{prf}{Subgroup Structure of Cyclic Groups}
+\begin{enumerate}
+    \item Let $K \leq H$. If $K = \{1\}$, the theorem holds trivially. Assume $K \neq \{1\}$, meaning there exists $x^a \in K$ with $a \neq 0$. If $a < 0$, then $(x^a)^{-1} = x^{-a} \in K$, ensuring $K$ always contains some positive power of $x$. Let:
+    $$\mathcal{P} = \{b \mid b \in \mathbb{Z}^+ \text{ and } x^b \in K\}$$
+    By the Well-Ordering Principle, $\mathcal{P}$ has a minimum element, call it $d$. Since $x^d \in K$ and $K$ is a subgroup, $\langle x^d \rangle \subseteq K$. 
+    
+    Conversely, let $x^a \in K$. By the Division Algorithm, write $a = qd + r$ where $0 \leq r < d$. Then:
+    $$x^r = x^{a - qd} = x^a (x^d)^{-q} \in K$$
+    Since $x^a \in K$ and $x^d \in K$, $x^r$ must lie in $K$. By the minimality of $d$ within $\mathcal{P}$, the remainder must collapse to $r = 0$. Hence, $a = qd$, yielding $x^a = (x^d)^q \in \langle x^d \rangle$. This establishes $K \subseteq \langle x^d \rangle$, completing the equality $K = \langle x^d \rangle$.
+
+    \item[\textbf{(3)}] Let $|H| = n < \infty$ and let $a \mid n$. Set $d = \frac{n}{a}$. By Proposition 5(3), the cyclic subgroup $\langle x^d \rangle$ has order $\frac{n}{d} = a$, proving existence.
+    
+    To prove uniqueness, let $K \leq H$ be any subgroup of order $a$. By part (1), $K = \langle x^b \rangle$ where $b$ is the smallest positive integer such that $x^b \in K$. Using Proposition 5:
+    $$\frac{n}{d} = a = |K| = |x^b| = \frac{n}{(n, b)} \implies d = (n, b)$$
+    This implies $d \mid b$, so $b$ is an integer multiple of $d$. Consequently, $x^b \in \langle x^d \rangle$, which gives $K = \langle x^b \rangle \subseteq \langle x^d \rangle$. Since both subgroups share the exact same finite cardinality ($|K| = |\langle x^d \rangle| = a$), they must be equal: $K = \langle x^d \rangle$.
+\end{enumerate}
+\end{prf}
+
+\begin{ex}{Subgroup Lattice (nesting) of $\mathbb{Z}/12\mathbb{Z}$ and Local Subgroups of Cyclic Groups}
+\begin{enumerate}
+    \item \textbf{Subgroups of $\mathbb{Z}/12\mathbb{Z}$:} By matching the positive divisors of $12$, we classify every unique cyclic subgroup via its unique positive generator (relativly prime integer that reaches all n numbers and then getting back to the identity, when taken times 1 to n. The nr is in Z/nZ but not the power):
+    \begin{enumerate}
+        \item \textbf{Order 12:} $\mathbb{Z}/12\mathbb{Z} = \langle \bar{1} \rangle = \langle \bar{5} \rangle = \langle \bar{7} \rangle = \langle \overline{11} \rangle$
+        \item \textbf{Order 6:} $\langle \bar{2} \rangle = \langle \overline{10} \rangle = \{\bar{0}, \bar{2}, \bar{4}, \bar{6}, \bar{8}, \overline{10}\}$
+        \item \textbf{Order 4:} $\langle \bar{3} \rangle = \langle \bar{9} \rangle = \{\bar{0}, \bar{3}, \bar{6}, \bar{9}\}$
+        \item \textbf{Order 3:} $\langle \bar{4} \rangle = \langle \bar{8} \rangle = \{\bar{0}, \bar{4}, \bar{8}\}$
+        \item \textbf{Order 2:} $\langle \bar{6} \rangle = \{\bar{0}, \bar{6}\}$
+        \item \textbf{Order 1:} $\langle \bar{0} \rangle = \{\bar{0}\}$
+    \end{enumerate}
+    The structural inclusion relations between these cyclic subgroups are governed completely by division rules:
+    $$\langle \bar{a} \rangle \leq \langle \bar{b} \rangle \iff (b, 12) \mid (a, 12) \qquad \text{where } 1 \leq a, b \leq 12$$
+
+    
+    \item \textbf{Centralizers and Normalizers of Cyclic Subgroups:} For any element $x$ in an arbitrary group $G$, an element $g \in G$ commutes with $x$ if and only if it commutes with all powers $x^k$. This matches the centralizer of the generated subgroup to the element centralizer:
+    $$C_G(\langle x \rangle) = C_G(x)$$
+    
+    While $\langle x \rangle \leq N_G(\langle x \rangle)$ holds universally, the containment can be proper. For instance, let $G = Q_8$ and $x = i$: ??? help explain latter ex
+    $$C_{Q_8}(\langle i \rangle) = \{\pm 1, \pm i\} = \langle i \rangle \qquad \text{and} \qquad N_{Q_8}(\langle i \rangle) = Q_8$$
+\end{enumerate}
+\end{ex}
+
+\subsection{Subgroups genereated by subsets of a group}
+
+\begin{aha}
+\textbf{The Minimal Subobject Paradigm:}
+A recurring theme throughout algebra is determining the unique minimal subobject (subgroup, subfield, subspace, etc.) of an object $G$ that contains an arbitrary subset $A \subseteq G$.
+\begin{itemize}
+    \item \textbf{Vector Space Analogy:} If $G$ is a vector space over $\mathbb{R}$ and $A = \{v_1, v_2, \dots, v_n\}$, the unique minimal subspace containing $A$ is its \key{linear span}:
+    $$\text{span}(A) = \{k_1 v_1 + k_2 v_2 + \dots + k_n v_n \mid k_i \in \mathbb{R}\}$$
+    If $A = \{v\}$, the span is a $1$-dimensional line $\{kv \mid kv \in \mathbb{R}\}$. This is the vector space analogue of a cyclic subgroup $\langle x \rangle$.
+    \item \textbf{Group Extension:} For groups, if $A = \{x\}$ is a singleton, the minimal subgroup containing $A$ is the cyclic subgroup $\langle x \rangle$. We now generalize this closure concept to an arbitrary subset $A \subseteq G$.
+\end{itemize}
+\end{aha}
+
+\begin{ther}{Intersection of Subgroups}
+If $\mathcal{A}$ is any nonempty collection of subgroups of $G$, then the intersection of all members of $\mathcal{A}$ is also a subgroup of $G$.
+\end{ther}
+
+\begin{prf}{Intersection of Subgroups}
+Do Ipad help ???
+
+Let $K = \bigcap_{H \in \mathcal{A}} H$. We apply the Subgroup Criterion to verify $K \leq G$:
+\begin{enumerate}
+    \item \textbf{Identity:} Since each $H \in \mathcal{A}$ is a subgroup, $1 \in H$ for all $H \in \mathcal{A}$. Thus, $1 \in K \implies K \neq \emptyset$.
+    \item \textbf{Criterion Test:} Let $a, b \in K$. By definition of set intersection, $a, b \in H$ for every individual subgroup $H \in \mathcal{A}$. Because each $H \leq G$, it is closed under the subgroup criterion: $ab^{-1} \in H$ for all $H \in \mathcal{A}$. Thus, $ab^{-1} \in K$, establishing $K \leq G$.
+\end{enumerate}
+\end{prf}
+
+\begin{defi}{Subgroup Generated by a Subset}
+Let $A$ be any subset of the group $G$. The \key{subgroup generated by $A$}, denoted $\langle A \rangle$, is defined as the intersection of all subgroups of $G$ containing $A$:
+$$\langle A \rangle = \bigcap_{\substack{A \subseteq H \\ H \leq G}} H$$
+By previous therom, $\langle A \rangle$ is a subgroup. It is the unique minimal subgroup of $G$ containing $A$, meaning that if $K$ is any subgroup containing $A$, then $\langle A \rangle \leq K$.
+\end{defi}
+
+\begin{aha}
+\textbf{The Top-Down vs. Bottom-Up Approach:}
+The definition of $\langle A \rangle$ via the intersection of all containing subgroups provides a formal "top-down" proof of its existence and uniqueness as the minimal subgroup containing $A$. However, it does not explicitly describe how to construct the elements of $\langle A \rangle$, see following theroms.
+\end{aha}
+
+\begin{defi}{The Set of Words $\bar{A}$}
+Let $A$ be any subset of a group $G$. Define $\bar{A}$ to be the set of all finite products of elements of $A$ raised to powers of $\pm 1$:
+$$\bar{A} = \{ a_1^{\epsilon_1} a_2^{\epsilon_2} \cdots a_n^{\epsilon_n} \mid n \in \mathbb{Z}, \; n \geq 0, \; a_i \in A, \; \epsilon_i = \pm 1 \text{ for each } i \}$$
+By convention, if $A = \emptyset$, then $\bar{A} = \{1\}$. The elements of $\bar{A}$ are called \key{words} formed by elements of $A$. The subset $A$ is not assumed to be finite or countable.
+\end{defi}
+
+\begin{ther}{Constructive Characterization of $\langle A \rangle$}
+The intersection definition and the constructive word set are identical:
+$$\bar{A} = \langle A \rangle$$
+\end{ther}
+
+\begin{prf}{Constructive Characterization of $\langle A \rangle$}
+help do together ipad ???
+
+We first establish that $\bar{A}$ is a subgroup of $G$ using the Subgroup Criterion:
+\begin{enumerate}
+    \item \textbf{Identity:} $\bar{A} \neq \emptyset$ since $1 \in \bar{A}$ universally (taking $n=0$).
+    \item \textbf{Criterion Test:} Let $a, b \in \bar{A}$, where $a = a_1^{\epsilon_1} a_2^{\epsilon_2} \cdots a_n^{\epsilon_n}$ and $b = b_1^{\delta_1} b_2^{\delta_2} \cdots b_m^{\delta_m}$. Computing the product $ab^{-1}$:
+    $$ab^{-1} = \left(a_1^{\epsilon_1} a_2^{\epsilon_2} \cdots a_n^{\epsilon_n}\right) \left(b_m^{-\delta_m} b_{m-1}^{-\delta_{m-1}} \cdots b_1^{-\delta_1}\right)$$
+    Because $ab^{-1}$ is expressed as a finite product of elements of $A$ raised to powers $\pm 1$, it meets the definition for membership in $\bar{A}$. Thus, $ab^{-1} \in \bar{A}$, so $\bar{A} \leq G$.
+\end{enumerate}
+
+Since any $a \in A$ can be written as the single-letter word $a^1 \in \bar{A}$, we have $A \subseteq \bar{A}$. Because $\langle A \rangle$ is the unique minimal subgroup containing $A$, this implies $\langle A \rangle \subseteq \bar{A}$.
+
+Conversely, $\langle A \rangle$ is a group containing $A$. Since $\langle A \rangle$ is closed under the group operation and inversion, it must contain all finite products of elements of $A$ and their inverses. Thus, every word of the form $a_1^{\epsilon_1} a_2^{\epsilon_2} \cdots a_n^{\epsilon_n}$ lies in $\langle A \rangle$, which yields $\bar{A} \subseteq \langle A \rangle$. Combining both inclusions shows $\bar{A} = \langle A \rangle$.
+\end{prf}
+
+\begin{add}
+\textbf{Simplification and Special Cases:}
+By grouping adjacent powers of identical elements (simplifying $a \cdot a$ to $a^2$ and $a \cdot a^{-1}$ to $1$), we can write $\langle A \rangle$ in a canonical reduced word form:
+$$\langle A \rangle = \{ a_1^{\alpha_1} a_2^{\alpha_2} \cdots a_n^{\alpha_n} \mid a_i \in A, \; \alpha_i \in \mathbb{Z}, \; a_i \neq a_{i+1}, \; n \in \mathbb{Z}^+ \}$$
+\begin{itemize}
+    \item \textbf{Abelian Case:} If $G$ is abelian, we can commute all elements to collect common bases together. If $A = \{a_1, a_2, \dots, a_k\}$, then:
+    $$\langle A \rangle = \{ a_1^{\alpha_1} a_2^{\alpha_2} \cdots a_k^{\alpha_k} \mid \alpha_i \in \mathbb{Z} \text{ for each } i \}$$
+    \item \textbf{Finite Abelian Bound:} If $G$ is abelian and each generator $a_i$ has a finite order $d_i$, then there are exactly $d_i$ distinct power choices ($0 \leq \alpha_i < d_i$) for each base. Thus, the order of the generated subgroup is bounded by the product of individual orders:
+    $$|\langle A \rangle| \leq d_1 d_2 \cdots d_k$$
+    help understand ending ???
+    \item {The Non-Abelian Complexity Case:} hard. No product. Long strings alternating generators etc.
+\end{itemize}
+\end{add}
+
+\begin{ex}{Non-Abelian Generating Sets and Unbounded Subgroup Orders}
+I dont understand these ex ???
+\begin{enumerate}
+    \item \textbf{Generating $D_8$ via Involutions:} Let $G = D_8 = \langle r, s \mid r^4 = s^2 = 1, \; rs = sr^{-1} \rangle$. Choose two reflections as generators:
+    $$a = s \qquad \text{and} \qquad b = rs$$
+    Both elements have order 2 ($|a| = |b| = 2$). Since $b \cdot a = rs \cdot s = r$, the rotation generator belongs to $\langle a, b \rangle$ (two generators ???), which implies:
+    $$\langle a, b \rangle = D_8 \qquad \text{where} \qquad |D_8| = 8$$
+    Here, elements like $aba = s(rs)s = srs = r^{-1}s$ cannot be factored into the form $a^\alpha b^\beta$. More generally, for any dihedral group $D_{2n}$ with $n > 2$, defining $a$ and $b$ the same way yields:
+    $$|a| = |b| = 2, \qquad D_{2n} = \langle a, b \rangle, \qquad \text{and} \qquad |D_{2n}| = 2n$$
+    Consequently, knowing only the finite orders of individual generators tells us nothing about the upper bound of the finite group's total order.
+
+    \item \textbf{Generating the Symmetric Group $S_n$:} The entire symmetric group can be generated by a single transposition and a long cycle:
+    $$S_n = \langle (1 \; 2), \; (1 \; 2 \; 3 \; \dots \; n) \rangle$$
+    Thus, $S_n$ is generated by one element of order 2 and one of order $n$, yet the structural expansion yields a group of massive order: $|S_n| = n!$.
+
+    \item \textbf{Infinite Subgroup from Finite Order Matrices:} Let $G = GL_2(\mathbb{R})$, and consider the following two order-2 matrices:
+    $$a = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad b = \begin{pmatrix} 0 & 2 \\ 1/2 & 0 \end{pmatrix} \implies a^2 = b^2 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = 1$$
+    Computing their product yields a diagonal matrix:
+    $$ab = \begin{pmatrix} 1/2 & 0 \\ 0 & 2 \end{pmatrix}$$
+    Every higher power $(ab)^k = \begin{pmatrix} 1/2^k & 0 \\ 0 & 2^k \end{pmatrix}$ produces distinct matrices for all $k \in \mathbb{Z}$. Thus, $ab$ has infinite order ($|ab| = \infty$). The subgroup $\langle a, b \rangle \leq GL_2(\mathbb{R})$ is an \key{infinite subgroup} generated by two elements of order 2.
+\end{enumerate}
+\begin{add}
+\textbf{Strategic Generation Subsets:}
+Because taking random subsets $A$ with $|A| \geq 2$ makes calculating structural properties impractical, we focus on "well-chosen" extensions:
+\begin{itemize}
+    \item \textbf{Centralizer Extension:} If we want a subgroup containing $\langle x \rangle$ properly, we can choose an element $y$ from the centralizer ($y \in C_G(x)$). The resulting subgroup $\langle x, y \rangle$ is guaranteed to be abelian, so its order is bounded cleanly by the product of individual orders: $|\langle x, y \rangle| \leq |x||y|$.
+    \item \textbf{Normalizer Extension:} If we instead pick $y \in N_G(\langle x \rangle)$, the behavior remains highly controlled because the cycle structure is preserved under conjugation.
+\end{itemize}
+\end{add}
+\end{ex}
+
+\section{Quotient Groups and Homomorphisms}
+
+\subsection{Defenitions \& Examples}
+
+\begin{aha}
+\textbf{The Dual Nature of Structural Studies:}
+Just as subgroups provide information about the "bottom" layer of a group's lattice, \key{quotient groups} allow us to look at the group's structure from the "top down." A quotient group collapses a larger group $G$ onto a smaller group, partitioning $G$ into coherent subsets that retain structural compatibility with the original operation.
+\end{aha}
+
+\begin{defi}{Fibers of a Homomorphism}
+Let $\varphi : G \to H$ be a group homomorphism. For each element $a \in \text{Im}(\varphi) \subseteq H$, the \key{fiber} of $\varphi$ over $a$ is the preimage set of elements in $G$ that map directly to $a$:
+$$X_a = \varphi^{-1}(a) = \{g \in G \mid \varphi(g) = a\}$$
+\end{defi}
+
+\begin{aha}
+\textbf{Visualizing the Partition:}
+The fibers of a homomorphism completely partition the domain group $G$ into disjoint vertical blocks. Each block $X_a$ projects downward under $\varphi$ onto a single point $a$ in the codomain group $H$. ??? dont understand
+\end{aha}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Bilder/yes.png}
+    \caption{The fibers of a homomorphism $\varphi$ partitioning the domain group $G$ over elements of $H$.}
+    \label{fig:homomorphism_fibers}
+\end{figure}
+
+\begin{ther}{Fiber Multiplication and Quotient Structure}
+The algebraic operation within the target group $H$ induces a natural multiplication operation on the set of fibers themselves, giving the set of fibers a group structure. Let $X_a$ be the fiber over $a \in H$ and $X_b$ be the fiber over $b \in H$. Their product is defined as the fiber over the product $ab \in H$:
+$$X_a X_b = X_{ab}$$
+This operation satisfies the standard group properties by inheriting them from $H$
+\begin{enumerate}
+    \item \textbf{Associativity:} Inherited directly from the associative property of $H$:
+    $$(X_a X_b) X_c = X_{ab} X_c = X_{(ab)c} = X_{a(bc)} = X_a X_{bc} = X_a (X_b X_c)$$
+    \item \textbf{Identity:} The fiber over the identity element of $H$, $X_{1_H} = \varphi^{-1}(1_H)$, acts as the identity fiber.
+    \item \textbf{Inverses:} The inverse of the fiber $X_a$ is the fiber over the inverse element, $X_{a^{-1}} = \varphi^{-1}(a^{-1})$.
+\end{enumerate}
+This group of fibers is called the \key{quotient group} of $G$. By construction, this group under fiber multiplication is naturally isomorphic to the image group $\text{Im}(\varphi) \leq H$.
+\end{ther}
+
+\begin{ex}{Fibers of a Homomorphism from $\mathbb{Z}$ to $Z_n$}
+help with whole ex ???
+
+Let $G = \mathbb{Z}$ (under addition), let $H = Z_n = \langle x \rangle$ be the cyclic group of order $n$ (under multiplication), and define $\varphi : \mathbb{Z} \to Z_n$ by $\varphi(a) = x^a$. Since 
+$$\varphi(a + b) = x^{a+b} = x^a x^b = \varphi(a)\varphi(b)$$
+it follows that $\varphi$ is a homomorphism. Note that $\varphi$ is surjective. The fiber of $\varphi$ over $x^a$ is given by:
+\begin{align*}
+    \varphi^{-1}(x^a) &= \{m \in \mathbb{Z} \mid x^m = x^a\} = \{m \in \mathbb{Z} \mid x^{m-a} = 1\} \\
+    &= \{m \in \mathbb{Z} \mid n \text{ divides } m - a\} \\
+    &= \{m \in \mathbb{Z} \mid m \equiv a \pmod n\} = \bar{a}
+\end{align*}\\
+Thus, the fibers of $\varphi$ are precisely the residue classes modulo $n$. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Bilder/yes2.png}
+    \label{fig:integers_fibers}
+\end{figure}
+
+Let $\varphi(a) = x^a$. The group operation on the fiber set $\mathbb{Z}/n\mathbb{Z}$ is determined explicitly by structural projection:
+
+\begin{enumerate}
+    \item \textbf{Operation Isomorphism:}
+    $$\text{In } Z_n: \quad \varphi(a)\cdot\varphi(b) = x^a \cdot x^b = x^{a+b} = \varphi(a+b)$$
+    $$\text{In } \mathbb{Z}/n\mathbb{Z}: \quad \bar{a} \cdot \bar{b} = \overline{a+b} \implies (\mathbb{Z}/n\mathbb{Z}, +) \cong Z_n$$
+
+    \item \textbf{Identity Fiber:}
+    $$\bar{0} = \varphi^{-1}(1_{Z_n}) = \varphi^{-1}(x^0) = \{kn \mid k \in \mathbb{Z}\} = n\mathbb{Z} \leq \mathbb{Z}$$
+
+    \item \textbf{Fiber Translates (Cosets):}
+    $$\bar{a} = \varphi^{-1}(x^a) = a + n\mathbb{Z}$$
+
+    \item \textbf{Representative Computation:}
+    $$\text{Direct Addition: } \quad (a + n\mathbb{Z}) + (b + n\mathbb{Z}) = (a+b) + n\mathbb{Z}$$
+    $$\text{Homomorphism Pathway: } \quad \varphi^{-1}(\varphi(a)\cdot\varphi(b)) = \varphi^{-1}(x^a \cdot x^b) = \varphi^{-1}(x^{a+b}) = \overline{a+b}$$
+\end{enumerate}
+\end{ex}
+
+\begin{defi}{Kernel of a Homomorphism}
+If $\varphi : G \to H$ is a group homomorphism, the \key{kernel of $\varphi$} is the set of elements in $G$ that map to the identity element $1_H \in H$:
+$$\ker \varphi = \{g \in G \mid \varphi(g) = 1\}$$
+Which is the fiber of a homomorphism $\varphi : G \to H$ lying above the identity of $H$.
+\end{defi}
+
+\begin{ther}{Basic Properties of Homomorphisms}
+Proposition 1. Let $\varphi : G \to H$ be a group homomorphism.
+\begin{enumerate}
+    \item $\varphi(1_G) = 1_H$
+    \item $\varphi(g^{-1}) = \varphi(g)^{-1}$ for all $g \in G$.
+    \item $\varphi(g^n) = \varphi(g)^n$ for all $n \in \mathbb{Z}$.
+    \item $\ker \varphi \leq G$.
+    \item $\text{Im}(\varphi) \leq H$.
+\end{enumerate}
+\end{ther}
+
+\begin{prf}{Basic Properties of Homomorphisms}
+\begin{enumerate}
+    \item $\varphi(1_G) = \varphi(1_G 1_G) = \varphi(1_G)\varphi(1_G) \implies \varphi(1_G) = 1_H$ \hfill (by cancellation)
+    
+    \item $\varphi(1_G) = \varphi(gg^{-1}) = \varphi(g)\varphi(g^{-1}) \implies 1_H = \varphi(g)\varphi(g^{-1})$. \\
+    Left-multiply by $\varphi(g)^{-1} \implies \varphi(g^{-1}) = \varphi(g)^{-1}$.
+    
+    \item Follows by induction for $n \in \mathbb{Z}^+$, and by part (2) for $n < 0$.
+    
+    \item Since $\varphi(1_G) = 1_H$, $1_G \in \ker \varphi \implies \ker \varphi \neq \emptyset$. \\
+    Let $x, y \in \ker \varphi \implies \varphi(x) = \varphi(y) = 1_H$. Then:
+    $$\varphi(xy^{-1}) = \varphi(x)\varphi(y^{-1}) = \varphi(x)\varphi(y)^{-1} = 1_H 1_H^{-1} = 1_H \implies xy^{-1} \in \ker \varphi$$
+    Thus $\ker \varphi \leq G$ by the subgroup criterion.
+    
+    \item $\varphi(1_G) = 1_H \implies 1_H \in \text{Im}(\varphi) \implies \text{Im}(\varphi) \neq \emptyset$. \\
+    Let $x, y \in \text{Im}(\varphi) \implies x = \varphi(a), y = \varphi(b)$ for $a, b \in G$. Then $y^{-1} = \varphi(b^{-1})$:
+    $$xy^{-1} = \varphi(a)\varphi(b^{-1}) = \varphi(ab^{-1}) \in \text{Im}(\varphi)$$
+    Thus $\text{Im}(\varphi) \leq H$ by the subgroup criterion.
+\end{enumerate}
+\end{prf}
+
+\begin{defi}{Quotient Group $G/K$}
+Let $\varphi : G \to H$ be a homomorphism with $K = \ker \varphi$. The \key{quotient group} (or \key{factor group}) $G/K$ is the group consisting of the fibers of $\varphi$. For fibers $X = \varphi^{-1}(a)$ and $Y = \varphi^{-1}(b)$, their product is defined as:
+$$X Y = \varphi^{-1}(ab)$$
+\end{defi}
+
+\begin{add}
+\textbf{Algebraic Structural Notes:}
+\begin{itemize}
+    \item The kernel $K$ serves as the identity element $1_{G/K} \in G/K$.
+    \item The elements of $G/K$ are the translates ??? of $K$. $G/K$ is constructed by collapsing $K$ out of $G$ via equivalence modulo $K$.
+    \item Fiber multiplication can be computed directly using elements without mapping explicitly to $H$: $\text{Given representatives } a \in X, \; b \in Y \implies XY = \text{the unique fiber containing } ab$.
+\end{itemize}
+\end{add}
+
+\begin{ther}{Fibers as Cosets}
+Let $\varphi : G \to H$ be a group homomorphism with $K = \ker \varphi$. Let $X \in G/K$ be the fiber above $a \in H$ (i.e., $X = \varphi^{-1}(a)$). For any fixed $u \in X$:
+\begin{enumerate}
+    \item $X = uK = \{uk \mid k \in K\}$
+    \item $X = Ku = \{ku \mid k \in K\}$
+\end{enumerate}
+\end{ther}
+
+\begin{prf}{Fibers as Cosets}
+We establish:
+\begin{enumerate}
+    \item \textbf{Forward Inclusion ($uK \subseteq X$):} Let $k \in K$. Evaluating under $\varphi$:
+    $$\varphi(uk) = \varphi(u)\varphi(k) = a \cdot 1_H = a \implies uk \in \varphi^{-1}(a) = X$$
+    
+    \item \textbf{Backward Inclusion ($X \subseteq uK$):} Let $g \in X \implies \varphi(g) = a$. Set $k = u^{-1}g$. Then:
+    $$\varphi(k) = \varphi(u^{-1}g) = \varphi(u)^{-1}\varphi(g) = a^{-1}a = 1_H \implies k \in \ker \varphi = K$$
+    Since $k = u^{-1}g$, we have $g = uk \in uK$. Thus, $X = uK$.
+\end{enumerate}
+\end{prf}
+
+\begin{defi}{Left and Right Cosets}
+Let $N \leq G$ be any arbitrary subgroup and let $g \in G$.
+\begin{itemize}
+    \item The \key{left coset} of $N$ in $G$ is the set: $gN = \{gn \mid n \in N\}$
+    \item The \key{right coset} of $N$ in $G$ is the set: $Ng = \{ng \mid n \in N\}$
+\end{itemize}
+Any element inside a coset is called a \key{representative} for that coset. 
+\end{defi}
+
+\begin{ther}{Well-Defined Quotient Operation via Cosets}
+Theorem 3. Let $K = \ker \varphi$ for some homomorphism $\varphi$. The set of left cosets $G/K$ forms a group under the coset multiplication operation:
+$$(uK) \circ (vK) = (uv)K$$
+This operation is \key{well-defined}, independent of the choice of coset representatives: if $u_1 \in uK$ and $v_1 \in vK$, then $u_1v_1 \in (uv)K$, meaning $u_1v_1K = uvK$.
+\end{ther}
+
+\begin{prf}{Well-Defined Quotient Operation via Cosets}
+Let $X, Y \in G/K$ with $X = \varphi^{-1}(a) = uK$ and $Y = \varphi^{-1}(b) = vK$. Let $Z = XY \in G/K$ be the fiber over $ab$, so $Z = \varphi^{-1}(ab) = (uv)K$. For any representatives $u \in X$ and $v \in Y$:
+$$uv \in Z \iff \varphi(uv) = ab \iff \varphi(u)\varphi(v) = ab$$
+Since $\varphi(u) = a$ and $\varphi(v) = b$ holds true by definition, the equality is satisfied. Hence, $uv \in Z$, meaning $Z = (uv)K$. Since $uK = Ku$ and $vK = Kv$ for kernel subgroups, the same holds for right cosets.
+\end{prf}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Bilder/yes3.png}
+    \caption{Coset multiplication in $G/K$ computed via independent representative points $u \in X$ and $v \in Y$ mapping to $ab \in H$.}
+    \label{fig:coset_multiplication}
+\end{figure}
+
+\begin{add}
+\textbf{Bar Notation for Quotient Elements:}
+To reinforce that a coset $uK$ acts as a single, unified element inside the quotient group $G/K$, we can denote it using bar notation:
+$$\bar{u} = uK$$
+Under this notation, the quotient group $G/K$ is written as $\bar{G}$, and its binary operation is compactly expressed as:
+$$\bar{u} \cdot \bar{v} = \overline{uv}$$
+\end{add}
+
+\begin{ex}{Quotient Groups and Homomorphism Profiles}
+Ex help ???
+\begin{enumerate}
+    \item \textbf{Integers Modulo $n$:} For $\varphi : \mathbb{Z} \to Z_n$ defined by $\varphi(a) = x^a$, the kernel is $K = n\mathbb{Z}$. The resulting quotient group $\mathbb{Z}/n\mathbb{Z}$ consists of the cosets $a + n\mathbb{Z}$, which form a group under addition of representatives. This matches the first isomorphism theorem baseline: $\mathbb{Z}/n\mathbb{Z} \cong Z_n$.
+
+    \item \textbf{Isomorphism Limit Case:} If $\varphi : G \to H$ is an isomorphism, then the kernel is trivial ($K = 1$). The fibers are singleton sets $\{g\}$, yielding the quotient isomorphism: $G/1 \cong G$.
+
+    \item \textbf{Trivial Homomorphism Case:} Let $\varphi : G \to \{1\}$ be defined by $\varphi(g) = 1$ for all $g \in G$. Here, $\ker \varphi = G$, and the quotient group consists of a single element: $G/G \cong \{1\}$.
+
+    \item \textbf{Linear Projection Homomorphism ($\mathbb{R}^2 \to \mathbb{R}$):} Let $G = (\mathbb{R}^2, +)$ and $H = (\mathbb{R}, +)$. Define the projection mapping $\varphi : \mathbb{R}^2 \to \mathbb{R}$ by $\varphi((x, y)) = x$.
+    $$\varphi((x_1, y_1) + (x_2, y_2)) = \varphi((x_1 + x_2, y_1 + y_2)) = x_1 + x_2 = \varphi((x_1, y_1)) + \varphi((x_2, y_2))$$
+    Thus, $\varphi$ is a homomorphism. Its kernel is computed as:
+    $$\ker \varphi = \{(x, y) \in \mathbb{R}^2 \mid \varphi((x, y)) = 0\} = \{(0, y) \in \mathbb{R}^2\} \implies \text{the } y\text{-axis}$$
+    The fiber over any scalar value $a \in \mathbb{R}$ is the vertical line $x = a$, which is the parallel translation of the $y$-axis passing through the canonical representative point $(a, 0)$:
+    $$\overline{(a, 0)} = (a, 0) + \text{ker} \varphi = (a, 0) + y\text{-axis}$$
+
+    \item[\textbf{(5)}] \textbf{Non-Abelian Case ($Q_8 \to V_4$):} $\varphi: Q_8 \to V_4 = \{1,a,b,c\}$ via $\varphi(\pm 1)=1, \varphi(\pm i)=a, \varphi(\pm j)=b, \varphi(\pm k)=c$. Here $\ker\varphi = \{\pm 1\}$. Fibers are four 2-element cosets: $E=\{\pm 1\}, A=\{\pm i\}, B=\{\pm j\}, C=\{\pm k\}$, which form $Q_8/\{\pm 1\} \cong V_4$. Note $A = iK = Ki = \{i, -i\}$.
+\end{enumerate}
+\end{ex}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Bilder/yes4.png}
+    \caption{The projection homomorphism $\varphi: \mathbb{R}^2 \to \mathbb{R}$ mapping infinite vertical line cosets (fibers parallel to the $y$-axis) onto individual coordinate points along the real line $x$-axis.}
+    \label{fig:projection_fibers}
+\end{figure}
+
+\begin{enumerate}
+    \item[\textbf{(5)}] \textbf{Non-Abelian Domain Case ($Q_8 \to V_4$):} Let $G = Q_8$ and let $H = V_4 = \{1, a, b, c\}$ be the Klein 4-group. Define the structural map $\varphi : Q_8 \to V_4$ by:
+    $$\varphi(\pm 1) = 1, \qquad \varphi(\pm i) = a, \qquad \varphi(\pm j) = b, \qquad \varphi(\pm k) = c$$
+    The map $\varphi$ is a surjective homomorphism with $K = \ker \varphi = \{\pm 1\}$. The fibers of $\varphi$ partition the 8 elements of $Q_8$ into four 2-element cosets:
+    $$E = \{\pm 1\}, \qquad A = \{\pm i\}, \qquad B = \{\pm j\}, \qquad C = \{\pm k\}$$
+    These fibers collapse directly to the elements $1, a, b, c$ respectively in the quotient group $Q_8/\{\pm 1\}$. Note that $A = i \cdot \ker \varphi = \{i, -i\} = \ker \varphi \cdot i$, showing left and right cosets coincide.
+\end{enumerate}
+
+\begin{add}
+\textbf{The Well-Definedness Condition for Arbitrary Subgroups:}
+??? understand more deeply. Theorem above somewhere establishes that if $K$ is known to be the kernel of a homomorphism, the product $(uK)(vK) = (uv)K$ is well-defined on $G/K$. 
+
+For an arbitrary subgroup $N \leq G$, attempting to define a group structure on the set of cosets via $(uN)(vN) = (uv)N$ fails in general because the operation depends on the chosen representatives. A coset space forms a group if and only if $N$ is the kernel of some homomorphism. This characterizes the concept of a \key{normal subgroup}.
+\end{add}
+
+\begin{ther}{Coset Partition Property}
+Let $N \leq G$. The set of left cosets of $N$ in $G$ forms a partition of $G$. Furthermore, for any $u, v \in G$:
+$$uN = vN \iff v^{-1}u \in N$$
+\end{ther}
+
+\begin{prf}{Coset Partition Property}
+HELP ??? !!! We verify that the left cosets cover $G$ and are mutually disjoint:
+\begin{enumerate}
+    \item \textbf{Coverage:} Since $1 \in N$, for any $g \in G$ we have $g = g \cdot 1 \in gN$. Thus, the union of all left cosets spans $G$:
+    $$G = \bigcup_{g \in G} gN$$
+    
+    \item \textbf{Disjointness:} Suppose $uN \cap vN \neq \emptyset$. Let $x \in uN \cap vN$. We can write:
+    $$x = un = vm \qquad \text{for some } n, m \in N$$
+    Isolating $u$ by multiplying by $n^{-1}$ on the right:
+    $$u = vmn^{-1} = vm_1 \qquad \text{where } m_1 = mn^{-1} \in N$$
+    Now take an arbitrary element $ut \in uN$ (where $t \in N$). Substituting the expression for $u$:
+    $$ut = (vm_1)t = v(m_1t) \in vN \implies uN \subseteq vN$$
+    Interchanging the roles of $u$ and $v$ similarly yields $vN \subseteq uN$. Hence, if two cosets intersect, they must be completely identical: $uN = vN$.
+\end{enumerate}
+Finally, $uN = vN \iff u \in vN \iff u = vn \text{ for some } n \in N \iff v^{-1}u = n \in N$. This completes the proof.
+\end{prf}
+
+\begin{ther}{Normality and Well-Defined Coset Multiplication}
+Let $N \leq G$. ??? whats the point of this therom
+\begin{enumerate}
+    \item The operation $(uN)(vN) = (uv)N$ is well-defined on left cosets if and only if $gng^{-1} \in N$ for all $g \in G$ and all $n \in N$.
+    \item If this operation is well-defined, it endows $G/N$ with a group structure where $1_{G/N} = 1N$ and $(gN)^{-1} = g^{-1}N$.
+\end{enumerate}
+\end{ther}
+
+\begin{prf}{Normality and Well-Defined Coset Multiplication}
+    help ???
+\begin{enumerate}
+    \item \textbf{Forward Direction:} Assume the operation is well-defined. If $u, u_1 \in uN$ and $v, v_1 \in vN$, then $uvN = u_1v_1N$. Let $g \in G, n \in N$. Choose $u = 1, u_1 = n$, and $v = v_1 = g^{-1}$. Then:
+    $$1g^{-1}N = ng^{-1}N \implies g^{-1}N = ng^{-1}N$$
+    Since $1 \in N$, $g^{-1} \in ng^{-1}N \implies g^{-1} = ng^{-1}n_1$ for some $n_1 \in N$. Left-multiplying by $g$ yields:
+    $$1 = gng^{-1}n_1 \implies gng^{-1} = n_1^{-1} \in N$$
+    
+    \textbf{Backward Direction:} Assume $gng^{-1} \in N$ for all $g \in G, n \in N$. Let $u_1 \in uN$ and $v_1 \in vN$, so $u_1 = un$ and $v_1 = vm$ for $n, m \in N$. We test the product $u_1v_1$:
+    $$u_1v_1 = (un)(vm) = u(vv^{-1})nvm = (uv)(v^{-1}nv)m$$
+    By assumption, $n_1 = v^{-1}nv \in N$. Since $N$ is closed under products, $n_1m = n_2 \in N$. Thus:
+    $$u_1v_1 = (uv)n_2 \in (uv)N \implies u_1v_1N = uvN$$
+
+    \item \textbf{Group Axioms:} Associativity follows directly from $G$:
+    $$((uN)(vN))(wN) = (uv)NwN = ((uv)w)N = (u(vw))N = uN(vw)N = uN((vN)(wN))$$
+\end{enumerate}
+\end{prf}
+
+\begin{defi}{Normal Subgroup}
+A subgroup $N$ of $G$ is called \key{normal} if $gNg^{-1} = N$ for all $g \in G$, denoted by $N \triangleleft G$.
+\end{defi}
+
+\begin{ther}{Equivalences of Normality}
+Let $N \leq G$. The following are equivalent:
+\begin{enumerate}
+    \item $N \triangleleft G$
+    \item $N_G(N) = G$
+    \item $gN = Ng$ for all $g \in G$
+    \item The coset operation $(uN)(vN) = (uv)N$ is well-defined
+    \item $gNg^{-1} \subseteq N$ for all $g \in G$
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Normality via Kernels}
+A subgroup $N \leq G$ is normal if and only if it is the kernel of some homomorphism.
+\end{ther}
+
+\begin{prf}{Normality via Kernels}
+help ???
+If $N = \ker \varphi$, then left and right cosets coincide with the fibers of $\varphi$, so $N \triangleleft G$. 
+Conversely, if $N \triangleleft G$, let $H = G/N$ and define the \key{natural projection} $\pi : G \to G/N$ by $\pi(g) = gN$. Then:
+$$\pi(g_1g_2) = (g_1g_2)N = g_1Ng_2N = \pi(g_1)\pi(g_2)$$
+$$\ker \pi = \{g \in G \mid \pi(g) = 1N\} = \{g \in G \mid gN = 1N\} = \{g \in G \mid g \in N\} = N$$
+\end{prf}
+
+\begin{ex}{Quotient Structure Computations}
+help ???
+\begin{enumerate}
+    \item \textbf{Abelian Groups:} If $G$ is abelian, every subgroup $N$ is normal because $gng^{-1} = gg^{-1}n = n \in N$. For $G = \mathbb{Z}$ and $N = n\mathbb{Z}$, the quotient is $\mathbb{Z}/n\mathbb{Z}$.
+    \item \textbf{Cyclic Quotients:} If $G = \langle x \rangle$ is cyclic, then $G/N = \langle xN \rangle$ is also cyclic, and $|G/N| = |G|/|N|$ in the finite case.
+    \item \textbf{Subgroups in the Center:} If $N \leq Z(G)$, then $N \triangleleft G$ because its elements commute globally.
+    \item \textbf{The Quotient $D_8/Z(D_8)$:} Let $G = D_8$ and $Z = \langle r^2 \rangle = \{1, r^2\} = Z(D_8)$. The quotient group $D_8/Z$ contains 4 elements:
+    $$\bar{1} = 1Z, \qquad \bar{r} = rZ, \qquad \bar{s} = sZ, \qquad \overline{rs} = rsZ$$
+    Squaring the non-identity elements in the quotient yields:
+    $$(\bar{r})^2 = r^2Z = 1Z = \bar{1}, \qquad (\bar{s})^2 = s^2Z = 1Z = \bar{1}, \qquad (\overline{rs})^2 = (rs)^2Z = 1Z = \bar{1}$$
+    Since every non-identity element has order 2, $D_8/Z(D_8) \cong V_4$ (the Klein 4-group), and is notably non-cyclic.
+\end{enumerate}
+\end{ex}
+
+\subsection{Cosets \& Lagrange's Therom}
+
+\begin{ther}{Lagrange's Theorem}
+If $G$ is a finite group and $H \leq G$, then $|H|$ divides $|G|$. The number of distinct left cosets of $H$ in $G$ equals $\frac{|G|}{|H|}$.
+\end{ther}
+
+\begin{prf}{Lagrange's Theorem}
+help ??? Let $|H| = n$ and let the number of left cosets equal $k$. By Proposition 4, left cosets partition $G$. For any $g \in G$, define a map $\psi: H \to gH$ by $\psi(h) = gh$.
+\begin{itemize}
+    \item \textbf{Surjective:} Follows directly from the definition of the set $gH$.
+    \item \textbf{Injective:} $gh_1 = gh_2 \implies h_1 = h_2$ by the left cancellation law.
+\end{itemize}
+Thus, $\psi$ is a bijection $\implies |gH| = |H| = n$. Because $G$ is partitioned into $k$ disjoint cosets of size $n$:
+$$|G| = k \cdot n = k \cdot |H| \implies |H| \ \Big| \ |G| \quad \text{and} \quad k = \frac{|G|}{|H|}$$
+\end{prf}
+
+\begin{defi}{Index of a Subgroup}
+The number of left cosets of $H$ in $G$ is called the \key{index} of $H$ in $G$, denoted by $|G : H|$. For finite groups, $|G : H| = \frac{|G|}{|H|}$.
+\end{defi}
+
+\begin{ther}{Orders of Elements and Prime Groups}
+undestand intuativly ??? including proof beneath
+\begin{enumerate}
+    \item For any $x \in G$, $|x| \ \Big| \ |G|$. Consequently, $x^{|G|} = 1$ for all $x \in G$.
+    \item If $|G| = p$ (where $p$ is prime), then $G$ is cyclic $\implies G \cong Z_p$.
+\end{enumerate}
+\end{ther}
+
+\begin{prf}{Orders of Elements and Prime Groups}
+\begin{enumerate}
+    \item Apply Lagrange's Theorem to the cyclic subgroup $H = \langle x \rangle$, noting $|x| = |\langle x \rangle|$.
+    \item Let $x \in G \setminus \{1\}$. Then $|\langle x \rangle| > 1$. Since $|\langle x \rangle| \ \Big| \ p$, it follows $|\langle x \rangle| = p = |G|$, so $G = \langle x \rangle$.
+\end{enumerate}
+\end{prf}
+
+\begin{ex}{Normality, Index, and Simple Groups}
+Go thorugh later ???
+\begin{enumerate}
+    \item \textbf{Normalizer Estimation in $S_3$:} Let $H = \langle (1\;2\;3) \rangle \leq S_3$, so $|H| = 3$. By Lagrange's Theorem, $|H| \ \Big| \ |N_{S_3}(H)| \ \Big| \ |S_3| = 6 \implies |N_{S_3}(H)| \in \{3, 6\}$. Since $(1\;2)(1\;2\;3)(1\;2) = (1\;3\;2) \in H$, the transposition $(1\;2)$ normalizes $H \implies N_{S_3}(H) = S_3 \implies H \triangleleft S_3$.
+    \item \textbf{Subgroups of Index 2:} If $|G : H| = 2$, then $H \triangleleft G$. Let $g \in G \setminus H$. The left cosets are $1H = H$ and $gH = G \setminus H$. The right cosets are $H1 = H$ and $Hg = G \setminus H$. Thus $gH = Hg$ for all $g \in G$. 
+    \item \textbf{Non-Transitivity of Normality:} $\langle s \rangle \triangleleft \langle s, r^2 \rangle \triangleleft D_8$, but $\langle s \rangle \not\triangleleft D_8$ because $rsr^{-1} = sr^2 \notin \langle s \rangle$.
+    \item \textbf{Simple Groups:} A group $G$ is \key{simple} if its only normal subgroups are $1$ and $G$.
+    \item \textbf{Failure of the Full Converse of Lagrange's Theorem:} The alternating group $A_4$ has order 12. Although $6 \mid 12$, $A_4$ has no subgroup of order 6.
+\end{enumerate}
+\end{ex}
+
+\begin{ther}{Partial Converses to Lagrange's Theorem}
+Undersatnd with ex ???
+\begin{enumerate}
+    \item \textbf{Cauchy's Theorem:} If $G$ is a finite group and $p \ \Big| \ |G|$ ($p$ prime), then $G$ contains an element of order $p$.
+    \item \textbf{Sylow's Theorem:} If $G$ is a finite group of order $p^\alpha m$ where $p \nmid m$ ($p$ prime), then $G$ has a subgroup of order $p^\alpha$.
+\end{enumerate}
+\end{ther}
+
+\begin{defi}{Subgroup Product Set $HK$}
+For subgroups $H, K \leq G$, the product set is $HK = \{hk \mid h \in H, \; k \in K\}$.
+\end{defi}
+
+\begin{ther}{Cardinality and Subgroup Criteria for $HK$}
+\begin{enumerate}
+    \item If $H$ and $K$ are finite subgroups of a group, then:
+    $$|HK| = \frac{|H||K|}{|H \cap K|}$$
+    \item $HK \leq G$ if and only if $HK = KH$.
+    \item If $H, K \leq G$ and $H \leq N_G(K)$ (i.e., $H$ normalizes $K$), then $HK \leq G$. In particular, if $K \triangleleft G$, then $HK \leq G$ for any $H \leq G$.
+\end{enumerate}
+\end{ther}
+
+\begin{prf}{Cardinality and Subgroup Criteria for $HK$}
+understand plus last point in therom above ???
+\begin{enumerate}
+    \item Write $HK = \bigcup_{h \in H} hK$. Distinct cosets satisfy $h_1K = h_2K \iff h_2^{-1}h_1 \in H \cap K \iff h_1(H \cap K) = h_2(H \cap K)$. The number of distinct cosets is $\frac{|H|}{|H \cap K|}$, each containing $|K|$ elements.
+    \item[\textbf{(3)}] Let $H \leq N_G(K)$. For $h \in H, k \in K$, we have $hk = (hkh^{-1})h \in KH \implies HK \subseteq KH$. Similarly, $kh = h(h^{-1}kh) \in HK \implies KH \subseteq HK$. Thus $HK = KH \implies HK \leq G$.
+\end{enumerate}
+\end{prf}
+
+\begin{ex}{Subgroup Product Layout in $S_4$}
+Let $G = S_4$, $H = D_8$, and $K = \langle (1\;2\;3) \rangle$. By Lagrange's Theorem, $H \cap K = 1$ because their orders are 8 and 3 (which are coprime). Applying therom somewhere above:
+$$|HK| = \frac{|H||K|}{|H \cap K|} = \frac{8 \cdot 3}{1} = 24$$
+Since $|S_4| = 24$, we must have $HK = S_4$. Neither $H$ nor $K$ normalizes the other.
+\end{ex}
+
+\section{English math}
+\begin{itemize}
+    \item Adjacent = närliggande
+    \item Edge = linje mellan två hörn
+    \item Vertex = corner (but not 90 degress always)
+    \item Verticies = several vertex
+    \item Face = side of object
+    \item Cardinality = nr of elements
+    \item canonical = the standard, unique, or natural choice
+    \item Lattice = gitter, nesting in group theory
+    \item Involution = is a function or operation that is its own inverse, ex reflection
+    \item Edow = inherets 
+    
+\end{itemize}
+
+\begin{itemize}
+    \item succicient = nogrann
+\end{itemize}
+
+\end{document}
