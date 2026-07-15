@@ -18,7 +18,7 @@
     {
       "label": "LaTeX: watch (latexmk -pvc, aa)",
       "type": "shell",
-      "command": "latexmk -lualatex -pvc -interaction=nonstopmode main_aa.tex",
+      "command": "latexmk -lualatex -pvc -interaction=nonstopmode Summary_AA_no_prf.tex",
       "options": {
         "cwd": "${workspaceFolder}"
       },

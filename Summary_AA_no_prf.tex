@@ -43,6 +43,14 @@
 
 \subsection{Basics}
 
+\begin{defi}{Set Theory Basics} 
+\begin{itemize}
+    \item Subsets are defined by conditions: $B = \{a \in A \mid \text{conditions on } a\}$.
+    \item The \key{order} or \key{cardinality} of a set $A$ is denoted by $|A|$ (the element count for finite sets). OBS $|g|=|<g>|=|G|$
+    \item The \key{Cartesian product} is $A \times B = \{(a, b) \mid a \in A, \; b \in B\}$.
+\end{itemize}
+\end{defi}
+
 \begin{defi}{Well-Definedness}
 A map $f: A \to B$ is \key{well-defined} if inputs with different names but equal value match to the same unique output state:
 $$x = y \implies f(x) = f(y)$$
@@ -114,16 +122,16 @@ Let $A \neq \emptyset$:
 
 \subsection{Integers}
 
-\begin{ther}{Fundamental Properties of the Integers $\mathbb{Z}$}
+\begin{ther}{Fundamental thererties of the Integers $\mathbb{Z}$}
 \begin{enumerate}
     \item \textbf{Well-Ordering:} $\emptyset \neq A \subseteq \mathbb{Z}^+ \implies \exists! \, m \in A$ s.t. $m \leq a \;\forall a \in A$ (every positive set has a lowest floor floorboard).
     \item \textbf{Divisibility:} $a \mid b \iff b = ac$ for some $c \in \mathbb{Z}$ ($a \neq 0$).
     \item \textbf{GCD:} $d = \gcd(a, b) \implies d \mid a \land d \mid b$. If $e \mid a \land e \mid b \implies e \mid d$. Relatively prime $\iff \gcd(a, b) = 1$.
-    \item \textbf{LCM:} $l = \text{lcm}(a, b) \implies a \mid l \land b \mid l$. If $a \mid m \land b \mid m \implies l \mid m$. \\ \textbf{Product link:} $\gcd(a, b) \cdot \text{lcm}(a, b) = |ab|$. a/b+c/d uses LCM.
+    \item \textbf{LCM:} $l = \text{lcm}(a, b) \implies a \mid l \land b \mid l$. If $a \mid m \land b \mid m \implies l \mid m$. \\ \textbf{Product link:} $\gcd(a, b) \cdot \text{lcm}(a, b) = |ab|$. a/b+c/d uses LCM. ??? how important is this and how accurate is my pic downloaded (see all points below as well)
     \item \textbf{Division Algorithm:} $a = qb + r$ uniquely, where $0 \leq r < |b|$.
     \item \textbf{Euclidean Algorithm:} Iterative remainder scaling to compute $\gcd(a, b)$:
     $$r_{k-2} = q_k r_{k-1} + r_k \implies \text{last nonzero remainder } r_n = \gcd(a, b)$$
-    \item \textbf{Bézout's Identity:} For $a, b\in Z$ and $a^2+b^2\neq 0$ then $\exists x, y \in \mathbb{Z}$ s.t. $\gcd(a, b) = ax + by$.
+    \item \textbf{Bézout's Identity:} For $a, b\in Z$ and $a^2+b^2\neq 0$ then $\exists x, y \in \mathbb{Z}$ s.t. $\gcd(a, b) = ax + by$. ??? help with ex
     \item \textbf{Primes:} $p > 1$ with positive divisors $\{1, p\}$. \\ \textbf{Euclid's Lemma:} $p$ prime $\land \; p \mid ab \implies p \mid a \lor p \mid b$.
     \item \textbf{Fundamental Theorem:} Unique unique factorization factorization paths: 
     $$n = \prod_{i=1}^s p_i^{\alpha_i} = p_1^{\alpha_1} p_2^{\alpha_2} \cdots p_s^{\alpha_s} \qquad (p_1 < p_2 < \dots < p_s)$$
@@ -136,10 +144,10 @@ $$\gcd(a, b) = \prod p_i^{\min(\alpha_i, \beta_i)} \qquad \text{and} \qquad \tex
 \end{add}
 
 \begin{defi}{Euler $\varphi$-function}
-$\varphi(n) = |\{a \in \mathbb{Z}^+ \mid a \leq n \land \gcd(a, n) = 1\}|$ (counts total numbers coprime to $n$).
+$\varphi(n) = |\{a \in \mathbb{Z}^+ \mid a \leq n \land \gcd(a, n) = 1\}|$ (counts total numbers coprime to $n$). ??? when is this used help with ex same for therom below
 \end{defi}
 
-\begin{ther}{Properties and Evaluation of $\varphi(n)$}
+\begin{ther}{thererties and Evaluation of $\varphi(n)$}
 \begin{enumerate}
     \item \textbf{Prime Powers:} $\varphi(p^a) = p^a - p^{a-1} = p^{a-1}(p - 1)$. Special case a=a yields $\varphi(p) = p - 1$.
     \item \textbf{Multiplicativity:} $\varphi(ab) = \varphi(a)\varphi(b) \iff \gcd(a, b) = 1$.
@@ -200,7 +208,7 @@ An ordered pair $(G, \star)$ closed under a binary operation $\star$ satisfying:
 \key{Abelian Group:} Commutative condition holds $\iff a \star b = b \star a \quad \forall a, b \in G$.
 \end{defi}
 
-\begin{ther}{Properties of Groups}
+\begin{ther}{thererties of Groups}
 Let $(G, \star)$ be a group:
 \begin{enumerate}
     \item Identity $e$ is strictly unique.
@@ -357,7 +365,7 @@ Let $(G, \star)$ and $(H, \diamond)$ be structural groups.
 \end{enumerate}
 \end{defi}
 
-\begin{ther}{Invariance of Abelian Property under Morphisms}
+\begin{ther}{Invariance of Abelian thererty under Morphisms}
 Let $\varphi: G \to H$ be a homomorphism:
 \begin{enumerate}
     \item $G \cong H \implies (G \text{ abelian} \iff H \text{ abelian})$.
@@ -365,14 +373,14 @@ Let $\varphi: G \to H$ be a homomorphism:
 \end{enumerate}
 \end{ther}
 
-\begin{ther}{Group Isomorphism Properties}
+\begin{ther}{Group Isomorphism thererties}
 \begin{enumerate}
     \item $\cong$ defines a valid equivalence relation on any collection of groups.
     \item $|\Delta| = |\Omega| \implies S_\Delta \cong S_\Omega$.
 \end{enumerate}
 \end{ther}
 
-\begin{ther}{Basic Properties of Homomorphisms}
+\begin{ther}{Basic thererties of Homomorphisms}
 Every group homomorphism $\varphi : G \to H$ satisfies:
 \begin{enumerate}
     \item $\varphi(1_G) = 1_H$
@@ -393,14 +401,14 @@ Every group of order 6 falls into exactly one of two categories:
 \end{ther}
 
 \begin{defi}{Isomorphism with cyclic gorups}
-A group $G$ is isomorphic to the \textbf{Cyclic Group of Order $n$} ($C_n$) if and only if it contains an element of order $n$:
+A group $G$ is isomorphic to the \textbf{Cyclic Group of Order $n$} ($C_n$) iff it contains an element of order $n$:
 \[
 G \cong C_n \iff \exists x \in G \text{ s.t. } |x| = n
 \]
 \end{defi}
 
 \begin{defi}{Isomorphisms with elementary abelian p-groups}
-A group $G$ is isomorphic to the \textbf{Elementary Abelian $p$-group of rank $k$} ($V_{p^k}$) if and only if its total order is $p^k$ and every non-identity element has an order of $p$:
+A group $G$ is isomorphic to the \textbf{Elementary Abelian $p$-group of rank $k$} ($V_{p^k}$) iff its total order is $p^k$ and every non-identity element has an order of $p$:
 \[
 G \cong (\mathbb{Z}/p\mathbb{Z})^k \iff |G| = p^k \ \wedge \ \forall x \in G \setminus \{e\}, \ |x| = p
 \]
@@ -408,7 +416,7 @@ where $p$ is a prime number. For $p=2, k=2$, this specifies the Klein Four-Group
 \end{defi}
 
 \begin{ther}{Invariants under Isomorphism}
-$\varphi : G \xrightarrow{\cong} H \implies$ structural preservation properties match:
+$\varphi : G \xrightarrow{\cong} H \implies$ structural preservation thererties match:
 \begin{enumerate}
     \item Size invariant: $|G| = |H|$.
     \item Commutativity matches.
@@ -438,7 +446,7 @@ A tracking map $G \times A \to A$ (elements of group $G$ move or rearrange point
 \begin{ther}{Permutation Representation of an Action}
 Let $G$ act on $A$. Each $g \in G$ induces a map $\sigma_g(a) = g \cdot a$:
 \begin{enumerate}
-    \item \textbf{Permutation Property:} $\sigma_g \in S_A \quad \forall g \in G$.
+    \item \textbf{Permutation thererty:} $\sigma_g \in S_A \quad \forall g \in G$.
     \item \textbf{Permutation Representation:} Map $\varphi : G \to S_A$ defined by $\varphi(g) = \sigma_g$ is a valid group homomorphism.
 \end{enumerate}
 \end{ther}
@@ -465,7 +473,7 @@ Methods to decode structure:
 \end{add}
 
 \begin{defi}{Subgroup}
-$H \subseteq G$ is a \key{subgroup} ($H \leq G$) $\iff H \neq \emptyset \land \forall x, y \in H \implies xy \in H \land x^{-1} \in H$. I.e closure and inverse (identity and associativity comes for free due to the parent group and a subset also having the same properties).
+$H \subseteq G$ is a \key{subgroup} ($H \leq G$) $\iff H \neq \emptyset \land \forall x, y \in H \implies xy \in H \land x^{-1} \in H$. I.e closure and inverse (identity and associativity comes for free due to the parent group and a subset also having the same thererties).
 \end{defi}
 
 \begin{add}
@@ -503,7 +511,7 @@ Let $\emptyset \neq A \subseteq G$ and conjugate set $gAg^{-1} = \{gag^{-1} \mid
 $$N_G(A) = \{g \in G \mid gAg^{-1} = A\}$$
 \end{defi}
 
-\begin{ther}{Normalizer Subgroup Property}
+\begin{ther}{Normalizer Subgroup thererty}
 $\emptyset \neq A \subseteq G \implies N_G(A) \leq G$.
 \end{ther}
 
@@ -520,7 +528,7 @@ Let $G$ act on $S$.
 \end{enumerate}
 \end{defi}
 
-\begin{ther}{Stabilizer and Kernel Subgroup Property}
+\begin{ther}{Stabilizer and Kernel Subgroup thererty}
 If $G$ acts on $S \implies G_s \leq G \quad \forall s \in S \land \text{ker} \leq G$.
 \end{ther}
 
@@ -550,7 +558,7 @@ $x$ is a \key{generator} of $H$.
 \end{defi}
 
 \begin{add}
-\textbf{Basic Properties of Cyclic Groups:}
+\textbf{Basic thererties of Cyclic Groups:}
 \begin{enumerate}
     \item \textbf{Multiple Generators:} $\langle x \rangle = \langle x^{-1} \rangle$.
     \item \textbf{Commutativity:} Cyclic groups are abelian: $x^a x^b = x^{a+b} = x^b x^a$.
@@ -575,7 +583,7 @@ M < G \ \wedge \ (\forall K \leq G, \ M \leq K \leq G \implies K = M \ \vee \ K 
 \]
 \end{defi}
 
-\begin{ther}{Subgroup Inclusion Criteria for Cyclic Groups} Let $G = \langle x \rangle$ be a finite cyclic group. The subgroup $\langle x^k \rangle$ is contained within the subgroup $\langle x^a \rangle$ if and only if $a$ divides $k$ in $\mathbb{Z}$:
+\begin{ther}{Subgroup Inclusion Criteria for Cyclic Groups} Let $G = \langle x \rangle$ be a finite cyclic group. The subgroup $\langle x^k \rangle$ is contained within the subgroup $\langle x^a \rangle$ iff $a$ divides $k$ in $\mathbb{Z}$:
 \[
 \langle x^k \rangle \leq \langle x^a \rangle \iff a \mid k
 \]
@@ -714,7 +722,7 @@ Fibers partition the domain $G$ into disjoint blocks, each projecting under $\va
 \begin{ther}{Fiber Multiplication and Quotient Structure}
 Target operations induce a valid group structure on the set of fibers. Let $X_a, X_b$ be fibers over $a, b \in H$:
 $$X_a X_b = X_{ab}$$
-Group properties are inherited from $H$:
+Group thererties are inherited from $H$:
 \begin{enumerate}
     \item \textbf{Associativity:} $(X_a X_b) X_c = X_{(ab)c} = X_{a(bc)} = X_a (X_b X_c)$.
     \item \textbf{Identity:} Identity fiber is $X_{1_H} = \varphi^{-1}(1_H)$.
@@ -728,7 +736,7 @@ The \key{kernel of $\varphi$} is the fiber mapping to the codomain identity $1_H
 $$\ker \varphi = \{g \in G \mid \varphi(g) = 1\} = \varphi^{-1}(1_H)$$
 \end{defi}
 
-\begin{ther}{Basic Properties of Homomorphisms}
+\begin{ther}{Basic thererties of Homomorphisms}
 Let $\varphi : G \to H$ be a homomorphism:
 \begin{enumerate}
     \item $\varphi(1_G) = 1_H$
@@ -802,8 +810,8 @@ $$\bar{u} \cdot \bar{v} = \overline{uv}$$
 Coset space multiplication $(uN)(vN) = (uv)N$ fails for arbitrary $N \leq G$ due to representative dependency. A group structure forms $\iff N$ is the kernel of a homomorphism, which uniquely characterizes normal subgroups.
 \end{add}
 
-\begin{ther}{Coset Partition Property}
-Two elements u and v land in the exact same shifted neighborhood (coset) if and only if the "distance" or relative step between them lives inside the base subgroup N. Left cosets of $N \leq G$ partition $G$, satisfying:
+\begin{ther}{Coset Partition thererty}
+Two elements u and v land in the exact same shifted neighborhood (coset) iff the "distance" or relative step between them lives inside the base subgroup N. Left cosets of $N \leq G$ partition $G$, satisfying:
 $$uN = vN \iff v^{-1}u \in N$$
 \end{ther}
 
@@ -889,7 +897,7 @@ For subgroups $H, K \leq G$, the product set is $HK = \{hk \mid h \in H, \; k \i
 \begin{enumerate}
     \item If $H$ and $K$ are finite subgroups of a group, then:
     $$|HK| = \frac{|H||K|}{|H \cap K|}$$
-    \item $HK \leq G$ if and only if $HK = KH$.
+    \item $HK \leq G$ iff $HK = KH$.
     \item If $H, K \leq G$ and $H \leq N_G(K)$ (i.e., $H$ normalizes $K$), then $HK \leq G$. In particular, if $K \triangleleft G$, then $HK \leq G$ for any $H \leq G$.
 \end{enumerate}
 \end{ther}
@@ -906,7 +914,7 @@ $$\ker \varphi \trianglelefteq G \qquad \text{and} \qquad G/\ker \varphi \cong \
 \end{aha}
 
 \begin{add}
-\textbf{Core Injective Link:}
+\textbf{there Injective Link:}
 \begin{enumerate}
     \item $\varphi \text{ is injective} \iff \ker \varphi = \{1\}$.
     \item Index-image identity: $|G : \ker \varphi| = |\varphi(G)|$.
@@ -941,7 +949,7 @@ $$\text{Bar Notation (Fraction Cancel Rule):} \quad \bar{G}/\bar{K} \cong G/K \q
 
 \begin{ther}{The Fourth (Lattice) Isomorphism Theorem}
 Let $N \triangleleft G$. There is a perfect $1$-to-$1$ structural bijection between subgroups $A \leq G$ containing $N$ ($N \leq A$) and subgroups $\bar{A} = A/N \leq G/N$.
-\\ Properties for all $A, B \leq G$ containing $N$:
+\\ thererties for all $A, B \leq G$ containing $N$:
 \begin{enumerate}
     \item \textbf{Inclusion:} $A \leq B \iff \bar{A} \leq \bar{B}$.
     \item \textbf{Index Match:} $|B : A| = |\bar{B} : \bar{A}|$.
@@ -988,7 +996,7 @@ $$\epsilon(\text{transposition}) = -1 \qquad (\text{all transpositions are odd})
 The \key{alternating group of degree $n$}, denoted $A_n$, is the kernel of the sign homomorphism $\epsilon$ (the group of all even permutations).
 \end{defi}
 
-\begin{ther}{Properties of $A_n$}
+\begin{ther}{thererties of $A_n$}
 By the First Isomorphism Theorem, $S_n/A_n \cong \{\pm 1\}$. Thus:
 \begin{enumerate}
     \item Size index rule: $|A_n| = \frac{1}{2}|S_n| = \frac{1}{2}(n!)$.
@@ -1072,7 +1080,7 @@ $$g \cdot aH = gaH \quad \forall g \in G, \; aH \in G/H \quad \text{}$$
 ^??? how is this applied
 
 
-\begin{ther}{Properties of Left Coset Multiplication Action}
+\begin{ther}{thererties of Left Coset Multiplication Action}
 Let $\pi_H : G \to S_{G/H}$ be the permutation representation map afforded by the left coset action. Then:
 \begin{enumerate}
     \item \textbf{Transitivity:} $G$ acts transitivity on $G/H$.
@@ -1098,7 +1106,1409 @@ Every group is isomorphic to a subgroup of some symmetric group. If $|G| = n < \
 Let $G$ be a finite group of order $n$ and $p$ be the **smallest prime divisor** of $|G|$. If $H \leq G$ has index $|G:H| = p \implies H \triangleleft G$ (subgroups matching the lowest prime divisor cell floor must be normal).
 \end{ther}
 
-\section{Examples Compilation}
+\subsection{Groups acting on themselves by Conjugation}
+
+\begin{defi}{Group Action by Conjugation}
+Let $G$ be a group. The action of $G$ on itself by conjugation is a map from $G \times G \to G$ defined by $g \cdot a = gag^{-1}$ for all $g \in G, a \in G$.
+\end{defi}
+
+\begin{defi}{Conjugate Elements and Classes}
+Two elements $a$ and $b$ of $G$ are conjugate in $G$ if there exists some $g \in G$ such that $b = gag^{-1}$. The orbits of $G$ acting on itself by conjugation are called the conjugacy classes of $G$.
+\end{defi}
+
+\begin{defi}{Conjugation on Subsets}
+For any subset $S \subseteq G$ and $g \in G$, define $gSg^{-1} = \{gsg^{-1} \mid s \in S\}$. The group $G$ acts on the power set $\mathcal{P}(G)$ by $g \cdot S = gSg^{-1}$. Two subsets $S$ and $T$ are conjugate if $T = gSg^{-1}$ for some $g \in G$. ??? application 
+\end{defi}
+
+\begin{ther}{Size of a Conjugacy Class}
+The number of conjugates of a subset $S \subseteq G$ is the index of its normalizer, $|G : N_G(S)|$. In particular, the number of conjugates of an element $s \in G$ (the size of its conjugacy class) is the index of its centralizer, $|G : C_G(s)|$.
+\end{ther}
+
+\begin{ther}{The Class Equation}
+Let $G$ be a finite group and let $g_1, g_2, \dots, g_r$ be representatives of the distinct conjugacy classes of $G$ not contained in the center $Z(G)$. Then:
+$$|G| = |Z(G)| + \sum_{i=1}^{r} |G : C_G(g_i)|$$
+\end{ther}
+
+\begin{aha}
+The size of every conjugacy class must divide the total order of the group $|G|$ because each term $|G : C_G(g_i)|$ is the index of a subgroup.
+\end{aha}
+
+\begin{ther}{Center of Prime Power Groups}
+If $p$ is a prime and $P$ is a group of prime power order $p^\alpha$ for $\alpha \ge 1$, then $P$ has a nontrivial center: $Z(P) \neq 1$. ??? primme power
+\end{ther}
+
+\begin{ther}{Groups of Order $p^2$}
+If $|P| = p^2$ for a prime $p$, then $P$ is abelian. More precisely, $P \cong \mathbb{Z}_{p^2}$ or $P \cong \mathbb{Z}_p \times \mathbb{Z}_p$.
+\end{ther}
+
+\begin{ther}{Cycle Decomposition of Conjugates}
+Let $\sigma, \tau \in S_n$. If $\sigma$ has cycle decomposition $(a_1 a_2 \dots a_{k_1})(b_1 b_2 \dots b_{k_2})\dots$, then $\tau\sigma\tau^{-1}$ has the cycle decomposition $(\tau(a_1) \tau(a_2) \dots \tau(a_{k_1}))(\tau(b_1) \tau(b_2) \dots \tau(b_{k_2}))\dots$.
+\end{ther}
+
+\begin{defi}{Cycle Type and Partition}
+If $\sigma \in S_n$ is the product of disjoint cycles of lengths $n_1, n_2, \dots, n_r$ with $n_1 \le n_2 \le \dots \le n_r$ (including 1-cycles), then $(n_1, n_2, \dots, n_r)$ is the cycle type of $\sigma$. A partition of $n$ is a nondecreasing sequence of positive integers whose sum is $n$.
+\end{defi}
+
+\begin{ther}{Conjugacy in Symmetric Groups}
+Two elements of $S_n$ are conjugate in $S_n$ iff they have the same cycle type. The number of conjugacy classes in $S_n$ equals the number of partitions of $n$.
+\end{ther}
+
+\begin{add}
+For an $m$-cycle $\sigma \in S_n$, the number of conjugates of $\sigma$ is given by $\frac{n(n-1)\dots(n-m+1)}{m}$, and the order of its centralizer is $|C_{S_n}(\sigma)| = m \cdot (n-m)!$. ??? why last formula
+\end{add}
+
+\begin{defi}{Simple Group}
+A group $G$ is simple if $|G| > 1$ and whenever $H \trianglelefteq G$, then $H = \{1\}$ or $H = G$.
+\end{defi}
+
+\begin{ther}{Simplicity of $A_5$}
+$A_5$ is a simple group.
+\end{ther}
+
+\begin{add}
+Normal subgroups $H \trianglelefteq G$ must be a union of entire conjugacy classes of $G$. If $x \in H \cap \mathcal{K}$, then $\mathcal{K} \subseteq H$. ??? 
+\end{add}
+
+\begin{defi}{Right Group Action}
+A right group action of $G$ on a nonempty set $A$ is a map $A \times G \to A$, denoted by $a \cdot g$, such that $(a \cdot g_1) \cdot g_2 = a \cdot (g_1 g_2)$ and $a \cdot 1 = a$ for all $a \in A, g_1, g_2 \in G$. In this notation, right conjugation is written as $a^g = g^{-1}ag$.
+\end{defi}
+
+\begin{ther}{$G/Z(G)$ Cyclic implies Abelian}
+If $G$ is a group and $G/Z(G)$ is cyclic, then $G$ is abelian.
+\end{ther}
+
+\begin{aha}
+If $G$ is a non-abelian group of order $15$, then $|Z(G)|$ cannot be $3$ or $5$ because that would force $|G/Z(G)|$ to be prime ($5$ or $3$), making $G/Z(G)$ cyclic and thus $G$ abelian, which is a contradiction.
+\end{aha}
+
+??? below true
+
+\begin{ther}{Conjugacy in Direct Products}
+Let $G = A \times B$ and $(a_1, a_2), (b_1, b_2) \in G$. Elements conjugate coordinate-wise under independent component actions:
+$$(b_1, b_2) \in \text{Cl}(a_1, a_2) \iff \exists (g_1, g_2) \in G \text{ s.t. } (g_1, g_2)(a_1, a_2)(g_1^{-1}, g_2^{-1}) = (b_1, b_2)$$
+$$\iff g_1 a_1 g_1^{-1} = b_1 \;\land\; g_2 a_2 g_2^{-1} = b_2 \iff b_1 \in \text{Cl}(a_1) \;\land\; b_2 \in \text{Cl}(a_2)$$
+$$\text{Decomposition Rule:} \quad \text{Cl}(a_1, a_2) = \text{Cl}(a_1) \times \text{Cl}(a_2)$$
+\end{ther}
+
+\begin{ther}{Product Size Rule}
+By the cardinality of Cartesian product sets, the total class size scales multiplicatively:
+$$|\text{Cl}(a_1, a_2)| = |\text{Cl}(a_1) \times \text{Cl}(a_2)| = |\text{Cl}(a_1)| \cdot |\text{Cl}(a_2)|$$
+\end{ther}
+
+\begin{ther}{Abelian Conjugacy Isolation}
+Let $G$ be an abelian group. Commutativity cancels the sandwich operations instantly, freezing elements in place:
+$$\forall g, a \in G: \quad gag^{-1} = gg^{-1}a = ea = a$$
+$$\text{Cl}(a) = \{a\} \implies |\text{Cl}(a)| = 1$$
+\end{ther}
+
+\subsection{Automorhpisms}
+
+\begin{defi}{Automorphism}
+$\operatorname{Aut}(G) = \{ \sigma: G \xrightarrow{\sim} G \mid \sigma \text{ is an isomorphism} \}$
+\end{defi}
+
+\begin{add}
+$(\operatorname{Aut}(G), \circ) \le S_G$
+\end{add}
+
+\begin{ther}{Conjugation on Normal Subgroups}
+Let $H \trianglelefteq G$. The map $\psi: G \to \operatorname{Aut}(H)$ defined by $g \mapsto \varphi_g$, where $\varphi_g(h) = ghg^{-1}$, is a homomorphism. 
+$\operatorname{ker}\psi = C_G(H) \implies G/C_G(H) \cong \operatorname{Subgroup}(\operatorname{Aut}(H))$
+\end{ther}
+
+\begin{ther}{Conjugate Subgroup Isomorphism}
+$K \le G, g \in G \implies K \cong gKg^{-1} \implies |K| = |gKg^{-1}|$
+\end{ther}
+
+\begin{ther}{$N/C$ Theorem}
+$H \le G \implies N_G(H)/C_G(H) \cong \operatorname{Subgroup}(\operatorname{Aut}(H))$. 
+If $H = G \implies G/Z(G) \cong \operatorname{Inn}(G) \le \operatorname{Aut}(G)$. (Inn(G) is the group of inner automorphisms of G i.e $\operatorname{Inn}(G) = \{ \varphi_g \in \operatorname{Aut}(G) \mid \varphi_g(x) = gxg^{-1}, \forall x \in G \}$.)
+\end{ther}
+
+\begin{aha}
+    The theorem above could be interpreted as:
+\begin{itemize}
+    \item $N_G(H)$ is the set of elements in G that commutes with H as a whole
+    \item $C_G(H)$ is the set of elements in G that commutes with every element of H
+    \item The quotient $N_G(H)/C_G(H)$ is intuatilvy the set of elements in G that commutes with H as a whole but not necessarily with every element of H $\implies N_G(H)/C_G(H)\arrowvert$ is the number of distinct ways to conjugate H by elements of G
+    \item $\operatorname{Subgroup}(\operatorname{Aut}(H))$ is the set of automorphisms of H that are induced by conjugation by elements of G which is similar to the previous since conjugation by elements of G is a special type of automorphism of H
+    \item $\implies N_G(H)/C_G(H) \cong \operatorname{Subgroup}(\operatorname{Aut}(H))$
+\end{itemize}
+\end{aha}
+
+\begin{defi}{Inner Automorphism}
+$\operatorname{Inn}(G) = \{ \varphi_g \in \operatorname{Aut}(G) \mid \varphi_g(x) = gxg^{-1}, \forall x \in G \}$
+\end{defi}
+
+\begin{defi}{Characteristic Subgroup}
+$H \operatorname{char} G \iff \sigma(H) = H, \forall \sigma \in \operatorname{Aut}(G)$ (called characteristic subgroup of G).
+\end{defi}
+
+\begin{add}
+
+1. $H \operatorname{char} G \implies H \trianglelefteq G$
+
+2. $\exists! H \le G \text{ s.t. } |H| = k \implies H \operatorname{char} G$ (H is unique and k is arbitrary)
+
+3. $K \operatorname{char} H \land H \trianglelefteq G \implies K \trianglelefteq G$
+\end{add}
+
+\begin{ther}{Automorphism Group of a Cyclic Group}
+$\operatorname{Aut}(\mathbb{Z}_n) \cong (\mathbb{Z}/n\mathbb{Z})^\times \implies |\operatorname{Aut}(\mathbb{Z}_n)| = \varphi(n)$ ($\mathbb{Z}_n$ is a cyclic group of order n and $\varphi(n)$ is the Euler's totient function).
+\end{ther}
+
+\begin{ther}{Automorphism Groups of Special Groups}
+
+1. $p$ odd prime $\implies \operatorname{Aut}(\mathbb{Z}_p) \cong \mathbb{Z}_{p-1} \land \operatorname{Aut}(\mathbb{Z}_{p^2}) \cong \mathbb{Z}_{p(p-1)}$
+
+2. $n \ge 3 \implies \operatorname{Aut}(\mathbb{Z}_{2^n}) \cong Z_2 \times Z_{2^{n-2}}$ (where Z is not cyclic but has a cyclic subgroup of index 2)
+
+3. $V \cong \mathbb{Z}_p^n \implies \operatorname{Aut}(V) \cong GL_n(\mathbb{F}_p)$ (where V is an abelian gorup adativelly with pv=0 $\forall v\in V$ and $|V|=p^n$ means it is a n dimensional vector space over a feild $\mathbb{F}_p$)
+
+4. $n \neq 6 \implies \operatorname{Aut}(S_n) = \operatorname{Inn}(S_n) \cong S_n$
+
+5. $n = 6 \implies |\operatorname{Aut}(S_6) : \operatorname{Inn}(S_6)| = 2$
+
+6. $\operatorname{Aut}(D_8) \cong D_8 \land \operatorname{Aut}(Q_8) \cong S_4$
+\end{ther}
+
+\begin{add}
+For prime $p$ and $|P| = p^2$:
+$|\operatorname{Aut}(P)| = \begin{cases} p(p-1) & P \cong \mathbb{Z}_{p^2} \\ p(p-1)^2(p+1) & P \cong \mathbb{Z}_p \times \mathbb{Z}_p \end{cases}$ (where first case is cyclic and second case is non-cyclic but abelian ??? notation)
+\end{add}
+
+\subsection{Sylow's Theorems}
+
+\begin{defi}{p-Group and Sylow p-Subgroup}
+Let $G$ be a group and $p$ be a prime.
+\begin{enumerate}
+    \item A group of order $p^\alpha$ for $\alpha \ge 1$ is a $p$-group. Subgroups which are $p$-groups are $p$-subgroups.
+    \item If $|G| = p^\alpha m$ where $p \nmid m$, then a subgroup of order $p^\alpha$ is a Sylow $p$-subgroup of $G$.
+    \item The set of Sylow $p$-subgroups of $G$ is denoted by $\operatorname{Syl}_p(G)$, and $n_p(G) = |\operatorname{Syl}_p(G)|$. (Where $n_p$ is the number of Sylow $p$-subgroups of G).
+\end{enumerate}
+\end{defi}
+
+\begin{ther}{Sylow's Theorem}
+Let $G$ be a group of order $p^\alpha m$ where $p \nmid m$, then:
+\begin{enumerate}
+    \item $\operatorname{Syl}_p(G) \neq \emptyset$.
+    \item If $P \in \operatorname{Syl}_p(G)$ and $Q$ is any $p$-subgroup of $G$, then $\exists g \in G$ such that $Q \le gPg^{-1}$. Any two Sylow $p$-subgroups are conjugate in $G$.
+    \item $n_p \equiv 1 \pmod p$. Moreover, $n_p = |G : N_G(P)|$, hence $n_p \mid m$. ??? intuition
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Sylow Intersection Lemma}
+Let $P \in \operatorname{Syl}_p(G)$. If $Q$ is any $p$-subgroup of $G$, then $Q \cap N_G(P) = Q \cap P$.
+\end{ther}
+
+\begin{ther}{Characterization of Unique Sylow Subgroups}
+Let $P \in \operatorname{Syl}_p(G)$. The following are equivalent:
+\begin{enumerate}
+    \item $P$ is the unique Sylow $p$-subgroup ($n_p = 1$).
+    \item $P \trianglelefteq G$.
+    \item $P \operatorname{char} G$.
+    \item $\forall X \subseteq G$ such that $|x|$ is a power of $p$ for all $x \in X$, then $\langle X \rangle$ is a $p$-group.
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Simplicity Condition for Order 60}
+If $|G| = 60$ and $n_5 > 1$, then $G$ is simple. (n represents the number of Sylow p-subgroups of G).
+\end{ther}
+
+\begin{ther}{Simplicity of $A_5$}
+$A_5$ is simple.
+\end{ther}
+
+\begin{ther}{Uniqueness of Simple Group of Order 60}
+If $G$ is a simple group of order 60, then $G \cong A_5$.
+\end{ther}
+
+\section{Chapter 5}
+
+\subsection{Direct Products}
+
+\begin{defi}{Direct Product of Finite Groups}
+Let $G_1, G_2, \dots, G_n$ be a finite collection of groups with operations $\star_1, \star_2, \dots, \star_n$ respectively. The direct product $G_1 \times G_2 \times \dots \times G_n$ is the set of $n$-tuples $(g_1, g_2, \dots, g_n)$ where $g_i \in G_i$, with the operation defined componentwise:
+$$(g_1, g_2, \dots, g_n) \star (h_1, h_2, \dots, h_n) = (g_1 \star_1 h_1, g_2 \star_2 h_2, \dots, g_n \star_n h_n)$$
+Written multiplicatively, the operation is:
+$$(g_1, g_2, \dots, g_n)(h_1, h_2, \dots, h_n) = (g_1h_1, g_2h_2, \dots, g_nh_n)$$
+\end{defi}
+
+\begin{defi}{Direct Product of Countable Groups}
+Let $G_1, G_2, \dots$ be a countable sequence of groups. The direct product $G_1 \times G_2 \times \dots$ is the set of sequences $(g_1, g_2, \dots)$ where $g_i \in G_i$, with the operation defined componentwise:
+$$(g_1, g_2, \dots) \star (h_1, h_2, \dots) = (g_1 \star_1 h_1, g_2 \star_2 h_2, \dots)$$
+\end{defi}
+
+\begin{ther}{Order of a Direct Product}
+If $G_1, \dots, G_n$ are finite groups, their direct product is a group of order:
+$$|G_1 \times G_2 \times \dots \times G_n| = |G_1||G_2|\dots|G_n|$$
+If any factor $G_i$ is infinite, the direct product is infinite.
+\end{ther}
+
+\begin{add}
+The direct product is associative componentwise, possesses identity element $(1_1, 1_2, \dots, 1_n)$, and the inverse of an element is given componentwise by $(g_1^{-1}, g_2^{-1}, \dots, g_n^{-1})$. Rearranging the factors results in an isomorphic direct product.
+\end{add}
+
+\begin{ther}{Direct Product Component Subgroups}
+Let $G = G_1 \times \dots \times G_n$. For each fixed $i$:
+\begin{enumerate}
+    \item $G_i \cong \{(1, 1, \dots, 1, g_i, 1, \dots, 1) \mid g_i \in G_i\} \trianglelefteq G$.
+    \item $G/G_i \cong G_1 \times \dots \times G_{i-1} \times G_{i+1} \times \dots \times G_n$.
+\end{enumerate}
+\end{ther}
+
+\begin{ther}{Projection Homomorphisms}
+For each fixed $i$, the projection map $\pi_i : G_1 \times \dots \times G_n \to G_i$ defined by:
+$$\pi_i((g_1, g_2, \dots, g_n)) = g_i$$
+is a surjective homomorphism with kernel:
+$$\operatorname{ker}\pi_i = \{(g_1, \dots, g_{i-1}, 1, g_{i+1}, \dots, g_n) \mid g_j \in G_j \text{ for } j \neq i\} \cong G_1 \times \dots \times G_{i-1} \times G_{i+1} \times \dots \times G_n$$
+\end{ther}
+
+\begin{ther}{Commutativity of Element Components}
+If $x = (1, \dots, 1, g_i, 1, \dots, 1)$ and $y = (1, \dots, 1, g_j, 1, \dots, 1)$ with $i \neq j$, then $xy = yx$. ??? ok to swap bc what
+\end{ther}
+
+\begin{aha}
+The subgroups therresponding to each factor $G_i$ behave like "coordinate axes"  within the direct product space, matching the structure seen in linear geometry.
+\end{aha}
+
+\begin{ther}{Order of an Element in a Direct Product}
+Let $x = (x_1, x_2, \dots, x_n) \in G_1 \times \dots \times G_n$. The order of $x$ is the least common multiple of the orders of its components:
+$$|x| = \operatorname{lcm}(|x_1|, |x_2|, \dots, |x_n|)$$
+If any component $x_i$ has infinite order, then $x$ has infinite order.
+\end{ther}
+
+\begin{defi}{Elementary Abelian p-Group}
+For a prime $p$ and $n \in \mathbb{Z}^+$, the elementary abelian group $E_{p^n}$ is the direct product of $n$ copies of $\mathbb{Z}_p$:
+$$E_{p^n} = \mathbb{Z}_p \times \mathbb{Z}_p \times \dots \times \mathbb{Z}_p \quad \text{($n$ factors)}$$
+It is an abelian group of order $p^n$ satisfying $x^p = 1$ for all $x \in E_{p^n}$.
+\end{defi}
+
+\begin{ther}{Subgroups of Order p in an Elementary Abelian Group of Order $p^2$}
+The elementary abelian group of order $p^2$, $E_{p^2} = \mathbb{Z}_p \times \mathbb{Z}_p$, contains exactly $p+1$ subgroups of order $p$.
+\end{ther}
+
+\subsection{The Fundamental Theorem of Finitely Generated Abelian Groups}
+
+\begin{defi}{Finitely Generated Group}
+A group $G$ is finitely generated if there exists a finite subset $A \subseteq G$ such that $G = \langle A \rangle$.
+\end{defi}
+
+\begin{defi}{Free Abelian Group}
+For each $r \in \mathbb{Z}$ with $r \ge 0$, the free abelian group of rank $r$ is $\mathbb{Z}^r = \mathbb{Z} \times \mathbb{Z} \times \dots \times \mathbb{Z}$ ($r$ copies), where $\mathbb{Z}^0 = 1$.
+\end{defi}
+
+\begin{ther}{Fundamental Theorem of Finitely Generated Abelian Groups}
+Let $G$ be a finitely generated abelian group. Then:
+\begin{enumerate}
+    \item $G \cong \mathbb{Z}^r \times \mathbb{Z}_{n_1} \times \mathbb{Z}_{n_2} \times \dots \times \mathbb{Z}_{n_s}$ for integers satisfying:
+    \begin{enumerate}
+        \item $r \ge 0$ and $n_j \ge 2$ for all $j$, and
+        \item $n_{i+1} \mid n_i$ for $1 \le i \le s - 1$. ??? application help
+    \end{enumerate}
+    \item The decomposition is unique: if $G \cong \mathbb{Z}^t \times \mathbb{Z}_{m_1} \times \mathbb{Z}_{m_2} \times \dots \times \mathbb{Z}_{m_u}$ satisfies conditions (a) and (b), then $t = r$, $u = s$, and $m_i = n_i$ for all $i$.
+\end{enumerate}
+\end{ther}
+
+\begin{defi}{Free Rank and Invariant Factors}
+The integer $r$ in the decomposition theorem above is the free rank (or Betti number) of $G$. The integers $n_1, n_2, \dots, n_s$ are the invariant factors of $G$. The expression is the invariant factor decomposition of $G$.
+\end{defi}
+
+\begin{add}
+\begin{itemize}
+    \item A finitely generated abelian group is finite $\iff r = 0$.
+    \item The order of a finite abelian group equals the product of its invariant factors: $|G| = n_1 n_2 \dots n_s$.
+    \item Every prime divisor of $|G|$ must divide the first invariant factor $n_1$.
+    \item If $n$ is squarefree (integers not divisible by any square, i.e., products of distinct primes), there is only one possible list of invariant factors ($n_1 = n$).
+\end{itemize}
+\end{add}
+
+\begin{ther}{Classification of Squarefree Order Abelian Groups}
+If $n$ is the product of distinct primes, then up to isomorphism the only abelian group of order $n$ is the cyclic group $\mathbb{Z}_n$.
+\end{ther}
+
+\begin{ther}{Primary Decomposition Theorem}
+Let $G$ be an abelian group of order $n > 1$ with prime factorization $n = p_1^{\alpha_1} p_2^{\alpha_2} \dots p_k^{\alpha_k}$. Then:
+\begin{enumerate}
+    \item $G \cong A_1 \times A_2 \times \dots \times A_k$, where $|A_i| = p_i^{\alpha_i}$.
+    \item For each $A \in \{A_1, A_2, \dots, A_k\}$ with $|A| = p^\alpha$:
+    $$A \cong \mathbb{Z}_{p^{\beta_1}} \times \mathbb{Z}_{p^{\beta_2}} \times \dots \times \mathbb{Z}_{p^{\beta_t}}$$
+    with $\beta_1 \ge \beta_2 \ge \dots \ge \beta_t \ge 1$ and $\beta_1 + \beta_2 + \dots + \beta_t = \alpha$.
+    \item This decomposition is unique. ??? welp help whole therom 
+\end{enumerate}
+\end{ther}
+
+\begin{defi}{Elementary Divisors}
+The prime powers $p_i^{\beta_j}$ appearing in the primary decomposition are the elementary divisors of $G$. The expression is the elementary divisor decomposition of $G$.
+\end{defi}
+
+\begin{add}
+The total number of nonisomorphic abelian groups of prime power order $p^\beta$ equals the number of partitions of $\beta$. For $n = p_1^{\alpha_1} p_2^{\alpha_2} \dots p_k^{\alpha_k}$, the number of nonisomorphic abelian groups of order $n$ is $q_1 q_2 \dots q_k$, where $q_i$ is the number of partitions of $\alpha_i$. ??? huh
+\end{add}
+
+\begin{ther}{Isomorphism Criterion for Cyclic Products}
+\begin{enumerate}
+    \item $\mathbb{Z}_m \times \mathbb{Z}_n \cong \mathbb{Z}_{mn} \iff \gcd(m, n) = 1$.
+    \item If $n = p_1^{\alpha_1} p_2^{\alpha_2} \dots p_k^{\alpha_k}$, then $\mathbb{Z}_n \cong \mathbb{Z}_{p_1^{\alpha_1}} \times \mathbb{Z}_{p_2^{\alpha_2}} \times \dots \times \mathbb{Z}_{p_k^{\alpha_k}}$.
+\end{enumerate}
+\end{ther}
+
+\begin{add}
+Conversion algorithms between structural variants:
+\begin{itemize}
+    \item \textbf{Invariant Factors $\to$ Elementary Divisors:} Factor each invariant factor $n_i$ into prime powers. The collection of all non-trivial prime powers forms the elementary divisors.
+    \item \textbf{Elementary Divisors $\to$ Invariant Factors:} Collect elementary divisors by prime base. Arrange the powers of each prime in nonincreasing order. Align the lists by padding with $1$s at the end so they have equal length $t$. Multiply the components across prime bases for each row $i \in \{1, \dots, t\}$ to reconstruct $n_i$, matching the divisibility rule $n_{i+1} \mid n_i$.
+\end{itemize}
+??? go through
+\end{add}
+
+\begin{defi}{Rank and Exponent of an Abelian Group}
+Let $G$ be a finite abelian group.
+\begin{enumerate}
+    \item If $G$ is of type $(n_1, n_2, \dots, n_t)$, the integer $t$ is the rank of $G$.
+    \item The exponent of $G$ is the smallest positive integer $n$ such that $x^n = 1$ for all $x \in G$. (Exponant and order are different concepts. Exponent is the least common multiple of the orders of all elements in the group, while order is the total number of elements in the group.)
+\end{enumerate}
+\end{defi}
+
+\section{Chapter 7}
+
+\subsection{Basics Definitions and Examples of Rings}
+
+\begin{defi}{Ring}
+A ring $R$ is a set with two binary operations (associative) $+$ and $\times$ satisfying:
+\begin{enumerate}
+    \item $(R, +)$ is an abelian group.
+    \item $\times$ is associative: $(a \times b) \times c = a \times (b \times c)$ for all $a, b, c \in R$.
+    \item Distributive laws hold in $R$: $\forall a, b, c \in R$,
+    $$(a+b) \times c = (a \times c) + (b \times c) \quad \text{and} \quad a \times (b+c) = (a \times b) + (a \times c)$$
+\end{enumerate}
+\end{defi}
+
+\begin{defi}{Commutative Ring and Identity}
+\begin{enumerate}
+    \item A ring $R$ is commutative if $ab = ba$ for all $a, b \in R$.
+    \item A ring $R$ has an identity (or contains a $1$) if $\exists 1 \in R$ such that $1 \times a = a \times 1 = a$ for all $a \in R$.
+\end{enumerate}
+\end{defi}
+
+\begin{add}
+\begin{itemize}
+    \item The additive identity is denoted by $0$, and the additive inverse of $a$ is $-a$.
+    \item Distributive laws force the additive group $(R, +)$ to be abelian if $R$ has a $1$.
+\end{itemize}
+\end{add}
+
+\begin{defi}{Division Ring and Field}
+A ring $R$ with identity $1 \neq 0$ is a division ring (or skew field) if $\forall a \in R \setminus \{0\}$, $\exists a^{-1} \in R$ such that $a a^{-1} = a^{-1} a = 1$. A commutative division ring is a field.
+\end{defi}
+
+\begin{ther}{Elementary Ring thererties}
+Let $R$ be a ring. Then:
+\begin{enumerate}
+    \item $0a = a0 = 0$ for all $a \in R$ (annihilation by zero).
+    \item $(-a)b = a(-b) = -(ab)$ for all $a, b \in R$ (negation distributes over multiplication).
+    \item $(-a)(-b) = ab$ for all $a, b \in R$ (negation of a product).
+    \item If $R$ has identity $1$, the identity is unique and $-a = (-1)a$ (where $-1$ is the additive inverse of $1$).
+\end{enumerate}
+\end{ther}
+
+\begin{defi}{Zero Divisor and Unit}
+Let $R$ be a ring.
+\begin{enumerate}
+    \item A nonzero element $a \in R$ is a zero divisor if $\exists b \in R \setminus \{0\}$ such that $ab = 0$ or $ba = 0$.
+    \item Assume $R$ has identity $1 \neq 0$. An element $u \in R$ is a unit if $\exists v \in R$ such that $uv = vu = 1$. The set of units is denoted $R^\times$.
+\end{enumerate}
+\end{defi}
+
+\begin{add}
+\begin{itemize}
+    \item $R^\times$ forms a group under multiplication (the group of units).
+    \item A field $F$ is a commutative ring with $1 \neq 0$ in which $F^\times = F \setminus \{0\}$.
+    \item A zero divisor can never be a unit. Fields contain no zero divisors.
+\end{itemize}
+\end{add}
+
+\begin{defi}{Integral Domain}
+A commutative ring with identity $1 \neq 0$ is an integral domain if it has no zero divisors.
+\end{defi}
+
+\begin{add}
+    An integer domain is not an integral like in calculus. They both refer to integers.
+\end{add}
+
+\begin{ther}{Cancellation Law}
+Let $a, b, c \in R$ where $a$ is not a zero divisor. If $ab = ac$, then $a = 0$ or $b = c$. In an integral domain, if $ab = ac$ and $a \neq 0$, then $b = c$.
+\end{ther}
+
+\begin{ther}{Finite Integral Domains}
+Any finite integral domain is a field.
+\end{ther}
+
+\begin{add}
+Wedderburn's Theorem states that a finite division ring is necessarily commutative, hence a field.
+\end{add}
+
+\begin{defi}{Subring}
+A subring of a ring $R$ is a subgroup of $R$ under addition that is closed under multiplication.
+\end{defi}
+
+\begin{add}
+To show a subset $S \subseteq R$ is a subring, it suffices to check that $S \neq \emptyset$, and $S$ is closed under subtraction ($a - b \in S$) and multiplication ($ab \in S$).
+\end{add}
+
+\begin{defi}{Field Norm}
+Let $D$ be a squarefree integer and $\mathbb{Q}(\sqrt{D}) = \{a + b\sqrt{D} \mid a, b \in \mathbb{Q}\}$. The field norm $N: \mathbb{Q}(\sqrt{D}) \to \mathbb{Q}$ is defined by:
+$$N(a + b\sqrt{D}) = (a + b\sqrt{D})(a - b\sqrt{D}) = a^2 - Db^2$$
+\end{defi}
+
+\begin{add}
+\begin{itemize}
+    \item The norm $N$ is multiplicative: $N(\alpha\beta) = N(\alpha)N(\beta)$ for all $\alpha, \beta \in \mathbb{Q}(\sqrt{D})$.
+    \item For the ring of integers $\mathcal{O}$ in $\mathbb{Q}(\sqrt{D})$, an element $\alpha \in \mathcal{O}$ is a unit $\iff N(\alpha) = \pm 1$.
+\end{itemize}
+\end{add}
+
+\subsection{Examples: polynomial rings, matrix rings, and group rings and group rings}
+
+\begin{defi}{Polynomial Ring}
+Let $R$ be a commutative ring with identity. The polynomial ring $R[x]$ is the set of formal sums:
+$$p(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0 = \sum_{i=0}^n a_i x^i$$
+where $n \in \mathbb{Z}_{\ge 0}$ and $a_i \in R$. Operations are defined via:
+\begin{itemize}
+    \item $\sum_{i=0}^n a_i x^i + \sum_{i=0}^n b_i x^i = \sum_{i=0}^n (a_i + b_i) x^i$
+    \item $\left(\sum_{i=0}^n a_i x^i\right) \times \left(\sum_{j=0}^m b_j x^j\right) = \sum_{k=0}^{n+m} c_k x^k \quad \text{where} \quad c_k = \sum_{i+j=k} a_i b_j$
+\end{itemize}
+\end{defi}
+
+\begin{defi}{Degree of a Polynomial}
+Let $p(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_0 \in R[x]$ with $a_n \neq 0$. 
+\begin{itemize}
+    \item The degree of $p(x)$ is $\operatorname{deg} p(x) = n$.
+    \item The leading coefficient of $p(x)$ is $a_n$.
+    \item If $a_n = 1$, then $p(x)$ is a monic polynomial.
+    \item The degree of the zero polynomial $p(x) = 0$ is defined as $-\infty$.
+\end{itemize}
+\end{defi}
+
+\begin{ther}{thererties of Degree over an Integral Domain}
+Let $R$ be an integral domain. For $p(x), q(x) \in R[x] \setminus \{0\}$:
+\begin{enumerate}
+    \item $\operatorname{deg}(p(x)q(x)) = \operatorname{deg} p(x) + \operatorname{deg} q(x)$
+    \item $\operatorname{Units}(R[x]) = \operatorname{Units}(R)$
+    \item $R[x]$ is an integral domain.
+\end{enumerate}
+\end{ther}
+
+\begin{add}
+If $R$ is not an integral domain, the product of leading coefficients can be zero, making $\operatorname{deg}(p(x)q(x)) < \operatorname{deg} p(x) + \operatorname{deg} q(x)$ possible.
+\end{add}
+
+\begin{defi}{Polynomials in Multiple Variables}
+The polynomial ring in $n$ variables $R[x_1, x_2, \dots, x_n]$ is defined inductively as $R[x_1, \dots, x_{n-1}][x_n]$.
+\end{defi}
+
+\begin{ther}{Division Algorithm in $F[x]$}
+Let $F$ be a field and $f(x), g(x) \in F[x]$ with $g(x) \neq 0$. Then $\exists! q(x), r(x) \in F[x]$ such that:
+$$f(x) = q(x)g(x) + r(x) \quad \text{where} \quad \operatorname{deg} r(x) < \operatorname{deg} g(x)$$
+\end{ther}
+
+\begin{defi}{Ideal and Principal Ideal Domain}
+Let $R$ be a commutative ring.
+\begin{itemize}
+    \item A subset $I \subseteq R$ is an ideal ($I \trianglelefteq R$) if $(I, +) \le (R, +)$ and $\forall r \in R, a \in I \implies ra \in I$.
+    \item An ideal $I$ is principal if $I = \langle d \rangle = \{rd \mid r \in R\}$ for some $d \in R$.
+    \item An integral domain $R$ is a Principal Ideal Domain (PID) if every ideal in $R$ is principal.
+\end{itemize}
+\end{defi}
+
+\begin{ther}{$F[x]$ is a Principal Ideal Domain}
+Let $F$ be a field. Then $F[x]$ is a Principal Ideal Domain. Every ideal $I \trianglelefteq F[x]$ can be written as $I = \langle f(x) \rangle$. If $I \neq 0$, $f(x)$ is uniquely determined up to a nonzero scalar multiple in $F^\times$ (which is the set of units in $F$). ??? help intuition
+\end{ther}
+
+\begin{aha}
+The structural parallel between $\mathbb{Z}$ and $F[x]$ stems entirely from the existence of a division algorithm (Euclidean thererty) in both spaces.
+\end{aha}
+
+\subsection{Ring Homomorphisms and Quotient Rings}
+
+\begin{defi}{Ring Homomorphism}
+A ring homomorphism is a map $\phi: R \to S$ between rings satisfying:
+\begin{enumerate}
+    \item $\phi(a + b) = \phi(a) + \phi(b), \quad \forall a, b \in R$
+    \item $\phi(ab) = \phi(a)\phi(b), \quad \forall a, b \in R$
+\end{enumerate}
+If $R, S$ have identity $1_R, 1_S$, we additionally require $\phi(1_R) = 1_S$.
+\end{defi}
+
+\begin{defi}{Kernel of a Ring Homomorphism}
+Let $\phi: R \to S$ be a ring homomorphism. The kernel of $\phi$ is:
+$$\operatorname{ker}\phi = \{r \in R \mid \phi(r) = 0_S\}$$
+\end{defi}
+
+\begin{ther}{thererties of Homomorphisms}
+Let $\phi: R \to S$ be a ring homomorphism. Then:
+\begin{enumerate}
+    \item $\phi(0_R) = 0_S$
+    \item $\phi(-a) = -\phi(a), \quad \forall a \in R$
+    \item $\operatorname{ker}\phi \le R$ as an additive subgroup.
+    \item $\operatorname{Im}\phi = \{\phi(r) \mid r \in R\} \le S$ is a subring.
+\end{enumerate}
+\end{ther}
+
+\begin{defi}{Ideals in a Ring}
+Let $(R, +, \cdot)$ be a ring. A non-empty subset $I \subseteq R$ is classified based on how it absorbs multiplication from the rest of the ring:
+\begin{itemize}
+    \item \textbf{Left Ideal}: 
+    $(I, +) \le (R, +) \quad \text{and} \quad \forall r \in R, \, \forall x \in I: \, r \cdot x \in I$
+    
+    \item \textbf{Right Ideal}: 
+    $(I, +) \le (R, +) \quad \text{and} \quad \forall r \in R, \, \forall x \in I: \, x \cdot r \in I$
+    
+    \item \textbf{Two-Sided Ideal} (denoted $I \trianglelefteq R$): 
+    A subset that simultaneously satisfies both the left and right ideal conditions.
+\end{itemize}
+\end{defi}
+
+\begin{aha}
+Think of an ideal $I$ as a mathematical "black hole" inside a ring $R$ - both additive and multiplicative operations are drawn into it.
+\end{aha}
+
+\begin{add}
+The kernel of every ring homomorphism $\phi: R \to S$ is a two-sided ideal of $R$.
+\end{add}
+
+\begin{defi}{Quotient Ring}
+Let $I \trianglelefteq R$. The quotient ring $R/I = \{r + I \mid r \in R\}$ forms a ring under:
+\begin{enumerate}
+    \item $(a + I) + (b + I) = (a + b) + I$
+    \item $(a + I)(b + I) = ab + I$
+\end{enumerate}
+\end{defi}
+
+\begin{ther}{Natural Projection Map}
+Let $I \trianglelefteq R$. The natural projection $\pi: R \to R/I$ defined by $\pi(r) = r + I$ is a surjective ring homomorphism with $\operatorname{ker}\pi = I$.
+\end{ther}
+
+\begin{ther}{First Isomorphism Theorem for Rings}
+If $\phi: R \to S$ is a ring homomorphism, then $R/\operatorname{ker}\phi \cong \operatorname{Im}\phi$.
+\end{ther}
+
+\begin{ther}{Second Isomorphism Theorem for Rings}
+Let $A \le R$ be a subring and $B \trianglelefteq R$ be an ideal. Then $A + B = \{a + b \mid a \in A, b \in B\}$ is a subring of $R$, $A \cap B \trianglelefteq A$, and:
+$$(A + B)/B \cong A/(A \cap B)$$
+\end{ther}
+
+\begin{ther}{Third Isomorphism Theorem for Rings}
+Let $I, J \trianglelefteq R$ be ideals with $I \subseteq J$. Then $J/I \trianglelefteq R/I$ and:
+$$(R/I)/(J/I) \cong R/J$$
+\end{ther}
+
+\begin{ther}{Fourth Isomorphism Theorem for Rings}
+What: Let $I \trianglelefteq R$. There is a bijection between subrings $\bar{A}$ (or ideals) of $R$ containing $I$ and subrings $\bar{A}$ (or ideals) of $R/I$, given by $A \leftrightarrow A/I$ through:
+    
+$$A \longmapsto \pi(A) = A/I = \{a + I \mid a \in A\}$$
+$$\bar{A} \longmapsto \pi^{-1}(\bar{A}) = \{r \in R \mid r + I \in \bar{A}\}$$
+
+Why: This helps simplify the structure of $R$ by collapsing $I$ to zero, while preserving the relationships of subrings and ideals above $I$.
+\end{ther}
+
+\begin{defi}{Maximal Ideal}
+An ideal $M \trianglelefteq R$ is maximal if $M \neq R$ and whenever $I \trianglelefteq R$ with $M \subseteq I \subseteq R$, then $I = M$ or $I = R$.
+\end{defi}
+
+\begin{defi}{Prime Ideal}
+What: An ideal $P \trianglelefteq R$ in a commutative ring is prime if $P \neq R$ and whenever $ab \in P$ for $a, b \in R$, then $a \in P$ or $b \in P$.
+
+Why: This mirrors the thererty of prime numbers in $\mathbb{Z}$, where if a product is divisible by a prime, at least one of the factors must be divisible by that prime.
+\end{defi}
+
+\begin{ther}{Characterization of Prime and Maximal Ideals}
+Let $R$ be a commutative ring with identity $1 \neq 0$.
+\begin{enumerate}
+    \item $M \trianglelefteq R$ is maximal $\iff R/M$ is a field (since fields have no therer nontrivial ideals - simple rings).
+    \item $P \trianglelefteq R$ is prime $\iff R/P$ is an integral domain (since integral domains have no zero divisors).
+\end{enumerate}
+\end{ther}
+
+\begin{add}
+In a commutative ring with identity, every maximal ideal is a prime ideal, because every field is an integral domain.
+\end{add}
+
+\begin{defi}{Ideal Operations}
+What: Let $I$ and $J$ be ideals of a ring $R$.
+\begin{itemize}
+    \item Sum: $I + J = \{a + b \mid a \in I, b \in J\}$
+    \item Product: $IJ = \left\{ \sum_{k=1}^m a_k b_k \;\middle|\; a_k \in I, b_k \in J, m \in \mathbb{N} \right\}$
+    \item Powers: For $n \ge 1$, $I^n = \left\{ \sum_{\text{finite}} a_1 a_2 \cdots a_n \;\middle|\; a_i \in I \right\}$, defined inductively by $I^1 = I$ and $I^n = I I^{n-1}$.
+\end{itemize}
+
+
+Why: Establishes a rigorous arithmetic framework for ideals by using finite sums to guarantee algebraic closure.
+\end{defi}
+
+\begin{ther}{Ideal Containments}
+What: Let $I$ and $J$ be ideals of $R$.
+\begin{itemize}
+    \item $I+J$ is the smallest ideal of $R$ containing both $I$ and $J$.
+    \item $IJ \subseteq I \cap J$.
+    \item The set $\{ab \mid a \in I, b \in J\}$ is in general not closed under addition, so finite sums are required to form the ideal $IJ$.
+\end{itemize}
+
+
+Why: Illustrates that ideal addition expands to the smallest shared boundary, while ideal multiplication shrinks strictly inside their intersection.
+\end{ther}
+
+\subsection{thererties of Ideals}
+
+\begin{defi}{Subset Ideal Generator}
+What: Let $A$ be any subset of a ring $R$ with identity $1 \neq 0$. 
+\begin{enumerate}
+    \item Let $(A)$ denote the smallest ideal of $R$ containing $A$, called the ideal generated by $A$.
+    \item Let $RA$ denote the set of all finite sums of elements of the form $ra$ with $r \in R$ and $a \in A$, i.e., $RA = \{r_1a_1 + r_2a_2 + \cdots + r_na_n \mid r_i \in R, a_i \in A, n \in \mathbb{Z}^+\}$ (with the convention $RA = 0$ if $A = \emptyset$). Similarly, $AR = \{a_1r_1 + a_2r_2 + \cdots + a_nr_n \mid r_i \in R, a_i \in A, n \in \mathbb{Z}^+\}$ and $RAR = \{r_1a_1r_1' + r_2a_2r_2' + \cdots + r_na_nr_n' \mid r_i, r_i' \in R, a_i \in A, n \in \mathbb{Z}^+\}$.
+    \item An ideal generated by a single element is called a principal ideal.
+    \item An ideal generated by a finite set is called a finitely generated ideal.
+\end{enumerate}
+
+
+Why: Defines how any random collection of ring elements can be forced into a structural ideal by forming all possible linear combinations with ring elements.
+\end{defi}
+
+\begin{add}
+When $A = \{a\}$ or $\{a_1, a_2, \dots\}$, etc., we shall drop the set brackets and simply write $(a)$, $(a_1, a_2, \dots)$ for $(A)$, respectively.
+\end{add}
+
+\begin{ther}{Ideal Generation via Intersection}
+What: Let $A$ be a subset of a ring $R$. The ideal $(A)$ generated by $A$ satisfies:
+$$(A) = \bigcap_{\substack{I \text{ an ideal} \\ A \subseteq I}} I$$
+which means $(A)$ is the intersection of all ideals of $R$ that contain the set $A$.
+
+
+Why: Guarantees that the smallest ideal enclosing a subset can be constructed by finding the common overlap of all valid ideals containing that subset.
+\end{ther}
+
+\begin{ther}{One-Sided and Commutative Ideal Generation}
+What: Let $A$ be a subset of a ring $R$ with identity.
+\begin{itemize}
+    \item The left ideal generated by $A$ is precisely $RA$, which is the intersection of all left ideals containing $A$.
+    \item The right ideal generated by $A$ is precisely $AR$, and the two-sided ideal generated by $A$ is $RAR$.
+    \item If $R$ is commutative, then $RA = AR = RAR = (A)$.
+    \item When $R$ is commutative and $a \in R$, the principal ideal $(a)$ generated by $a$ is just the set of all $R$-multiples of $a$, i.e., $\{ra \mid r \in R\}$.
+\end{itemize}
+
+
+Why: In rings with identity, explicit formulas for one-sided ideals can be built directly, collapsing them into simple scalar multiples when the ring commutes.
+\end{ther}
+
+\begin{defi}{Non-Commutative Principal Ideal}
+What: If $R$ is not commutative and $a \in R$, the set $\{ras \mid r, s \in R\}$ is not necessarily the two-sided ideal generated by $a$ because it need not be closed under addition. In this case, the ideal generated by $a$ is $RaR$, which consists of all finite sums of elements of the form $ras$ with $r, s \in R$.
+
+
+Why: Highlights that without commutativity, single-element scaling fails closure under addition, requiring finite sums of two-sided products to form an ideal.
+\end{defi}
+
+\begin{ther}{Principal Ideal Containment Arithmetic}
+What: Let $R$ be a commutative ring and $a, b \in R$. 
+\begin{itemize}
+    \item $b \in (a)$ iff $b = ra$ for some $r \in R$, i.e., $a$ divides $b$ in $R$.
+    \item $b \in (a)$ iff $(b) \subseteq (a)$.
+\end{itemize}
+
+
+Why: Shows that containment between principal ideals perfectly captures and mirrors the basic divisibility arithmetic of the underlying ring elements.
+\end{ther}
+
+\begin{ther}{Ideals containing units}
+What: Let $I$ be an ideal of $R$.
+\begin{enumerate}
+    \item $I = R$ iff $I$ contains a unit.
+    \item Assume $R$ is commutative. Then $R$ is a field iff its only ideals are $0$ and $R$.
+\end{enumerate}
+
+
+Why: Establishes that units have the structural power to explode an ideal to fill the entire ring, making fields completely simple because every nonzero element acts as a unit.
+\end{ther}
+
+\begin{ther}{Injective Field Homomorphisms}
+What: If $R$ is a field, then any nonzero ring homomorphism from $R$ into another ring is an injection.
+
+
+Why: Because fields lack non-trivial therer ideals, the kernel of any non-zero mapping is forced to be completely empty, guaranteeing a flawless one-to-one embedding.
+\end{ther}
+
+\begin{add}
+If $D$ is a ring with identity $1 \neq 0$ in which the only left ideals and the only right ideals are $0$ and $D$, then $D$ is a division ring. Conversely, the only (left, right or two-sided) ideals in a division ring $D$ are $0$ and $D$. However, if $F$ is a field, then for any $n \ge 2$ the only two-sided ideals in the matrix ring $M_n(F)$ are $0$ and $M_n(F)$, even though this is not a division ring. Rings whose only two-sided ideals are $0$ and the whole ring are called simple rings. ??? help
+\end{add}
+
+\begin{defi}{Maximal Ideal}
+What: An ideal $M$ in an arbitrary ring $S$ is called a maximal ideal if $M \neq S$ and the only ideals containing $M$ are $M$ and $S$.
+
+
+Why: Identifies therer ideals that are structurally maxed out, leaving no room for any intermediate ideal to fit between them and the full ring.
+\end{defi}
+
+\begin{add}
+A general ring need not have maximal ideals. For example, take any abelian group which has no maximal subgroups (for example, $\mathbb{Q}$) and make it into a trivial ring by defining $ab = 0$ for all $a, b$. In such a ring the ideals are simply the subgroups and so there are no maximal ideals. The zero ring has no maximal ideals. ??? help go through
+\end{add}
+
+\begin{ther}{Existence of Maximal Ideals}
+What: In a ring with identity, every therer ideal is contained in a maximal ideal.
+
+
+Why: Ensures that as long as a ring possesses a multiplicative identity, any non-trivial ideal can be extended upward until it reaches a maximal boundary.
+\end{ther}
+
+\begin{ther}{Maximal Ideal Quotient Field Characterisation}
+What: Assume $R$ is commutative. The ideal $M$ is a maximal ideal iff the quotient ring $R/M$ is a field.
+
+
+Why: Slicing a commutative ring by a maximal ideal eliminates all intermediate ideal structures, perfectly yielding a field.
+\end{ther}
+
+\begin{defi}{Prime Ideal}
+What: Assume $R$ is commutative. An ideal $P$ is called a prime ideal if $P \neq R$ and whenever the product $ab$ of two elements $a, b \in R$ is an element of $P$, then at least one of $a$ and $b$ is an element of $P$.
+
+
+Why: Captures the foundational thererty of prime numbers within an algebraic ring framework by tracking how product containment splits down into individual factors.
+\end{defi}
+
+\begin{ther}{Prime Ideal Quotient Domain Characterisation}
+What: Assume $R$ is commutative. Then the ideal $P$ is a prime ideal in $R$ iff the quotient ring $R/P$ is an integral domain. 
+
+
+Why: Shows that prime ideals perfectly clean out zero divisors within the quotient ring, ensuring that products only vanish if an individual factor does.
+\end{ther}
+
+\begin{ther}{Maximal Ideals are Prime}
+What: Assume $R$ is commutative. Every maximal ideal of $R$ is a prime ideal.
+
+
+Why: Because every field is automatically an integral domain, the quotient conditions force maximal boundaries to function as prime boundaries.
+\end{ther}
+
+\subsection{Rings of Fractions}
+
+\begin{add}
+Let $R$ be a commutative ring in all of this section.
+$$\forall a \in R \setminus \mathcal{Z}(R), \, ab = ac \implies b = c$$
+where $\mathcal{Z}(R)$ is the set of zero divisors. If $a \in \mathcal{Z}(R) \implies a \notin R^\times$, meaning $ab = ac \not\implies b = c$ since $c = 0$ yields $ab = 0$.
+\end{add}
+
+\begin{ther}{Field of Fractions Goal}
+What: Let $R$ be a commutative ring. There exists a ring $Q$ such that $R \subseteq Q$ and:
+$$\forall a \in R \setminus (\mathcal{Z}(R) \cup \{0\}) \implies a \in Q^\times$$
+If $\mathcal{Z}(R) = \{0\}$, then $R$ is an integral domain and $Q$ is a field.
+
+
+Why: Establishes a systematic way to force regular cancellable ring elements into becoming fully invertible units inside an expanded fractional universe. ??? help
+\end{ther}
+
+\begin{add}
+Paradigm ??? help : $\mathbb{Z} \hookrightarrow \mathbb{Q}$ where $\frac{a}{b} = \frac{c}{d} \iff ad = bc$.
+$$\frac{a}{b} \in \mathbb{Q} \implies [(a, b)] \in (\mathbb{Z} \times (\mathbb{Z} \setminus \{0\})) / \sim$$
+$$\frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd} \quad \text{and} \quad \frac{a}{b} \times \frac{c}{d} = \frac{ac}{bd}$$
+Identification: $\mathbb{Z} \cong \{\frac{a}{1} \mid a \in \mathbb{Z}\} \subseteq \mathbb{Q}$ with $a^{-1} = \frac{1}{a} \in \mathbb{Q}$.
+\end{add}
+
+\begin{defi}{Fraction Denominator Restrictions}
+What: Let $b \in \mathcal{Z}(R) \cup \{0\}$ such that $\exists d \neq 0$ with $bd = 0$. Allowing $b^{-1}$ collapses the ring structure:
+$$d = \frac{d}{1} = \frac{bd}{b} = \frac{0}{b} = 0$$
+Hence, a denominator set $D \subseteq R$ must satisfy:
+\begin{itemize}
+    \item $0 \notin D$ and $D \cap \mathcal{Z}(R) = \emptyset$
+    \item $D \cdot D \subseteq D$ (multiplicatively closed)
+\end{itemize}
+
+
+Why: Prevents algebraic systems from collapsing into absolute zero by strictly blocking zero divisors from the denominator while maintaining closure under multiplication.
+\end{defi}
+
+\begin{ther}{Construction of Ring of Fractions}
+What: Let $R$ be a commutative ring and $\emptyset \neq D \subseteq R \setminus (\mathcal{Z}(R) \cup \{0\})$ with $D \cdot D \subseteq D$. There exists a commutative ring $Q$ with $1$ such that $R \subseteq Q$ and $D \subseteq Q^\times$:
+\begin{enumerate}
+    \item $Q = \{rd^{-1} \mid r \in R, d \in D\}$. If $D = R \setminus \{0\}$, then $Q$ is a field.
+    \item $\forall \varphi : R \hookrightarrow S$ (injective homomorphism with $\varphi(D) \subseteq S^\times$), $\exists ! \Phi : Q \hookrightarrow S$ such that $\Phi|_R = \varphi$.
+\end{enumerate}
+
+
+Why: Guarantees the canonical existence of a minimal ring extension where chosen non-zero-divisors can act as completely valid units.
+\end{ther}
+
+\begin{add}
+General construction setup in Section above: Let $\mathcal{F} = \{(r, d) \mid r \in R, d \in D\}$ under the relation $(r, d) \sim (s, e) \iff re = sd$.
+\end{add}
+
+\begin{defi}{Ring of Fractions and Quotient Field}
+What: Let $R, D$, and $Q$ be defined as above.
+\begin{enumerate}
+    \item $Q = D^{-1}R$ (the ring of fractions of $D$ with respect to $R$).
+    \item If $\mathcal{Z}(R) = \{0\}$ and $D = R \setminus \{0\}$, then $Q$ is the field of fractions or quotient field of $R$.
+\end{enumerate}
+
+
+Why: Explicitly names the mathematical structural spaces created when evaluating inverse fractions across complete rings and integral domains.
+\end{defi}
+
+\begin{add}
+Let $A \subseteq F$ where $F$ is a field. The subfield generated by $A$ is:
+$$\langle A \rangle = \bigcap \{ K \subseteq F \mid K \text{ is a subfield of } F \text{ and } A \subseteq K \}$$
+\end{add}
+
+\begin{ther}{Smallest Field of Fractions Embeddings}
+What: Let $R$ be an integral domain with field of fractions $Q$. If $R \cong R' \subseteq F$ for some field $F$, then:
+$$\langle R' \rangle \cong Q$$
+
+
+Why: Ensures that any large field containing a copy of our domain will inherently wrap around an exact duplicate of its absolute smallest field of fractions.
+\end{ther}
+
+\subsection{The Chineses Reminder Therom}
+
+\begin{defi}{Direct Product of Rings}
+What: Let $\{R_i\}_{i \in I}$ be a collection of rings. The ring direct product $R_1 \times R_2$ is the set of ordered pairs $(r_1, r_2)$ with $r_1 \in R_1, r_2 \in R_2$ equipped with component-wise operations:
+$$(r_1, r_2) + (s_1, s_2) = (r_1 + s_1, \, r_2 + s_2)$$
+$$(r_1, r_2)(s_1, s_2) = (r_1s_1, \, r_2s_2)$$
+A map $\varphi: R \to R_1 \times R_2$ is a homomorphism if and only if its induced component projections $\pi_i \circ \varphi$ are homomorphisms.
+
+
+Why: Merges separate rings into a single coordinate grid where all additions and multiplications execute independently within their own slots.
+\end{defi}
+
+\begin{defi}{Comaximal Ideals}
+What: Let $A, B$ be ideals of a ring $R$. $A$ and $B$ are comaximal if:
+$$A + B = R$$
+In $\mathbb{Z}$, this is equivalent to $\gcd(n,m)=1 \iff n\mathbb{Z} + m\mathbb{Z} = \mathbb{Z}$, matching the linear combination $nx + my = 1$.
+
+
+Why: Generalizes the concept of being relatively prime by requiring the sum of two ideal spaces to sweep out the entire ring.
+\end{defi}
+
+\begin{ther}{Chinese Remainder Theorem}
+What: Let $A_1, A_2, \dots, A_k$ be ideals in a ring $R$. The map $\phi: R \to R/A_1 \times R/A_2 \times \cdots \times R/A_k$ defined by:
+$$\phi(r) = (r + A_1, \, r + A_2, \, \dots, \, r + A_k)$$
+is a ring homomorphism with $\ker \phi = \bigcap_{i=1}^k A_i$. If $A_i, A_j$ are pairwise comaximal ($\forall i \neq j, A_i + A_j = R$), then $\phi$ is surjective and $\bigcap_{i=1}^k A_i = A_1 A_2 \cdots A_k$, yielding:
+$$R/(A_1 A_2 \cdots A_k) = R/\left(\bigcap_{i=1}^k A_i\right) \cong R/A_1 \times R/A_2 \times \cdots \times R/A_k$$
+
+
+Why: Provides a perfect multi-dimensional bridge showing that a modular system split across coprime boundaries breaks down uniquely into isolated parallel components.
+\end{ther}
+
+\begin{ther}{Chinese Remainder Theorem for Units}
+What: Let $m, n \in \mathbb{Z}^+$ be relatively prime ($\gcd(m,n)=1$). Then:
+$$\mathbb{Z}/mn\mathbb{Z} \cong (\mathbb{Z}/m\mathbb{Z}) \times (\mathbb{Z}/n\mathbb{Z})$$
+Taking the groups of units on both sides yields the multiplicative isomorphism:
+$$(\mathbb{Z}/mn\mathbb{Z})^\times \cong (\mathbb{Z}/m\mathbb{Z})^\times \times (\mathbb{Z}/n\mathbb{Z})^\times$$
+
+
+Why: Proves that splitting a modular integer ring along prime components preserves the multiplication structures among all invertible elements.
+\end{ther}
+
+\begin{add}
+Let $n = p_1^{\alpha_1} p_2^{\alpha_2} \cdots p_k^{\alpha_k}$ be the prime factorization of a positive integer $n$. Applying the theorem yields:
+$$\mathbb{Z}/n\mathbb{Z} \cong (\mathbb{Z}/p_1^{\alpha_1}\mathbb{Z}) \times (\mathbb{Z}/p_2^{\alpha_2}\mathbb{Z}) \times \cdots \times (\mathbb{Z}/p_k^{\alpha_k}\mathbb{Z})$$
+$$(\mathbb{Z}/n\mathbb{Z})^\times \cong (\mathbb{Z}/p_1^{\alpha_1}\mathbb{Z})^\times \times (\mathbb{Z}/p_2^{\alpha_2}\mathbb{Z})^\times \times \cdots \times (\mathbb{Z}/p_k^{\alpha_k}\mathbb{Z})^\times$$
+Comparing the orders on both sides yields the multiplicative formula for the Euler $\varphi$-function:
+$$\varphi(n) = \varphi(p_1^{\alpha_1})\varphi(p_2^{\alpha_2})\cdots\varphi(p_k^{\alpha_k})$$
+where for any prime power $\varphi(p^\alpha) = p^{\alpha-1}(p-1)$. This structurally breaks down the decomposition of the abelian group $(\mathbb{Z}/n\mathbb{Z})^\times$ into a direct product of cyclic groups.
+\end{add}
+
+\section{Chapter 8}
+
+\subsection{Algebraic Structures: Euclidean Domains}
+
+\begin{defi}{Norm on an Integral Domain}
+What: Let $R$ be an integral domain. A norm on $R$ is a function $N : R \rightarrow \mathbb{Z}^+ \cup \{0\}$ such that $N(0) = 0$. If $N(a) > 0$ for all $a \neq 0$, it is a positive norm.
+
+
+Why: A norm provides a rigorous mathematical way to measure the size or magnitude of elements within an abstract ring.
+\end{defi}
+
+\begin{defi}{Euclidean Domain}
+What: An integral domain $R$ is a Euclidean Domain if there exists a norm $N$ on $R$ such that for any $a, b \in R$ with $b \neq 0$, there exist $q, r \in R$ satisfying:
+\[ a = qb + r \quad \text{with } r = 0 \text{ or } N(r) < N(b) \]
+The element $q$ is the quotient and $r$ is the remainder.
+
+
+Why: This structure generalizes the familiar concept of long division with remainders from ordinary integers to more abstract algebraic realms.
+\end{defi}
+
+\begin{ther}{The Euclidean Algorithm}
+What: Let $R$ be a Euclidean Domain and $a, b \in R \setminus \{0\}$. Successive applications of the division algorithm yields a chain of equations:
+\begin{align*}
+a &= q_0b + r_0 \\
+b &= q_1r_0 + r_1 \\
+r_0 &= q_2r_1 + r_2 \\
+&\vdots \\
+r_{n-2} &= q_nr_{n-1} + r_n \\
+r_{n-1} &= q_{n+1}r_n
+\end{align*}
+where $r_n$ is the last nonzero remainder. The sequence of norms strictly decreases:
+\[ N(b) > N(r_0) > N(r_1) > \dots > N(r_n) \]
+terminating in a finite number of steps. The elements $q_i, r_i$ are not guaranteed to be unique.
+
+
+Why: This algorithmic chain systematically computes the greatest common divisor by shrinking the remainder's norm until the division is exact.
+\end{ther}
+
+\begin{ther}{Ideals in a Euclidean Domain}
+What: Every ideal $I$ in a Euclidean Domain $R$ is principal. More precisely, if $I \neq (0)$, then $I = (d)$ where $d$ is any nonzero element of $I$ of minimal norm:
+\[ d \in \{x \in I \setminus \{0\} \mid N(x) \le N(a) \; \forall a \in I \setminus \{0\}\} \]
+
+
+Why: The division algorithm guarantees that any element in the ideal can be divided by the minimal element without leaving a smaller, forbidden nonzero remainder.
+\end{ther}
+
+\begin{defi}{Divisibility and Multiples}
+What: Let $R$ be a commutative ring and $a, b \in R$ with $b \neq 0$. The element $a$ is a multiple of $b$ if $\exists x \in R$ such that $a = bx$. In this case, $b$ divides $a$ (written $b \mid a$). Equivalently, $b \mid a \iff a \in (b) \iff (a) \subseteq (b)$.
+
+
+Why: Divisibility translates structural containment of principal ideals into standard multiplicative equations.
+\end{defi}
+
+\begin{defi}{Greatest Common Divisor}
+What: A greatest common divisor of $a, b \in R \setminus \{0\}$ is a nonzero element $d \in R$ such that:
+\begin{enumerate}
+    \item $d \mid a$ and $d \mid b$,
+    \item If $d' \mid a$ and $d' \mid b$, then $d' \mid d$.
+\end{enumerate}
+In ideal language, if $I = (a, b)$, then $d$ is a greatest common divisor if $I \subseteq (d)$, and if $I \subseteq (d')$ then $(d) \subseteq (d')$.
+
+
+Why: A greatest common divisor represents the largest shared factor under the partial ordering of divisibility.
+\end{defi}
+
+\begin{ther}{GCD via Principal Ideals}
+What: If $a, b \in R \setminus \{0\}$ such that the ideal $(a, b) = (d)$, then $d = \text{g.c.d.}(a, b)$. A ring where every ideal generated by two elements is principal is a Bezout Domain.
+
+
+Why: When the combined ideal of two elements simplifies into a single principal ideal, its generator naturally satisfies all requirements of a greatest common divisor.
+\end{ther}
+
+\begin{ther}{Uniqueness of GCD and Units}
+What: Let $R$ be an integral domain. If $(d) = (d')$, then $d' = ud$ for some unit $u \in R^{\times}$. If $d, d'$ are both greatest common divisors of $a$ and $b$, then $d' = ud$.
+
+
+Why: Greatest common divisors are not absolutely unique, but they are uniquely determined up to multiplication by an invertible unit.
+\end{ther}
+
+\begin{ther}{Bézout's Identity in Euclidean Domains}
+What: Let $R$ be a Euclidean Domain and $a, b \in R \setminus \{0\}$. Let $d = r_n$ be the last nonzero remainder of the Euclidean Algorithm for $a$ and $b$. Then:
+\begin{enumerate}
+    \item $d = \text{g.c.d.}(a, b)$,
+    \item $(d) = (a, b)$, so $d$ can be written as an $R$-linear combination:
+    \[ d = ax + by \quad \text{for some } x, y \in R \]
+\end{enumerate}
+
+
+Why: The Euclidean Algorithm provides an explicit, constructible method to express the greatest common divisor using the original two elements.
+\end{ther}
+
+\begin{add}{Linear Diophantine Equations}
+The equation $ax + by = N$ is solvable for integers $x, y$ if and only if $\text{g.c.d.}(a, b) \mid N$. If $x_0, y_0$ is a particular solution, the general solution is given by:
+\[ x = x_0 + m\frac{b}{(a,b)}, \quad y = y_0 - m\frac{a}{(a,b)} \quad \text{for } m \in \mathbb{Z} \]
+\end{add}
+
+\begin{defi}{Universal Side Divisor}
+What: Let $\tilde{R} = R^{\times} \cup \{0\}$. An element $u \in R \setminus \tilde{R}$ is a universal side divisor if for every $x \in R$, there exists $z \in \tilde{R}$ such that $u \mid (x - z)$. This means $x = qu + z$ where $z = 0$ or $z \in R^{\times}$.
+
+
+Why: Universal side divisors weaken the Euclidean condition, offering a tactical test to prove a ring lacks a division algorithm.
+\end{defi}
+
+\begin{ther}{Universal Side Divisors Criterion}
+What: Let $R$ be an integral domain that is not a field. If $R$ is a Euclidean Domain, then there exist universal side divisors in $R$. 
+
+
+Why: A minimal norm non-unit element in a Euclidean domain is structurally forced to function as a universal side divisor.
+\end{ther}
+
+\subsection{Algebraic Structures: Principal Ideal Domains}
+
+\begin{defi}{Principal Ideal Domain}
+What: A Principal Ideal Domain (P.I.D.) is an integral domain in which every ideal is principal.
+
+
+Why: This constraint guarantees that every ideal, no matter how large or complex, can be cleanly collapsed down into the multiples of a single generating element.
+\end{defi}
+
+\begin{ther}{Euclidean Domains are P.I.Ds}
+What: Every Euclidean Domain is a Principal Ideal Domain.
+
+
+Why: The structural existence of a division algorithm acts as a spatial sorting tool that automatically reduces every ideal to a principal ideal generated by an element of minimal norm.
+\end{ther}
+
+\begin{add}{Algorithmic vs Existential Properties}
+A significant advantage of Euclidean Domains over Principal Ideal Domains is that although greatest common divisors exist in both settings, Euclidean Domains possess an explicit algorithm for computing them. Results depending on the existence of greatest common divisors may be proved in the larger class of P.I.Ds, although concrete calculation of examples is more effectively carried out using a Euclidean Algorithm.
+\end{add}
+
+\begin{ther}{Greatest Common Divisors in P.I.Ds}
+What: Let $R$ be a Principal Ideal Domain and let $a, b \in R \setminus \{0\}$. Let $d$ be a generator for the principal ideal generated by $a$ and $b$, so $(d) = (a, b)$. Then:
+\begin{enumerate}
+    \item $d$ is a greatest common divisor of $a$ and $b$,
+    \item $d$ can be written as an $R$-linear combination of $a$ and $b$, i.e., $\exists x, y \in R$ with:
+    \[ d = ax + by \]
+    \item $d$ is unique up to multiplication by a unit of $R$.
+\end{enumerate}
+
+
+Why: This guarantees that the greatest common divisor in a P.I.D. behaves identically to Bezout's identity in the integers, even without a division algorithm.
+\end{ther}
+
+\begin{ther}{Prime Ideals are Maximal in a P.I.D.}
+What: Every nonzero prime ideal in a Principal Ideal Domain is a maximal ideal.
+
+
+Why: The principal structural chain forces any ideal sandwiched between a nonzero prime ideal and the entire ring to either collapse inward or expand outward to the whole ring.
+\end{ther}
+
+\begin{ther}{Polynomial Rings and Fields}
+What: If $R$ is a commutative ring such that the polynomial ring $R[x]$ is a Principal Ideal Domain (or a Euclidean Domain), then $R$ is necessarily a field.
+
+
+Why: For a polynomial ring to maintain a principal ideal structure, its underlying ring must possess multiplicative inverses for all its nonzero scalars.
+\end{ther}
+
+\begin{defi}{Dedekind-Hasse Norm}
+What: Let $R$ be an integral domain. A positive norm $N$ on $R$ is a Dedekind-Hasse norm if for every nonzero $a, b \in R$, either $a \in (b)$ or there exists a nonzero element in the ideal $(a, b)$ of norm strictly smaller than the norm of $b$. That is, either $b \mid a$ in $R$ or $\exists s, t \in R$ with:
+\[ 0 < N(sa - tb) < N(b) \]
+
+
+Why: This norm establishes a slightly weaker condition than a strict division algorithm, focusing purely on shrinking the size of elements within a combined ideal.
+\end{defi}
+
+\begin{add}{Euclidean Domains Weakening}
+A ring $R$ is Euclidean with respect to a positive norm $N$ if it is always possible to satisfy the Dedekind-Hasse condition with $s = 1$. Thus, the Dedekind-Hasse condition is a structural weakening of the standard Euclidean condition.
+\end{add}
+
+\begin{ther}{P.I.D. Characterization via Dedekind-Hasse Norms}
+What: An integral domain $R$ is a Principal Ideal Domain if and only if $R$ possesses a Dedekind-Hasse norm.
+
+
+Why: This equivalence establishes that the capacity to generate all ideals with a single element is perfectly synonymous with the ability to measure down to a minimal norm inside any joint ideal.
+\end{ther}
+
+\subsection{Algebraic Structures: Unique Factorization Domains}
+
+\begin{defi}{Irreducible and Prime Elements}
+What: Let $R$ be an integral domain and $p \in R \setminus \{0\}$ be a non-unit.
+\begin{enumerate}
+    \item $p$ is irreducible in $R$ if whenever $p = ab$ for $a, b \in R$, then either $a$ or $b$ is a unit in $R$.
+    \item $p$ is prime in $R$ if whenever $p \mid ab$ for $a, b \in R$, then either $p \mid a$ or $p \mid b$.
+\end{enumerate}
+
+
+Why: Irreducibility captures the atomic structural property of having no proper factors, whereas primality captures a specific structural property regarding ideal division.
+\end{defi}
+
+\begin{add}{Ideal Theoretic Interpretation}
+In an integral domain $R$, a nonzero element $p$ is prime if and only if the principal ideal $(p)$ is a prime ideal. An element $p$ is irreducible if and only if the ideal $(p)$ is maximal among all proper principal ideals.
+\end{add}
+
+\begin{ther}{Primes are Irreducible}
+What: In any integral domain, every prime element is irreducible.
+
+
+Why: If a prime element could be broken into two proper factors, its prime divisibility property would force one factor to be a multiple of the prime itself, forcing the other factor to be an invertible unit.
+\end{ther}
+
+\begin{ther}{Irreducibles are Prime in a P.I.D.}
+What: In a Principal Ideal Domain, a nonzero element is prime if and only if it is irreducible.
+
+
+Why: The principal ideal structure forces the maximal condition of an irreducible ideal to expand fully into a maximal ideal, which always implies a prime ideal.
+\end{ther}
+
+\begin{defi}{Associate Elements}
+What: Two elements $a, b \in R$ are associates if $a = ub$ for some unit $u \in R^{\times}$, which is equivalent to saying $(a) = (b)$.
+
+
+Why: Associates represent elements that differ only by an invertible scaling factor, rendering them structurally equivalent regarding factorization.
+\end{defi}
+
+\begin{defi}{Unique Factorization Domain}
+What: A Unique Factorization Domain (U.F.D.) is an integral domain $R$ in which every nonzero element $r \in R$ that is not a unit can be factored as:
+\[ r = p_1 p_2 \dots p_n \]
+where each $p_i$ is an irreducible element of $R$, and this factorization is unique up to order and associate scaling. That is, if $r = q_1 q_2 \dots q_m$ is another factorization into irreducibles, then $n = m$ and there exists a permutation $\sigma$ such that $p_i$ and $q_{\sigma(i)}$ are associates for all $i$.
+
+
+Why: This formalizes the fundamental arithmetic property where every element decomposes uniquely into a canonical set of atomic, irreducible parts.
+\end{defi}
+
+\begin{ther}{Irreducibles are Prime in a U.F.D.}
+What: In a Unique Factorization Domain, a nonzero element is prime if and only if it is irreducible.
+
+
+Why: The uniqueness constraint on factorizations prevents an irreducible element from dividing a product without cleanly dividing one of the individual factors.
+\end{ther}
+
+\begin{ther}{P.I.Ds are U.F.Ds}
+What: Every Principal Ideal Domain is a Unique Factorization Domain.
+
+
+Why: The ascending chain condition on ideals in a P.I.D. guarantees that factorization factorization processes must terminate, while the equivalence of primes and irreducibles ensures uniqueness.
+\end{ther}
+
+\begin{defi}{Greatest Common Divisor in a U.F.D.}
+What: Let $R$ be a U.F.D. and $a, b \in R \setminus \{0\}$. Let $p_1, p_2, \dots, p_r$ be a collection of distinct irreducibles such that $a = u \prod p_i^{\alpha_i}$ and $b = v \prod p_i^{\beta_i}$ for units $u, v$ and exponents $\alpha_i, \beta_i \ge 0$. The greatest common divisor is:
+\[ d = \text{g.c.d.}(a, b) = \prod p_i^{\min(\alpha_i, \beta_i)} \]
+
+
+Why: In a U.F.D., the greatest common divisor can always be explicitly extracted by finding the minimum powers of all prime building blocks present in both prime decompositions.
+\end{defi}
+
+\section{Chapter 9}
+
+\section{Algebraic Structures: Unique Factorization Domains}
+
+\begin{defi}{Irreducible and Prime Elements}
+What: Let $R$ be an integral domain and $p \in R \setminus \{0\}$ be a non-unit.
+\begin{enumerate}
+    \item $p$ is irreducible in $R$ if whenever $p = ab$ for $a, b \in R$, then either $a$ or $b$ is a unit in $R$.
+    \item $p$ is prime in $R$ if whenever $p \mid ab$ for $a, b \in R$, then either $p \mid a$ or $p \mid b$.
+\end{enumerate}
+
+
+Why: Irreducibility captures the atomic structural property of having no proper factors, whereas primality captures a specific structural property regarding ideal division.
+\end{defi}
+
+\begin{add}{Ideal Theoretic Interpretation}
+In an integral domain $R$, a nonzero element $p$ is prime if and only if the principal ideal $(p)$ is a prime ideal. An element $p$ is irreducible if and only if the ideal $(p)$ is maximal among all proper principal ideals.
+\end{add}
+
+\begin{ther}{Primes are Irreducible}
+What: In any integral domain, every prime element is irreducible.
+
+
+Why: If a prime element could be broken into two proper factors, its prime divisibility property would force one factor to be a multiple of the prime itself, forcing the other factor to be an invertible unit.
+\end{ther}
+
+\begin{ther}{Irreducibles are Prime in a P.I.D.}
+What: In a Principal Ideal Domain, a nonzero element is prime if and only if it is irreducible.
+
+
+Why: The principal ideal structure forces the maximal condition of an irreducible ideal to expand fully into a maximal ideal, which always implies a prime ideal.
+\end{ther}
+
+\begin{defi}{Associate Elements}
+What: Two elements $a, b \in R$ are associates if $a = ub$ for some unit $u \in R^{\times}$, which is equivalent to saying $(a) = (b)$.
+
+
+Why: Associates represent elements that differ only by an invertible scaling factor, rendering them structurally equivalent regarding factorization.
+\end{defi}
+
+\begin{defi}{Unique Factorization Domain}
+What: A Unique Factorization Domain (U.F.D.) is an integral domain $R$ in which every nonzero element $r \in R$ that is not a unit can be factored as:
+\[ r = p_1 p_2 \dots p_n \]
+where each $p_i$ is an irreducible element of $R$, and this factorization is unique up to order and associate scaling. That is, if $r = q_1 q_2 \dots q_m$ is another factorization into irreducibles, then $n = m$ and there exists a permutation $\sigma$ such that $p_i$ and $q_{\sigma(i)}$ are associates for all $i$.
+
+
+Why: This formalizes the fundamental arithmetic property where every element decomposes uniquely into a canonical set of atomic, irreducible parts.
+\end{defi}
+
+\begin{ther}{Irreducibles are Prime in a U.F.D.}
+What: In a Unique Factorization Domain, a nonzero element is prime if and only if it is irreducible.
+
+
+Why: The uniqueness constraint on factorizations prevents an irreducible element from dividing a product without cleanly dividing one of the individual factors.
+\end{ther}
+
+\begin{ther}{P.I.Ds are U.F.Ds}
+What: Every Principal Ideal Domain is a Unique Factorization Domain.
+
+
+Why: The ascending chain condition on ideals in a P.I.D. guarantees that factorization factorization processes must terminate, while the equivalence of primes and irreducibles ensures uniqueness.
+\end{ther}
+
+\begin{defi}{Greatest Common Divisor in a U.F.D.}
+What: Let $R$ be a U.F.D. and $a, b \in R \setminus \{0\}$. Let $p_1, p_2, \dots, p_r$ be a collection of distinct irreducibles such that $a = u \prod p_i^{\alpha_i}$ and $b = v \prod p_i^{\beta_i}$ for units $u, v$ and exponents $\alpha_i, \beta_i \ge 0$. The greatest common divisor is:
+\[ d = \text{g.c.d.}(a, b) = \prod p_i^{\min(\alpha_i, \beta_i)} \]
+
+
+Why: In a U.F.D., the greatest common divisor can always be explicitly extracted by finding the minimum powers of all prime building blocks present in both prime decompositions.
+\end{defi}
+
+\subsection{Algebraic Structures: Polynomial Irreducibility Criteria}
+
+\begin{ther}{Roots and Linear Factors}
+What: Let $F$ be a field and let $p(x) \in F[x]$ be a polynomial of degree $n \ge 1$. The polynomial $p(x)$ has a linear factor $(x - \alpha) \in F[x]$ if and only if it has a root $\alpha \in F$, i.e., $p(\alpha) = 0$.
+
+
+Why: Finding a root of a polynomial is algebraically identical to discovering a structural linear factor that cleanly divides it without a remainder.
+\end{ther}
+
+\begin{ther}{Irreducibility of Low-Degree Polynomials}
+What: Let $F$ be a field. A polynomial $p(x) \in F[x]$ of degree $2$ or $3$ is irreducible over $F$ if and only if it has no roots in $F$.
+
+
+Why: For small degrees, any proper factorization must contain at least one linear factor, making the presence of roots a perfect test for reducibility.
+\end{ther}
+
+\begin{ther}{Reduction Modulo a Prime Ideal}
+What: Let $R$ be a Unique Factorization Domain, $F$ its field of fractions, and $p(x) \in R[x]$ a non-zero polynomial of degree $n \ge 1$ with leading coefficient not divisible by a prime element $\pi \in R$. Let $\bar{p}(x) \in (R/(\pi))[x]$ denote the polynomial obtained by reducing all coefficients modulo the principal ideal $(\pi)$. If $\bar{p}(x)$ is irreducible over the quotient ring $R/(\pi)$, then $p(x)$ is irreducible over $F$. If $p(x)$ is primitive, it is also irreducible over $R$.
+
+
+Why: Projecting coefficients into a simpler modular ring maps any complex factorization down with it, meaning that a lack of factors mod $\pi$ guarantees a lack of factors over the original domain.
+\end{ther}
+
+\begin{ther}{Eisenstein's Criterion}
+What: Let $P$ be a prime ideal in the Unique Factorization Domain $R$, and let $p(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_0 \in R[x]$ where $n \ge 1$. If:
+\begin{enumerate}
+    \item $a_n \notin P$,
+    \item $a_i \in P$ for all $i \in \{0, 1, \dots, n-1\}$,
+    \item $a_0 \notin P^2$,
+\end{enumerate}
+then $p(x)$ is irreducible over the field of fractions $F$. If $p(x)$ is primitive, it is irreducible in $R[x]$. In the case of $R = \mathbb{Z}$ and $P = (p)$, this means $p \nmid a_n$, $p \mid a_i$ for $i < n$, and $p^2 \nmid a_0$.
+
+
+Why: The structural constraints on the prime power divisibility of the constant term lock the polynomial, preventing it from splitting into two separate factors modulo the prime.
+\end{ther}
+
+\subsection{Algebraic Structures: Polynomials in U.F.Ds and Irreducibility Summary}
+
+\begin{ther}{Factorization and Primes in Polynomial Rings}
+What: Let $R$ be a Unique Factorization Domain and let $p(x) \in R[x]$. If $p(x)$ is a primitive polynomial, then it is irreducible in $R[x]$ if and only if it is a prime element in $R[x]$. More generally, the irreducible elements in $R[x]$ are precisely the prime elements of $R$ together with the primitive, irreducible polynomials of degree $n \ge 1$.
+
+
+Why: In the polynomial extension of a U.F.D., the structural alignment between primes and irreducibles is preserved perfectly, encompassing both the scalar constants from the base ring and the primitive polynomials.
+\end{ther}
+
+\begin{add}{Summary of Ring Containment Hierarchies}
+The text provides a concluding comparative overview of the distinct classes of rings studied up to this point, emphasizing their nested structural inclusions:
+\[ \text{Fields} \subset \text{Euclidean Domains} \subset \text{Principal Ideal Domains} \subset \text{Unique Factorization Domains} \subset \text{Integral Domains} \]
+\begin{itemize}
+    \item Every class is strictly contained in the next; none of these containment implications can be reversed in general.
+    \item Greatest common divisors exist across all these structures (except possibly for arbitrary general integral domains), but their explicit computation via an algorithm is unique to Euclidean domains.
+    \item The equivalence of prime and irreducible elements holds inside all P.I.Ds and U.F.Ds, but breaks down in general integral domains.
+\end{itemize}
+\end{add}
+
+\begin{ther}{Summary Table of Structural Properties}
+What: The structural differences between these domain classifications are summarized systematically across principal ideal properties, factorization rules, and element relationships:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Ring Property} & \textbf{E.D.} & \textbf{P.I.D.} & \textbf{U.F.D.} & \textbf{I.D.} \\ \hline
+Every ideal is principal & Yes & Yes & No & No \\ \hline
+Irreducibles are prime & Yes & Yes & Yes & No \\ \hline
+Unique factorization into irreducibles & Yes & Yes & Yes & No \\ \hline
+Has a division algorithm / norm & Yes & No & No & No \\ \hline
+\end{tabular}
+\end{table}
+
+
+Why: This table organizes the foundational milestones of commutative algebra, highlighting exactly where algorithmic division terminates and where factorization properties still hold.
+\end{ther}
+
+\section{Chapter 13}
+
+\subsection{Algebraic Structures: Modules and Vector Spaces}
+
+\begin{defi}{Left $R$-Module}
+What: Let $R$ be a ring. A left $R$-module $M$ consists of an abelian group $(M, +)$ and an action of $R$ on $M$ (a map $R \times M \rightarrow M$, denoted $r \cdot m$) satisfying:
+\begin{enumerate}
+    \item $(r + s)m = rm + sm \quad \forall r, s \in R, \, m \in M$
+    \item $(rs)m = r(sm) \quad \forall r, s \in R, \, m \in M$
+    \item $r(m + n) = rm + rn \quad \forall r \in R, \, m, n \in M$
+\end{enumerate}
+If $R$ has an identity element $1$, we also require $1 \cdot m = m$ for all $m \in M$, and $M$ is called a unital left $R$-module.
+
+
+Why: An $R$-module generalizes a vector space by allowing the scalars to originate from a general ring rather than requiring them to belong to a field.
+\end{defi}
+
+\begin{defi}{Right $R$-Module}
+What: Let $R$ be a ring. A right $R$-module $M$ consists of an abelian group $(M, +)$ and an action of $R$ on the right ($M \times R \rightarrow M$, denoted $m \cdot r$) satisfying:
+\begin{enumerate}
+    \item $m(r + s) = mr + ms \quad \forall r, s \in R, \, m \in M$
+    \item $m(rs) = (mr)s \quad \forall r, s \in R, \, m \in M$
+    \item $(m + n)r = mr + nr \quad \forall r \in R, \, m, n \in M$
+\end{enumerate}
+If $R$ has an identity $1$, $m \cdot 1 = m$ for all $m \in M$ specifies a unital right $R$-module.
+
+
+Why: When the scalar ring is non-commutative, placing scalars on the right ensures that multiplication tracks correctly without reversing order properties.
+\end{defi}
+
+\begin{add}{Commutative Ring Simplification}
+If the underlying ring $R$ is commutative, then every left $R$-module can be given the structure of a right $R$-module (and vice versa) by defining $m \cdot r = r \cdot m$. In this case, the distinction between left and right modules is dropped entirely.
+\end{add}
+
+\begin{defi}{Module Subgroup Identities}
+What: Let $M$ be an $R$-module. The identity elements of the ring and group interact under module action such that:
+\begin{enumerate}
+    \item $0 \cdot m = 0 \quad \forall m \in M$
+    \item $r \cdot 0 = 0 \quad \forall r \in R$
+    \item $(-r)\cdot m = -(rm) = r \cdot (-m) \quad \forall r \in R, \, m \in M$
+\end{enumerate}
+
+
+Why: These identities guarantee that the additive structure of the underlying ring maps consistently to the additive identity and inverses within the module.
+\end{defi}
+
+\begin{defi}{Submodule}
+What: Let $M$ be an $R$-module. A subset $N \subseteq M$ is a submodule of $M$ (denoted $N \le M$) if $N$ is a subgroup of $M$ under addition and is closed under the action of $R$, meaning $r \cdot n \in N$ for all $r \in R$ and $n \in N$.
+
+
+Why: Submodules represent stable internal linear structures that inherit all background module properties under restricted scalar multiplication.
+\end{defi}
+
+\begin{ther}{Submodule Criterion}
+What: Let $M$ be an $R$-module and $N$ a non-empty subset of $M$. Then $N$ is a submodule of $M$ if and only if for all $x, y \in N$ and $r \in R$:
+\[ x + ry \in N \]
+
+
+Why: This single algebraic test combines subgroup closure, inverses, and scalar scaling requirements into one condition.
+\end{ther}
+
+\subsection{Algebraic Structures: Quotient Modules and Homomorphisms}
+
+\begin{defi}{Module Homomorphism}
+What: Let $R$ be a ring and let $M, N$ be left $R$-modules. A map $\phi: M \rightarrow N$ is an $R$-module homomorphism if it satisfies:
+\begin{enumerate}
+    \item $\phi(x + y) = \phi(x) + \phi(y) \quad \forall x, y \in M$
+    \item $\phi(r \cdot x) = r \cdot \phi(x) \quad \forall r \in R, \, x \in M$
+\end{enumerate}
+The set of all left $R$-module homomorphisms from $M$ to $N$ is denoted by $\text{Hom}_R(M, N)$.
+
+
+Why: A module homomorphism acts as a structurally invariant transformation that preserves both addition and scalar scaling layouts across different modules.
+\end{defi}
+
+\begin{defi}{Quotient Module}
+What: Let $M$ be a left $R$-module and let $N \le M$ be a submodule. The quotient module $M/N$ is the set of cosets $\{x + N \mid x \in M\}$ forming an abelian group under addition, equipped with an $R$-action defined by:
+\[ r \cdot (x + N) = (r \cdot x) + N \quad \forall r \in R, \, x \in M \]
+
+
+Why: This groups an entire subsystem into equivalent cosets, collapsing the coordinates inside $N$ down to zero while preserving the scaling laws on the remaining elements.
+\end{defi}
+
+\begin{ther}{The Isomorphism Theorems}
+What: Let $M, N$ be left $R$-modules and let $A, B \le M$ be submodules.
+\begin{enumerate}
+    \item \textbf{First Isomorphism Theorem:} If $\phi \in \text{Hom}_R(M, N)$, then $\text{Ker}(\phi) \le M$, $\text{Im}(\phi) \le N$, and:
+    \[ M/\text{Ker}(\phi) \cong \text{Im}(\phi) \]
+    \item \textbf{Second Isomorphism Theorem:} Let $A, B$ be submodules of $M$. Then $(A + B)/B \cong A/(A \cap B)$.
+    \item \textbf{Third Isomorphism Theorem:} Let $A \subseteq B$ be submodules of $M$. Then $B/A \le M/A$ and:
+    \[ (M/A)/(B/A) \cong M/B \]
+    \item \textbf{Fourth (Correspondence) Isomorphism Theorem:} There is a bijection between submodules of $M$ containing $N$ and submodules of $M/N$.
+\end{enumerate}
+
+
+Why: These theorems prove that structural decompositions via kernels, quotients, and factor blocks line up precisely in the module setting just as they do for groups and rings.
+\end{ther}
+
+\begin{defi}{Module Endomorphisms}
+What: An $R$-module homomorphism from $M$ to itself is an endomorphism. The set $\text{End}_R(M) = \text{Hom}_R(M, M)$ forms a ring under pointwise addition and function composition.
+
+
+Why: Endomorphisms turn the geometric configurations of a module back into an algebraic ring structure via composition loops.
+\end{defi}
+
+
+
+\section{Example Compilation}
 
 \subsection{Ex: Chapter 0}
 
@@ -1391,7 +2801,7 @@ $\bar{a} \in \mathbb{Z}/n\mathbb{Z}$ generates $(\mathbb{Z}/n\mathbb{Z}, +) \iff
 
 
 
-Fibers set $\mathbb{Z}/n\mathbb{Z}$ properties under projection:
+Fibers set $\mathbb{Z}/n\mathbb{Z}$ thererties under projection:
 \begin{enumerate}
     \item \textbf{Operation Isomorphism:} In $Z_n$: $\varphi(a)\varphi(b) = x^{a+b} = \varphi(a+b) \implies (\mathbb{Z}/n\mathbb{Z}, +) \cong Z_n$.
     \item \textbf{Identity Fiber:} $\bar{0} = \varphi^{-1}(x^0) = n\mathbb{Z} \leq \mathbb{Z}$.
@@ -1400,7 +2810,7 @@ Fibers set $\mathbb{Z}/n\mathbb{Z}$ properties under projection:
 \end{enumerate}
 \end{ex}
 
-\subsubsection{Quotient Structures And Index Properties}
+\subsubsection{Quotient Structures And Index thererties}
 \begin{ex}{Quotient Structure Computations}
 \begin{enumerate}
     \item \textbf{Abelian Groups:} $G$ abelian $\implies gng^{-1}=n \in N \implies N \triangleleft G \;\forall N \leq G$. For $n\mathbb{Z} \leq \mathbb{Z} \implies \mathbb{Z}/n\mathbb{Z}$.
@@ -1498,7 +2908,7 @@ Since $|S_4| = 24$, we must have $HK = S_4$. Neither $H$ nor $K$ normalizes the 
 \end{enumerate}
 \end{ex}
 
-\subsection{Ex: Left Multiplication Actions}
+\subsubsection{Left Multiplication Actions}
 
 \begin{ex}{Left Regular Shifts and Index Normality Layouts}
 \begin{enumerate}
@@ -1515,11 +2925,678 @@ Since $|S_4| = 24$, we must have $HK = S_4$. Neither $H$ nor $K$ normalizes the 
 \end{enumerate}
 \end{ex}
 
+\subsubsection{Conjugacy Classes and Class Equations}
+
+\begin{ex}{Conjugacy in Abelian Groups}
+If $G$ is abelian, then $g a g^{-1} = g g^{-1} a = a$. Every element forms its own conjugacy class $\{a\}$ of size 1. The class equation gives no structural information since $|G| = |Z(G)|$.
+\end{ex}
+
+\begin{ex}{Conjugacy Classes in $S_3$}
+The partitions of $3$ are:
+$1+1+1 \implies \text{Representative: } 1 \implies \text{Class size: } 1$
+$1+2 \implies \text{Representative: } (1\ 2) \implies \text{Class size: } 3$
+$3 \implies \text{Representative: } (1\ 2\ 3) \implies \text{Class size: } 2$
+The conjugacy classes are $\{1\}$, $\{(1\ 2), (1\ 3), (2\ 3)\}$, and $\{(1\ 2\ 3), (1\ 3\ 2)\}$.
+\end{ex}
+
+\begin{ex}{Conjugacy Classes in $Q_8$}
+For the quaternion group $Q_8 = \{\pm 1, \pm i, \pm j, \pm k\}$, the center is $Z(Q_8) = \{\pm 1\}$.
+For $i \notin Z(Q_8)$, $\langle i \rangle \le C_{Q_8}(i) < Q_8$. Since $|\langle i \rangle| = 4$, we must have $|C_{Q_8}(i)| = 4$.
+The size of the conjugacy class of $i$ is $|Q_8 : C_{Q_8}(i)| = 8/4 = 2$, which gives $\{i, -i\}$ because $k i k^{-1} = -i$.
+The class equation is:
+$$|Q_8| = 2 + 2 + 2 + 2$$
+The classes are $\{1\}, \{-1\}, \{\pm i\}, \{\pm j\}, \{\pm k\}$.
+\end{ex}
+
+\begin{ex}{Conjugacy Classes in $D_8$}
+For the dihedral group $D_8 = \langle r, s \mid r^4 = s^2 = 1, srs = r^{-1} \rangle$, the center is $Z(D_8) = \{1, r^2\}$.
+The subgroups of index 2 are abelian, so for any $x \notin Z(D_8)$, $|C_{D_8}(x)| = 4$, meaning class sizes are $8/4 = 2$.
+The class equation is:
+$$|D_8| = 2 + 2 + 2 + 2$$
+The classes are $\{1\}, \{r^2\}, \{r, r^3\}, \{s, sr^2\}, \{sr, sr^3\}$.
+\end{ex}
+
+\begin{ex}{Symmetric Group Conjugation Formula}
+Let $\sigma = (1\ 2)(3\ 4\ 5)(6\ 7\ 8\ 9)$ and $\tau = (1\ 3\ 5\ 7)(2\ 4\ 6\ 8)$. Then:
+$$\tau\sigma\tau^{-1} = (\tau(1)\ \tau(2))(\tau(3)\ \tau(4)\ \tau(5))(\tau(6)\ \tau(7)\ \tau(8)\ \tau(9)) = (3\ 4)(5\ 6\ 7)(8\ 1\ 2\ 9)$$
+\end{ex}
+
+\begin{ex}{Conjugacy Classes of $S_5$}
+The partitions of 5 and their therresponding representatives are:
+\begin{center}
+\begin{tabular}{l|l}
+Partition of 5 & Representative of Conjugacy Class \\ \hline
+1, 1, 1, 1, 1 & 1 \\
+1, 1, 1, 2 & (1\ 2) \\
+1, 1, 3 & (1\ 2\ 3) \\
+1, 4 & (1\ 2\ 3\ 4) \\
+5 & (1\ 2\ 3\ 4\ 5) \\
+1, 2, 2 & (1\ 2)(3\ 4) \\
+2, 3 & (1\ 2)(3\ 4\ 5)
+\end{tabular}
+\end{center}
+\end{ex}
+
+\begin{ex}{Centralizer of a 3-cycle in $S_7$}
+Let $\sigma = (1\ 3\ 5)$ in $S_7$. The centralizer is $C_{S_7}(\sigma) = \{(1\ 3\ 5)^i \tau \mid i = 0, 1, 2 \text{ and } \tau \text{ fixes } 1, 3, 5\}$.
+Here, $\tau \in S_A$ where $A = \{2, 4, 6, 7\}$. There are $4! = 24$ choices for $\tau$.
+The order of the centralizer is $|C_{S_7}(\sigma)| = 3 \cdot 4! = 72$.
+\end{ex}
+
+\begin{ex}{Conjugacy Classes of $A_5$}
+The even permutation cycle type representatives in $A_5$ split or stay intact relative to $S_5$:
+\begin{itemize}
+    \item Class of $1$: size $1$.
+    \item Class of $(1\ 2\ 3)$: centralizer in $S_5$ has order $3 \cdot 2! = 6$, which is contained in $A_5$. Thus $|C_{A_5}((1\ 2\ 3))| = 3$. Class size in $A_5$ is $60/3 = 20$.
+    \item Class of $(1\ 2)(3\ 4)$: commutes with an odd permutation $(1\ 2)$, but $|C_{A_5}((1\ 2)(3\ 4))| = 4$. Class size in $A_5$ is $60/4 = 15$.
+    \item Class of $(1\ 2\ 3\ 4\ 5)$: centralizer in $S_5$ is $\langle (1\ 2\ 3\ 4\ 5) \rangle$ of order 5, which is inside $A_5$. The 24 total 5-cycles split into two conjugacy classes in $A_5$ of size $60/5 = 12$ each (represented by $(1\ 2\ 3\ 4\ 5)$ and $(1\ 3\ 5\ 2\ 4)$).
+\end{itemize}
+Sizes of conjugacy classes in $A_5$: $1, 15, 20, 12, 12$.
+\end{ex}
+
+\begin{ex}{Class Equation for a Non-Abelian Group $G$ of Order 15}
+From $Z(G) = 1$, the remaining elements must be partitioned into classes whose sizes divide $15$ and are greater than $1$. The allowable sizes are $3$ or $5$.
+Let $k_3$ be the number of classes of size $3$ and $k_5$ be the number of classes of size $5$:
+$$15 = 1 + 3k_3 + 5k_5 \implies 14 = 3k_3 + 5k_5$$
+The unique non-negative integer solution is $k_5 = 1$ and $k_3 = 3$.
+Thus, the unique possible class equation is:
+$$15 = 1 + 3 + 3 + 3 + 5$$
+\end{ex}
+
+\subsubsection{Inner Automorphisms and Automorphism Groups}
+
+\textbf{Example 1: Trivial Inner Automorphisms}
+A group $G$ is abelian iff $\operatorname{Inn}(G) = 1$. If $H \trianglelefteq G$ is abelian but not contained in $Z(G)$, restriction of an inner automorphism of $G$ to $H$ yields an automorphism of $H$ that is not an inner automorphism of $H$. An example is given by $G = A_4$, where $H \cong V_4$ is the Klein 4-group, and $g \in G$ is a 3-cycle.
+
+\textbf{Example 2: Inner Automorphism Groups of $Q_8, D_8, S_n$}
+\begin{itemize}
+    \item Since $Z(Q_8) = \langle -1 \rangle$, $\operatorname{Inn}(Q_8) \cong Q_8/Z(Q_8) \cong V_4$.
+    \item Since $Z(D_8) = \langle r^2 \rangle$, $\operatorname{Inn}(D_8) \cong D_8/Z(D_8) \cong V_4$.
+    \item Since $Z(S_n) = 1$ for all $n \ge 3$, $\operatorname{Inn}(S_n) \cong S_n$.
+\end{itemize}
+
+\textbf{Example 3: Automorphisms of Groups of Order $pq$}
+Let $|G| = pq$ where $p$ and $q$ are primes with $p \le q$ and $p \nmid q - 1$.
+If $Z(G) \neq 1$, then $G/Z(G)$ is cyclic, forcing $G$ to be abelian.
+If $Z(G) = 1$, suppose every nonidentity element has order $p$. The class equation is $pq = 1 + kq$, which is impossible because $q \mid pq$ and $q \mid kq$ but $q \nmid 1$. Thus there is an element $x$ of order $q$.
+Let $H = \langle x \rangle$, which has index $p$. Since $p$ is the smallest prime dividing $|G|$, $H \trianglelefteq G$. Because $Z(G) = 1$, $C_G(H) = H$. Thus $G/H = N_G(H)/C_G(H) \cong \text{Subgroup}(\operatorname{Aut}(H))$.
+However, $|\operatorname{Aut}(H)| = \varphi(q) = q - 1$. By Lagrange's Theorem, this implies $p \mid q - 1$, contradicting the assumption $p \nmid q - 1$. Thus, $G$ must be abelian.
+
+\textbf{Example 4: Automorphism Group of the Klein 4-group}
+For the Klein 4-group $V_4$, $\operatorname{Aut}(V_4) \cong GL_2(\mathbb{F}_2)$. Since $\operatorname{Aut}(V_4)$ permutes the 3 nonidentity elements of $V_4$ injectively, we get an isomorphism $\operatorname{Aut}(V_4) \cong S_3$, which has order 6.
+
+\textbf{Example 5: Structure of Groups of Order 45}
+Let $|G| = 45 = 3^2 \cdot 5$ and assume $G$ has a normal subgroup $P$ of order $3^2$.
+The quotient group $G/C_G(P)$ is isomorphic to a subgroup of $\operatorname{Aut}(P)$. If $P$ is cyclic, $|\operatorname{Aut}(P)| = 6$. If $P$ is elementary abelian, $|\operatorname{Aut}(P)| = 3(3-1)^2(3+1) = 48$.
+Since $|P| = 3^2$, $P$ is abelian, so $P \le C_G(P)$. Thus $|C_G(P)|$ is divisible by 9, which means $|G/C_G(P)|$ must be either 1 or 5.
+Since neither 6 nor 48 is divisible by 5, Lagrange's Theorem implies $|G/C_G(P)| = 1$. Therefore, $C_G(P) = G$, which means $P \le Z(G)$. Since $P \le Z(G)$, the quotient $G/Z(G)$ has order dividing $45/9 = 5$, hence $G/Z(G)$ is cyclic, and $G$ must be abelian.
+
+\subsubsection{Sylow Theorems and Applications}
+
+\begin{ex}{Trivial and Unique Sylow Subgroups}
+Let $G$ be a finite group and $p$ a prime.
+\begin{enumerate}
+    \item If $p \nmid |G|$, the Sylow $p$-subgroup is $\{1\}$. If $|G| = p^\alpha$, then $n_p = 1$ and $G$ is its own unique Sylow $p$-subgroup.
+    \item A finite abelian group has a unique Sylow $p$-subgroup for each prime $p$, consisting of all elements whose order is a power of $p$ ($p$-primary component).
+\end{enumerate}
+\end{ex}
+
+\begin{ex}{Sylow Subgroups of $S_3, A_4, S_4$}
+\begin{enumerate}
+    \item For $S_3$ ($|S_3| = 6 = 2 \cdot 3$): $n_2 = 3$ with $\operatorname{Syl}_2(S_3) = \{\langle (1\ 2) \rangle, \langle (2\ 3) \rangle, \langle (1\ 3) \rangle\}$. $n_3 = 1$ with $\operatorname{Syl}_3(S_3) = \{\langle (1\ 2\ 3) \rangle\} = A_3$, and $3 \equiv 1 \pmod 2$.
+    \item For $A_4$ ($|A_4| = 12 = 2^2 \cdot 3$): $n_2 = 1$ with $\operatorname{Syl}_2(A_4) = \{\{1, (1\ 2)(3\ 4), (1\ 3)(2\ 4), (1\ 4)(2\ 3)\}\} \cong V_4$. $n_3 = 4$ with subgroups generated by 3-cycles, and $4 \equiv 1 \pmod 3$.
+    \item For $S_4$ ($|S_4| = 24 = 2^3 \cdot 3$): $n_2 = 3$ and $n_3 = 4$. Every Sylow 2-subgroup of $S_4$ is isomorphic to $D_8$.
+\end{enumerate}
+\end{ex}
+
+\begin{ex}{Groups of Order $pq$ ($p < q$)}
+Let $|G| = pq$ with $p, q$ primes and $p < q$. Let $P \in \operatorname{Syl}_p(G)$ and $Q \in \operatorname{Syl}_q(G)$.
+\begin{itemize}
+    \item $n_q = 1 + kq \mid p \implies k = 0 \implies n_q = 1 \implies Q \trianglelefteq G$.
+    \item $n_p = 1 + kp \mid q \implies n_p = 1$ or $n_p = q$. If $p \nmid q - 1 \implies n_p = 1 \implies P \trianglelefteq G$.
+    \item If $n_p = n_q = 1 \implies G \cong \mathbb{Z}_{pq}$.
+    \item If $p \mid q - 1$, there exists a unique non-abelian group of order $pq$, where $n_q = 1$ and $n_p = q$.
+\end{itemize}
+\end{ex}
+
+\begin{ex}{Groups of Order 30}
+Let $|G| = 30 = 2 \cdot 3 \cdot 5$. We show $G$ has a normal subgroup isomorphic to $\mathbb{Z}_{15}$.
+\begin{itemize}
+    \item By Sylow's Theorem, $n_5 \in \{1, 6\}$ and $n_3 \in \{1, 10\}$.
+    \item If $n_5 = 6$ and $n_3 = 10 \implies$ number of elements of order $5$ is $6 \cdot (5 - 1) = 24$, and number of elements of order $3$ is $10 \cdot (3 - 1) = 20$.
+    \item Total elements $\ge 24 + 20 = 44 > 30$, a contradiction.
+    \item Thus $n_5 = 1$ or $n_3 = 1$. Let $P \in \operatorname{Syl}_5(G)$ and $Q \in \operatorname{Syl}_3(G)$. At least one is normal, so $PQ \le G$ with $|PQ| = 15$. Since $[G : PQ] = 2 \implies PQ \trianglelefteq G$, and $PQ \cong \mathbb{Z}_{15}$.
+\end{itemize}
+\end{ex}
+
+\begin{ex}{Groups of Order 12}
+Let $|G| = 12 = 2^2 \cdot 3$. We show $G$ has a normal Sylow 3-subgroup or $G \cong A_4$.
+\begin{itemize}
+    \item $n_3 \in \{1, 4\}$. If $n_3 = 4$, distinct Sylow 3-subgroups intersect at $\{1\}$, giving $4 \cdot (3 - 1) = 8$ elements of order 3.
+    \item Remaining elements available for the Sylow 2-subgroup is $12 - 8 = 4$. This accommodates exactly one Sylow 2-subgroup $V$ of order 4, so $n_2 = 1 \implies V \trianglelefteq G$.
+    \item Conjugation on the $4$ Sylow 3-subgroups gives a permutation representation $\varphi: G \to S_4$. Since $n_3 = 4$, $\operatorname{ker}\varphi = 1 \implies G \cong \varphi(G) \le S_4$. Since $\varphi(G)$ contains 8 elements of order 3, it intersects $A_4$ in a subgroup of order $\ge 8$, forcing $\varphi(G) = A_4 \implies G \cong A_4$.
+\end{itemize}
+\end{ex}
+
+\begin{ex}{Groups of Order $p^2q$}
+Let $|G| = p^2q$ with $p, q$ distinct primes. We show $G$ contains a normal Sylow subgroup.
+\begin{itemize}
+    \item Case $p > q$: $n_p = 1 + kp \mid q \implies k = 0 \implies n_p = 1 \implies P \trianglelefteq G$.
+    \item Case $p < q$: If $n_q = 1 \implies Q \trianglelefteq G$. If $n_q > 1$, then $n_q = p^2 \implies tq = p^2 - 1 = (p - 1)(p + 1)$. Since $q$ is prime, $q \mid p - 1$ (impossible since $p < q$) or $q \mid p + 1$. This forces $q = p + 1 \implies p = 2, q = 3 \implies |G| = 12$, reducing to the order 12 case where $n_3 = 4$ or $n_2 = 1$.
+\end{itemize}
+\end{ex}
+
+\subsection{Ex: Chapter 5}
+
+\subsubsection{Direct Products}
+
+\begin{ex}{Euclidean Space as a Direct Product}
+Let $G_i = \mathbb{R}$ under addition for $i = 1, 2, \dots, n$. The direct product $\mathbb{R} \times \mathbb{R} \times \dots \times \mathbb{R}$ ($n$ factors) forms the Euclidean space $\mathbb{R}^n$ with componentwise vector addition:
+$$(a_1, a_2, \dots, a_n) + (b_1, b_2, \dots, b_n) = (a_1 + b_1, a_2 + b_2, \dots, a_n + b_n)$$
+\end{ex}
+
+\begin{ex}{Direct Product of Distinct Matrix and Permutation Groups}
+Let $G_1 = \mathbb{Z}$, $G_2 = S_3$, and $G_3 = GL_2(\mathbb{R})$, using addition, composition, and matrix multiplication respectively. The operation on $G_1 \times G_2 \times G_3$ is given by:
+$$\left(n, \sigma, \begin{pmatrix} a & b \\ c & d \end{pmatrix}\right) \left(m, \tau, \begin{pmatrix} p & q \\ r & s \end{pmatrix}\right) = \left(n+m, \sigma \circ \tau, \begin{pmatrix} ap+br & aq+bs \\ cp+dr & cq+ds \end{pmatrix}\right)$$
+\end{ex}
+
+\begin{ex}{Coordinate Axes in $\mathbb{R} \times \mathbb{R}$}
+In $G = \mathbb{R} \times \mathbb{R}$, the subgroups matching the component definitions are the $x$ and $y$ axes. However, any line passing through the origin is also a subgroup isomorphic to $\mathbb{R}$. This demonstrates that these embedded component copies are not unique structural "axes" in the space, as any coordinate rotation yields a valid alternate pair of axes.
+\end{ex}
+
+\begin{ex}{Order of an Element in $\mathbb{Z}_n \times \mathbb{Z}_m$}
+In $\mathbb{Z}_n \times \mathbb{Z}_m$, elements can be represented as $x^ay^b$ using a generator $x$ for the first factor and $y$ for the second factor, which replaces the coordinate notation $(x^a, 1)$ and $(1, y^b)$. For instance, if $(x, y) \in \mathbb{Z}_2 \times \mathbb{Z}_3$, the element $xy$ has order $\operatorname{lcm}(2, 3) = 6$.
+\end{ex}
+
+\begin{ex}{Subgroups of the Klein 4-Group}
+When $p=2$, $E_4 = \mathbb{Z}_2 \times \mathbb{Z}_2$ represents the Klein 4-group. The nonidentity elements are partitioned into subsets of size $2-1=1$. The total number of subgroups of order $2$ is given by:
+$$\frac{2^2 - 1}{2 - 1} = 3 \text{ subgroups of order 2}$$
+\end{ex}
+
+\subsubsection{Classification of Finite Abelian Groups}
+
+\begin{ex}{Classification of Abelian Groups of Order 180}
+Let $n = 180 = 2^2 \cdot 3^2 \cdot 5$.
+The divisibility criterion requires $2 \cdot 3 \cdot 5 \mid n_1$. The options for $n_1$ along with their remaining components give the unique invariant factor lists:
+\begin{center}
+\begin{tabular}{l|l}
+Invariant Factors & Isomorphic Abelian Groups \\ \hline
+$2^2 \cdot 3^2 \cdot 5$ & $\mathbb{Z}_{180}$ \\
+$2 \cdot 3^2 \cdot 5, \ 2$ & $\mathbb{Z}_{90} \times \mathbb{Z}_2$ \\
+$2^2 \cdot 3 \cdot 5, \ 3$ & $\mathbb{Z}_{60} \times \mathbb{Z}_3$ \\
+$2 \cdot 3 \cdot 5, \ 2 \cdot 3$ & $\mathbb{Z}_{30} \times \mathbb{Z}_6$
+\end{tabular}
+\end{center}
+\end{ex}
+
+\begin{ex}{Abelian Groups of Prime Power Order $p^5$}
+The partitions of $5$ yield exactly 7 nonisomorphic structural types:
+\begin{center}
+\begin{tabular}{l|l}
+Partition of 5 & Abelian Groups \\ \hline
+$5$ & $\mathbb{Z}_{p^5}$ \\
+$4, 1$ & $\mathbb{Z}_{p^4} \times \mathbb{Z}_p$ \\
+$3, 2$ & $\mathbb{Z}_{p^3} \times \mathbb{Z}_{p^2}$ \\
+$3, 1, 1$ & $\mathbb{Z}_{p^3} \times \mathbb{Z}_p \times \mathbb{Z}_p$ \\
+$2, 2, 1$ & $\mathbb{Z}_{p^2} \times \mathbb{Z}_{p^2} \times \mathbb{Z}_p$ \\
+$2, 1, 1, 1$ & $\mathbb{Z}_{p^2} \times \mathbb{Z}_p \times \mathbb{Z}_p \times \mathbb{Z}_p$ \\
+$1, 1, 1, 1, 1$ & $\mathbb{Z}_p \times \mathbb{Z}_p \times \mathbb{Z}_p \times \mathbb{Z}_p \times \mathbb{Z}_p = E_{p^5}$
+\end{tabular}
+\end{center}
+\end{ex}
+
+\begin{ex}{Classification of Abelian Groups of Order 1800 via Partitions}
+Let $n = 1800 = 2^3 \cdot 3^2 \cdot 5^2$.
+The prime power component partitions are:
+\begin{itemize}
+    \item $2^3 \implies \text{Partitions: } \{3\}, \{2, 1\}, \{1, 1, 1\} \implies \mathbb{Z}_8, \ \mathbb{Z}_4 \times \mathbb{Z}_2, \ \mathbb{Z}_2 \times \mathbb{Z}_2 \times \mathbb{Z}_2$
+    \item $3^2 \implies \text{Partitions: } \{2\}, \{1, 1\} \implies \mathbb{Z}_9, \ \mathbb{Z}_3 \times \mathbb{Z}_3$
+    \item $5^2 \implies \text{Partitions: } \{2\}, \{1, 1\} \implies \mathbb{Z}_25, \ \mathbb{Z}_5 \times \mathbb{Z}_5$
+\end{itemize}
+Total combinations: $3 \times 2 \times 2 = 12$ nonisomorphic groups:
+\begin{tabular}{ll}
+$\mathbb{Z}_8 \times \mathbb{Z}_9 \times \mathbb{Z}_{25}$ & $\mathbb{Z}_4 \times \mathbb{Z}_2 \times \mathbb{Z}_3 \times \mathbb{Z}_3 \times \mathbb{Z}_{25}$ \\
+$\mathbb{Z}_8 \times \mathbb{Z}_9 \times \mathbb{Z}_5 \times \mathbb{Z}_5$ & $\mathbb{Z}_4 \times \mathbb{Z}_2 \times \mathbb{Z}_3 \times \mathbb{Z}_3 \times \mathbb{Z}_5 \times \mathbb{Z}_5$ \\
+$\mathbb{Z}_8 \times \mathbb{Z}_3 \times \mathbb{Z}_3 \times \mathbb{Z}_{25}$ & $\mathbb{Z}_2 \times \mathbb{Z}_2 \times \mathbb{Z}_2 \times \mathbb{Z}_9 \times \mathbb{Z}_{25}$ \\
+$\mathbb{Z}_8 \times \mathbb{Z}_3 \times \mathbb{Z}_3 \times \mathbb{Z}_5 \times \mathbb{Z}_5$ & $\mathbb{Z}_2 \times \mathbb{Z}_2 \times \mathbb{Z}_2 \times \mathbb{Z}_9 \times \mathbb{Z}_5 \times \mathbb{Z}_5$ \\
+$\mathbb{Z}_4 \times \mathbb{Z}_2 \times \mathbb{Z}_9 \times \mathbb{Z}_{25}$ & $\mathbb{Z}_2 \times \mathbb{Z}_2 \times \mathbb{Z}_2 \times \mathbb{Z}_3 \times \mathbb{Z}_3 \times \mathbb{Z}_{25}$ \\
+$\mathbb{Z}_4 \times \mathbb{Z}_2 \times \mathbb{Z}_9 \times \mathbb{Z}_5 \times \mathbb{Z}_5$ & $\mathbb{Z}_2 \times \mathbb{Z}_2 \times \mathbb{Z}_2 \times \mathbb{Z}_3 \times \mathbb{Z}_3 \times \mathbb{Z}_5 \times \mathbb{Z}_5$
+\end{tabular}
+\end{ex}
+
+\begin{ex}{Obtaining Elementary Divisors from Invariant Factors}
+Let $G \cong \mathbb{Z}_{30} \times \mathbb{Z}_{30} \times \mathbb{Z}_2$.
+Prime power factorization of components:
+\begin{itemize}
+    \item $30 = 2 \cdot 3 \cdot 5 \implies \mathbb{Z}_{30} \cong \mathbb{Z}_2 \times \mathbb{Z}_3 \times \mathbb{Z}_5$
+    \item $30 = 2 \cdot 3 \cdot 5 \implies \mathbb{Z}_{30} \cong \mathbb{Z}_2 \times \mathbb{Z}_3 \times \mathbb{Z}_5$
+    \item $2 \implies \mathbb{Z}_2$
+\end{itemize}
+Total direct product structure:
+$$G \cong (\mathbb{Z}_2 \times \mathbb{Z}_3 \times \mathbb{Z}_5) \times (\mathbb{Z}_2 \times \mathbb{Z}_3 \times \mathbb{Z}_5) \times \mathbb{Z}_2$$
+Elementary divisors are $2, 2, 2, 3, 3, 5, 5$, which groups as $\mathbb{Z}_8 \times \mathbb{Z}_9 \times \mathbb{Z}_{25}$.
+\end{ex}
+
+\begin{ex}{Obtaining Invariant Factors from Elementary Divisors}
+Let the elementary divisors of a group $G$ ($|G| = 2^3 \cdot 3^2 \cdot 5^2$) be given as $2, 3, 2, 25, 3, 2$.
+Grouping by prime base and sorting in nonincreasing order:
+\begin{center}
+\begin{tabular}{c|c|c}
+$p=2$ & $p=3$ & $p=5$ \\ \hline
+2 & 3 & 25 \\
+2 & 3 & 1 \\
+2 & 1 & 1
+\end{tabular}
+\end{center}
+Multiplying across rows calculates the invariant factors:
+\begin{itemize}
+    \item $n_1 = 2 \cdot 3 \cdot 25 = 150$
+    \item $n_2 = 2 \cdot 3 \cdot 1 = 6$
+    \item $n_3 = 2 \cdot 1 \cdot 1 = 2$
+\end{itemize}
+The invariant factor decomposition is $G \cong \mathbb{Z}_{150} \times \mathbb{Z}_6 \times \mathbb{Z}_2$.
+\end{ex}
+
+\begin{ex}{Non-Isomorphism Verification via Elementary Divisors}
+To determine if $\mathbb{Z}_6 \times \mathbb{Z}_{15} \cong \mathbb{Z}_{10} \times \mathbb{Z}_9$:
+\begin{itemize}
+    \item $\mathbb{Z}_6 \times \mathbb{Z}_{15} \to (2 \cdot 3) \times (3 \cdot 5) \implies \text{Elementary divisors: } 2, 3, 3, 5$
+    \item $\mathbb{Z}_{10} \times \mathbb{Z}_9 \to (2 \cdot 5) \times 9 \implies \text{Elementary divisors: } 2, 5, 9$
+\end{itemize}
+Since the lists of elementary divisors differ, the groups are not isomorphic.
+\end{ex}
+
+\subsection{Ex: Chapter 7}
+
+\subsubsection{Rings and Fields}
+
+\begin{ex}{Trivial Rings}
+Let $R$ be any commutative group under $+$. Defining $a \times b = 0$ for all $a, b \in R$ yields a commutative ring. If $R = \{0\}$, it is the zero ring. Except for the zero ring, trivial rings do not contain an identity ($1 \neq 0$ is assumed).
+\end{ex}
+
+\begin{ex}{Ring of Integers}
+The ring $\mathbb{Z}$ under standard addition and multiplication is a commutative ring with identity $1$. It has no zero divisors, so it is an integral domain. Its only units are $\mathbb{Z}^\times = \{\pm 1\}$. It is not a field since nonzero elements like $2$ lack multiplicative inverses.
+\end{ex}
+
+\begin{ex}{Standard Number Fields}
+The rational numbers $\mathbb{Q}$, the real numbers $\mathbb{R}$, and the complex numbers $\mathbb{C}$ are commutative rings with identity where every nonzero element has an inverse. Hence, they are fields.
+\end{ex}
+
+\begin{ex}{Modular Arithmetic Rings}
+The quotient group $\mathbb{Z}/n\mathbb{Z}$ is a commutative ring with identity $\bar{1}$ under residue class operations.
+\begin{itemize}
+    \item In $\mathbb{Z}/6\mathbb{Z}$, the elements $\bar{2}$ and $\bar{3}$ are nonzero, but $\bar{2} \cdot \bar{3} = \bar{0}$, so they are zero divisors.
+    \item Elements $\bar{u}$ are units $\iff \gcd(u, n) = 1$. If $a$ is not relatively prime to $n$, $\bar{a}$ is a zero divisor.
+    \item Every nonzero element of $\mathbb{Z}/n\mathbb{Z}$ is either a unit or a zero divisor. $\mathbb{Z}/n\mathbb{Z}$ is a field $\iff n$ is a prime $p$.
+\end{itemize}
+\end{ex}
+
+\begin{ex}{Hamilton Quaternions}
+The real Hamilton Quaternions $\mathbb{H}$ is the set $\{a + bi + cj + dk \mid a, b, c, d \in \mathbb{R}\}$ with componentwise addition and multiplication defined by expanding via the distributive laws and the relations:
+$$i^2 = j^2 = k^2 = -1, \quad ij = -ji = k, \quad jk = -kj = i, \quad ki = -ik = j$$
+$\mathbb{H}$ is a noncommutative ring with identity $1 = 1 + 0i + 0j + 0k$. Every nonzero element has a multiplicative inverse:
+$$(a + bi + cj + dk)^{-1} = \frac{a - bi - cj - dk}{a^2 + b^2 + c^2 + d^2}$$
+Thus $\mathbb{H}$ is a division ring. Replacing $\mathbb{R}$ with $\mathbb{Q}$ gives the rational Hamilton Quaternions, which is also a division ring.
+\end{ex}
+
+\begin{ex}{Rings of Functions}
+Let $X$ be a nonempty set and $A$ a ring. The collection $R$ of all functions $f: X \to A$ is a ring under pointwise addition and multiplication: $(f+g)(x) = f(x)+g(x)$ and $(fg)(x) = f(x)g(x)$.
+\begin{itemize}
+    \item $R$ is commutative $\iff A$ is commutative. $R$ has a $1 \iff A$ has a $1$.
+    \item If $X = [0,1]$ and $A = \mathbb{R}$, the set of all continuous functions is a commutative ring with identity. It contains zero divisors: e.g., $f(x) = 0$ on $[0, \frac{1}{2}]$ and $x - \frac{1}{2}$ on $[\frac{1}{2}, 1]$, multiplied by $g(x) = f(1-x)$, gives $f(x)g(x) = 0$.
+\end{itemize}
+\end{ex}
+
+\begin{ex}{Rings Without Identity}
+The ring $2\mathbb{Z}$ of even integers under standard addition and multiplication is a commutative ring that lacks a multiplicative identity.
+\end{ex}
+
+\begin{ex}{Quadratic Field and Subrings}
+For a squarefree integer $D$, $\mathbb{Q}(\sqrt{D}) = \{a + b\sqrt{D} \mid a, b \in \mathbb{Q}\}$ is a field (quadratic field).
+The subset $\mathbb{Z}[\sqrt{D}] = \{a + b\sqrt{D} \mid a, b \in \mathbb{Z}\}$ forms a subring.
+If $D \equiv 1 \pmod 4$, the larger subset $\mathbb{Z}\left[\frac{1 + \sqrt{D}}{2}\right] = \left\{a + b\frac{1 + \sqrt{D}}{2} \ \middle|\ a, b \in \mathbb{Z}\right\}$ is also a subring.
+The general ring of integers $\mathcal{O} = \mathbb{Z}[\omega]$, where:
+$$\omega = \begin{cases} \sqrt{D} & \text{if } D \equiv 2, 3 \pmod 4 \\ \frac{1 + \sqrt{D}}{2} & \text{if } D \equiv 1 \pmod 4 \end{cases}$$
+When $D = -1$, $\mathbb{Z}[i]$ is the ring of Gaussian integers, where $N(a+bi) = a^2 + b^2$, and the units are $\mathbb{Z}[i]^\times = \{\pm 1, \pm i\}$.
+\end{ex}
+
+\begin{ex}{Subring Examples}
+\begin{itemize}
+    \item $\mathbb{Z}$ is a subring of $\mathbb{Q}$, and $\mathbb{Q}$ is a subring of $\mathbb{R}$.
+    \item $2\mathbb{Z}$ is a subring of $\mathbb{Z}$, as is $n\mathbb{Z}$ for any integer $n$.
+    \item The ring $\mathbb{Z}/n\mathbb{Z}$ for $n \ge 2$ is not a subring of $\mathbb{Z}$.
+    \item The ring of all differentiable functions from $\mathbb{R}$ to $\mathbb{R}$ is a subring of the ring of all continuous functions, which is a subring of the ring of all functions.
+    \item The integral Quaternions $\mathbb{Z} + \mathbb{Z}i + \mathbb{Z}j + \mathbb{Z}k$ form a subring of $\mathbb{H}$.
+\end{itemize}
+\end{ex}
+
+\subsubsection{Polynomial rings, matrix rings and group rings}
+
+\begin{ex}{Degree Drop via Zero Divisors}
+Let $R = \mathbb{Z}/4\mathbb{Z}$, which is not an integral domain since $\bar{2} \cdot \bar{2} = \bar{0}$. Let $p(x) = \bar{2}x + \bar{1}$ and $q(x) = \bar{2}x + \bar{3}$. Both have degree 1, but:
+$$p(x)q(x) = (\bar{2}\cdot\bar{2})x^2 + (\bar{2}\cdot\bar{3} + \bar{1}\cdot\bar{2})x + \bar{1}\cdot\bar{3} = \bar{0}x^2 + (\bar{6}+\bar{2})x + \bar{3} = \bar{0}x + \bar{3} = \bar{3}$$
+Here, $\operatorname{deg}(p(x)q(x)) = 0 < 1 + 1 = 2$.
+\end{ex}
+
+\begin{ex}{Units in a Polynomial Ring}
+\begin{itemize}
+    \item In $\mathbb{Z}[x]$, since $\mathbb{Z}$ is an integral domain, $\operatorname{Units}(\mathbb{Z}[x]) = \operatorname{Units}(\mathbb{Z}) = \{\pm 1\}$.
+    \item In $(\mathbb{Z}/4\mathbb{Z})[x]$, the polynomial $p(x) = \bar{2}x + \bar{1}$ is a unit because $(\bar{2}x + \bar{1})^2 = \bar{4}x^2 + \bar{4}x + \bar{1} = \bar{1}$. This highlights that the domain condition is necessary for $\operatorname{Units}(R[x]) = \operatorname{Units}(R)$.
+\end{itemize}
+\end{ex}
+
+\begin{ex}{Ideal Generators in $\mathbb{Z}[x]$ vs $F[x]$}
+\begin{itemize}
+    \item Let $I = \langle 2, x \rangle = \{2p(x) + xq(x) \mid p(x), q(x) \in \mathbb{Z}[x]\} \trianglelefteq \mathbb{Z}[x]$. This ideal consists of all polynomials with an even constant term. It cannot be generated by a single polynomial, meaning $\mathbb{Z}[x]$ is not a PID ($\mathbb{Z}$ is an integral domain but not a field).
+    \item Let $I = \langle 2, x \rangle \trianglelefteq \mathbb{Q}[x]$. Because $2$ is a unit in the field $\mathbb{Q}$, we have $1 = \frac{1}{2} \cdot 2 \in I$, forcing $I = \mathbb{Q}[x] = \langle 1 \rangle$. Thus, it is principal.
+\end{itemize}
+\end{ex}
+
+\subsubsection{Ring Homomorphisms and Quotient Rings}
+
+\begin{ex}{Trivial Ring Homomorphisms}
+For any rings $R$ and $S$, the zero map $\phi: R \to S$ defined by $\phi(r) = 0_S$ is a homomorphism. However, if $R$ and $S$ have identity, $\phi(1_R) = 0_S$, so it is only a modern unit-preserving ring homomorphism if $S = \{0\}$.
+\end{ex}
+
+\begin{ex}{Inclusion and Evaluation Maps}
+\begin{itemize}
+    \item The natural embedding $\iota: \mathbb{Z} \hookrightarrow \mathbb{Q}$ defined by $\iota(n) = n$ is a ring homomorphism.
+    \item For a commutative ring $R$, the evaluation map $\phi_c: R[x] \to R$ defined by $\phi_c(p(x)) = p(c)$ for a fixed $c \in R$ is a ring homomorphism.
+\end{itemize}
+\end{ex}
+
+\begin{ex}{Ideal Generation in $\mathbb{Z}$}
+The ideals of $\mathbb{Z}$ are exactly the subsets $n\mathbb{Z} = \{nk \mid k \in \mathbb{Z}\}$ for $n \in \mathbb{Z}_{\ge 0}$.
+\begin{itemize}
+    \item The quotient ring $\mathbb{Z}/n\mathbb{Z}$ is the ring of residue classes modulo $n$.
+    \item The ideal $p\mathbb{Z}$ is prime $\iff p$ is a prime number, since $ab \in p\mathbb{Z} \implies p \mid ab \implies p \mid a \lor p \mid b$.
+    \item Since $\mathbb{Z}/p\mathbb{Z} = \mathbb{F}_p$ is a finite field, $p\mathbb{Z}$ is also a maximal ideal.
+\end{itemize}
+\end{ex}
+
+\begin{ex}{Non-Commutative Matrix Ideals}
+Let $R = M_2(\mathbb{R})$, the ring of $2 \times 2$ matrices over $\mathbb{R}$.
+\begin{itemize}
+    \item The subset $L = \left\{\begin{pmatrix} a & 0 \\ c & 0 \end{pmatrix} \ \middle|\ a, c \in \mathbb{R}\right\}$ is a left ideal because left-multiplying any matrix preserves the zero second column. It is not a right ideal.
+    \item The only two-sided ideals of $M_2(\mathbb{R})$ are the trivial ones: $\{0\}$ and $M_2(\mathbb{R})$, making it a simple ring.
+\end{itemize}
+\end{ex}
+
+\begin{ex}{Prime Ideals that are not Maximal}
+Consider the polynomial ring $R = \mathbb{Z}[x]$.
+\begin{itemize}
+    \item The principal ideal $P = \langle x \rangle$ is a prime ideal because $\mathbb{Z}[x]/\langle x \rangle \cong \mathbb{Z}$, which is an integral domain. It is not maximal because $\mathbb{Z}$ is not a field.
+    \item The ideal $M = \langle 2, x \rangle$ is maximal because $\mathbb{Z}[x]/\langle 2, x \rangle \cong \mathbb{Z}/2\mathbb{Z}$, which is a field. We see $P \subsetneq M \subsetneq R$.
+\end{itemize}
+\end{ex}
+
+\subsubsection{thererties of Ideals}
+
+\begin{ex}{Examples Repository}
+\begin{itemize}
+    \item Trivial Principal Ideals: The trivial ideal $0$ and the ideal $R$ are both principal: $0 = (0)$ and $R = (1)$.
+    \item Arithmetic in $\mathbb{Z}$: In $\mathbb{Z}$ we have $n\mathbb{Z} = \mathbb{Z}n = (n) = (-n)$ for all integers $n$. Every ideal of $\mathbb{Z}$ is principal. For positive integers $n$ and $m$, $n\mathbb{Z} \subseteq m\mathbb{Z}$ iff $m$ divides $n$ in $\mathbb{Z}$. The ideal generated by two nonzero integers $n$ and $m$ is the principal ideal generated by their greatest common divisor, $d$: $(n, m) = (d)$. In particular, $n$ and $m$ are relatively prime iff $(n, m) = (1)$.
+    \item Non-Principal Ideal in $\mathbb{Z}[x]$: The ideal $(2, x) = \{2p(x) + xq(x) \mid p(x), q(x) \in \mathbb{Z}[x]\}$ consisting of polynomials with an even constant term is not a principal ideal. However, the ideal generated by $2$ and $x$ in $\mathbb{Q}[x]$ is the entire ring $(1)$ since it contains $\frac{1}{2}\cdot 2 = 1$.
+    \item Principal vs Non-Principal Function Ideals: Let $R$ be the ring of all functions from $[0,1]$ into $\mathbb{R}$ and let $M = \{f \mid f(\frac{1}{2}) = 0\}$. Let $g(x)$ be the function which is zero at $x = \frac{1}{2}$ and $1$ at all other points. Then $f = fg$ for all $f \in M$, so $M$ is a principal ideal with generator $g$. On the other hand, if $R$ is the ring of all continuous functions from $[0,1]$ into $\mathbb{R}$, then $\{f \mid f(\frac{1}{2}) = 0\}$ is not principal nor is it even finitely generated.
+    \item Augmentation Ideals: If $G$ is a finite group and $R$ is a commutative ring with $1$, then the augmentation ideal is generated by the set $\{g - 1 \mid g \in G\}$. For example, if $G$ is a cyclic group with generator $\sigma$, then the augmentation ideal is a principal ideal with generator $\sigma - 1$.
+    \item Maximality and Primality in $\mathbb{Z}$: The ideal $n\mathbb{Z}$ of $\mathbb{Z}$ is a maximal ideal iff $\mathbb{Z}/n\mathbb{Z}$ is a field, which holds iff $n$ is a prime number. The prime ideals of $\mathbb{Z}$ are just the ideals $p\mathbb{Z}$ generated by prime numbers $p$ together with the ideal $0$. The zero ideal in $\mathbb{Z}$ is prime but not maximal.
+    \item Maximality in Polynomial Rings: The ideal $(2, x)$ is a maximal ideal in $\mathbb{Z}[x]$ because its quotient ring is the field $\mathbb{Z}/2\mathbb{Z}$. The ideal $(x)$ in $\mathbb{Z}[x]$ is not a maximal ideal because $(x) \subset (2, x) \subset \mathbb{Z}[x]$, yielding $\mathbb{Z}[x]/(x) \cong \mathbb{Z}$, which is not a field. However, $(x)$ is a prime ideal in $\mathbb{Z}[x]$ since $\mathbb{Z}$ is an integral domain. The ideal $0$ is also a prime ideal in $\mathbb{Z}[x]$, but not a maximal ideal.
+    \item Maximality in Function Rings: Let $R$ be the ring of all functions from $[0,1]$ to $\mathbb{R}$ and for each $a \in [0,1]$ let $M_a$ be the kernel of evaluation at $a$. Since $R/M_a \cong \mathbb{R}$, $M_a$ is a maximal ideal. Similarly, the kernel of evaluation at any fixed point is a maximal ideal in the ring of continuous real valued functions on $[0, 1]$.
+    \item Maximality via Group Rings: If $F$ is a field and $G$ is a finite group, then the augmentation ideal $I$ is a maximal ideal of the group ring $FG$ because $FG/I \cong F$, which is a field.
+\end{itemize}
+\end{ex}
+
+\subsubsection{Rings of Fractions}
+
+\begin{ex}{Examples Repository}
+\begin{itemize}
+    \item Fields: If $R$ is a field $\implies D^{-1}R \cong R$ where $D = R \setminus \{0\}$.
+    \item Domains: For $R = \mathbb{Z} \implies Q = \mathbb{Q}$. For the quadratic ring $\mathcal{O} \implies Q = \mathbb{Q}(\sqrt{D})$.
+    \item Rings without Identity: For $R = 2\mathbb{Z} \implies Q = \mathbb{Q}$, showing $1_Q = \frac{2}{2}$ emerges inside the fractions.
+    \item Polynomials: For $R[x]$ (integral domain) $\implies Q = R(x) = \{\frac{p(x)}{q(x)} \mid p(x), q(x) \in R[x], q(x) \neq 0\}$. Since $\frac{p(x)}{q(x)} = \frac{Np(x)}{Nq(x)}$ for $N \in \mathbb{Z}$, the field of fractions of $\mathbb{Z}[x]$ is isomorphic to the field of fractions of $\mathbb{Q}[x]$.
+    \item Localization: Let $d \in R \setminus (\mathcal{Z}(R) \cup \{0\})$ and $D = \{1, d, d^2, d^3, \dots\} \implies R[1/d] = D^{-1}R$.
+\end{itemize}
+\end{ex}
+
+\subsubsection{The Chinese Reminder Therom}
+
+\begin{ex}{Examples Repository}
+\begin{itemize}
+    \item Product of Ideals Construction: Let $A = (a)$ and $B = (b)$ be principal ideals in a commutative ring $R$. The product ideal is $AB = (ab)$. More generally, for $A_i = (a_i)$, the finite product of these ideals is $A_1 A_2 \cdots A_k = (a_1 a_2 \cdots a_k)$.
+    \item Component-Wise Evaluation: Let $R = \mathbb{Z}$, $A = 3\mathbb{Z}$, $B = 5\mathbb{Z}$. Since $3\mathbb{Z} + 5\mathbb{Z} = \mathbb{Z}$, they are comaximal. For an element $r = 7 \in \mathbb{Z}$:
+    $$\phi(7) = (7 \bmod 3, \, 7 \bmod 5) = (1, \, 2) \in \mathbb{Z}/3\mathbb{Z} \times \mathbb{Z}/5\mathbb{Z}$$
+    This coordinate pair acts as the unique signature for $7 \pmod{15}$.
+\end{itemize}
+\end{ex}
+
+\subsection{Ex: Chapter 8}
+
+\subsubsection{Algebraic Structures: Euclidean Domains}
+
+\begin{ex}{Fields as Trivial Euclidean Domains}
+Fields are trivial examples of Euclidean Domains under the norm $N(a) = 0$ for all $a \in F$. For any $a, b \in F$ with $b \neq 0$, we have $a = qb + 0$ where $q = ab^{-1}$.
+\end{ex}
+
+\begin{ex}{The Ring of Integers}
+The integers $\mathbb{Z}$ form a Euclidean Domain under the norm $N(a) = |a|$, representing the classic absolute value. Long division partitions the real line into half-open intervals $[nb, (n+1)b)$, guaranteeing a remainder satisfying $0 \le r < |b|$. For instance, $a = 5$ and $b = 2$ yields:
+\[ 5 = 2 \cdot 2 + 1 \quad \text{or} \quad 5 = 3 \cdot 2 - 1 \]
+showing remainders are not unique unless restricted to non-negative values.
+\end{ex}
+
+\begin{ex}{Polynomial Rings over a Field}
+If $F$ is a field, the polynomial ring $F[x]$ is a Euclidean Domain under the norm $N(p(x)) = \deg(p(x))$. The division algorithm therresponds directly to polynomial long division, where $a(x) = q(x)b(x) + r(x)$ with $\deg(r(x)) < \deg(b(x))$ or $r(x)=0$. The coefficients must originate from a field to ensure arbitrary nonzero leading coefficients can be inverted during division steps.
+\end{ex}
+
+\begin{ex}{Gaussian Integers}
+The Gaussian integers $\mathbb{Z}[i] = \{a + bi \mid a, b \in \mathbb{Z}\}$ form a Euclidean Domain under the norm $N(a + bi) = a^2 + b^2$. Given $\alpha, \beta \in \mathbb{Z}[i]$ with $\beta \neq 0$, the quotient $\frac{\alpha}{\beta} = r + si$ is calculated in $\mathbb{Q}(i)$. Choosing integers $p, q$ closest to the rational numbers $r, s$ yields $|r - p| \le \frac{1}{2}$ and $|s - q| \le \frac{1}{2}$. Setting $\gamma = \beta((r-p) + (s-q)i)$, we obtain:
+\[ \alpha = (p + qi)\beta + \gamma \quad \text{with } N(\gamma) \le \frac{1}{2}N(\beta) \]
+\end{ex}
+
+\begin{ex}{Discrete Valuation Rings}
+A discrete valuation ring is an integral domain $R$ equipped with a surjective valuation map $\nu : K^{\times} \rightarrow \mathbb{Z}$ satisfying $\nu(ab) = \nu(a) + \nu(b)$ and $\nu(x+y) \ge \min\{\nu(x), \nu(y)\}$. Setting $N(0) = 0$ and $N(x) = \nu(x)$ for nonzero elements renders $R$ a Euclidean Domain. An instance is the ring of rational numbers whose denominators are relatively prime to a fixed prime $p \in \mathbb{Z}$.
+\end{ex}
+
+\begin{ex}{Non-Principal and Non-Euclidean Rings}
+\begin{itemize}
+    \item The polynomial ring $\mathbb{Z}[x]$ is not a Euclidean Domain because the ideal $(2, x)$ is not principal, violating the requirement that all Euclidean Domain ideals must be principal.
+    \item The quadratic integer ring $\mathbb{Z}[\sqrt{-5}]$ contains the ideal $I = (3, 2 + \sqrt{-5})$. Taking norms reveals this ideal cannot be generated by a single element, proving it is not principal, hence $\mathbb{Z}[\sqrt{-5}]$ is not a Euclidean Domain.
+    \item The quadratic ring $R = \mathbb{Z}[(1 + \sqrt{-19})/2]$ is a Principal Ideal Domain but contains no universal side divisors because its only units are $\tilde{R} = \{0, \pm 1\}$ and no non-unit element can cleanly divide all elements up to these units. Thus, it is not a Euclidean Domain.
+\end{itemize}
+\end{ex}
+
+\begin{ex}{The Euclidean Algorithm Calculation}
+Let $a = 2210$ and $b = 1131$ in $\mathbb{Z}$. Successive divisions show:
+\begin{align*}
+2210 &= 1 \cdot 1131 + 1079 \\
+1131 &= 1 \cdot 1079 + 52 \\
+1079 &= 20 \cdot 52 + 39 \\
+52 &= 1 \cdot 39 + 13 \\
+39 &= 3 \cdot 13
+\end{align*}
+The last nonzero remainder is $13$, so $\text{g.c.d.}(2210, 1131) = 13$. Reversing the steps expresses $13$ as an $R$-linear combination:
+\[ 13 = (-22) \cdot 2210 + 43 \cdot 1131 \]
+\end{ex}
+
+\subsubsection{Algebraic Structures: Principal Ideal Domains}
+
+\begin{ex}{The Integers and Polynomial Rings}
+The ring of integers $\mathbb{Z}$ forms a classic Principal Ideal Domain. Conversely, the polynomial ring $\mathbb{Z}[x]$ contains the ideal $(2, x)$, which requires at least two independent generators and is not principal, meaning $\mathbb{Z}[x]$ is not a P.I.D.
+\end{ex}
+
+\begin{ex}{Non-Principal Quadratic Rings and Ideal Products}
+The quadratic integer ring $\mathbb{Z}[\sqrt{-5}]$ is not a P.I.D. because the ideal $I = (3, 1 + \sqrt{-5})$ cannot be written with a single generator. However, it is possible for the product $IJ$ of two nonprincipal ideals to be principal; for example, if $I = (3, 1 + \sqrt{-5})$ and $J = (3, 1 - \sqrt{-5})$, their product simplifies to a principal ideal:
+\[ IJ = (3, 1 + \sqrt{-5})(3, 1 - \sqrt{-5}) = (3) \]
+\end{ex}
+
+\begin{ex}{A Non-Euclidean P.I.D.}
+It is not true that every Principal Ideal Domain is a Euclidean Domain. The quadratic integer ring $R = \mathbb{Z}[(1 + \sqrt{-19})/2]$ is a Principal Ideal Domain, yet it fails to be a Euclidean Domain because it admits no valid division algorithm under any choice of norm.
+\end{ex}
+
+\begin{ex}{Non-Principal Polynomial Rings Over Fields}
+If $F$ is a field, the polynomial ring $F[x]$ is a Euclidean Domain and hence a P.I.D. However, the multi-variable polynomial ring $F[x,y]$ is not principal. Intuitively, if $I$ is an ideal in $R$, then the ideal $(I, x)$ in $R[x]$ requires one more generator than $I$ does, illustrating why polynomial extensions over non-fields fail to be principal.
+\end{ex}
+
+\begin{ex}{Dedekind-Hasse Norm Verification for $\mathbb{Z}[(1 + \sqrt{-19})/2]$}
+Let $R = \mathbb{Z}[(1 + \sqrt{-19})/2]$. The positive field norm is defined as:
+\[ N\left(a + b\frac{1 + \sqrt{-19}}{2}\right) = a^2 + ab + 5b^2 \]
+To show $R$ is a P.I.D. but not Euclidean, let $\alpha, \beta \in R \setminus \{0\}$ such that $\alpha/\beta \notin R$. We must prove there exist $s, t \in R$ satisfying $0 < N(\frac{\alpha}{\beta}s - t) < 1$. 
+
+We write $\frac{\alpha}{\beta} = \frac{a + b\sqrt{-19}}{c} \in \mathbb{Q}[\sqrt{-19}]$ where $\gcd(a,b,c) = 1$ and $c > 1$. Since $\gcd(a,b,c)=1$, $\exists x,y,z \in \mathbb{Z}$ such that $ax + by + cz = 1$. Using long division in $\mathbb{Z}$, write $ay - 19bx = cq + r$ with $|r| \le c/2$. Setting $s = y + x\sqrt{-19}$ and $t = q - z\sqrt{-19}$, algebraic evaluation yields:
+\[ 0 < N\left(\frac{\alpha}{\beta}s - t\right) = \frac{(ay - 19bx - cq)^2 + 19(ax + by + cz)^2}{c^2} \le \frac{1}{4} + \frac{19}{c^2} \]
+This bounds the norm strictly below $1$ provided $c \ge 5$. For the remaining small denominator cases:
+\begin{itemize}
+    \item If $c = 2$, one of $a, b$ is even and the other is odd, yielding solutions $s = 1$ and $t = \frac{(a - 1) + b\sqrt{-19}}{2}$.
+    \item If $c = 3$, $a^2 + 19b^2$ is not divisible by $3$, leading to parameters $a^2 + 19b^2 = 3q + r$ with $r = 1$ or $2$, resolved by $s = a - b\sqrt{-19}$ and $t = q$.
+    \item If $c = 4$, structural parity analysis under modular arithmetic variants for $a^2 + 19b^2 \pmod 8$ explicitly constructs compliant $s, t \in R$ choices across all odd/even sub-cases, completing the Dedekind-Hasse requirement for all elements.
+\end{itemize}
+\end{ex}
+
+\subsubsection{Algebraic Structures: Unique Factorization Domains}
+
+\begin{ex}{Irreducible but Not Prime in a Non-U.F.D.}
+In the quadratic ring $R = \mathbb{Z}[\sqrt{-5}]$, the element $3$ is irreducible because its field norm $N(3)=9$ cannot be factored into integer norms of non-units (which would require norm 3, but $a^2 + 5b^2 = 3$ has no integer solutions). However, $3$ is not prime because:
+\[ 3 \mid 9 = (2 + \sqrt{-5})(2 - \sqrt{-5}) \]
+yet $3 \nmid (2 + \sqrt{-5})$ and $3 \nmid (2 - \sqrt{-5})$ in $R$. Thus, $\mathbb{Z}[\sqrt{-5}]$ is not a U.F.D.
+\end{ex}
+
+\begin{ex}{Failure of Unique Factorization}
+In the same quadratic ring $R = \mathbb{Z}[\sqrt{-5}]$, the element $6$ exhibits two completely distinct factorizations into irreducible elements:
+\[ 6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5}) \]
+The components $2, 3, 1 + \sqrt{-5},$ and $1 - \sqrt{-5}$ are all checked to be irreducible, and none are associates of each other, explicitly violating the uniqueness condition of a U.F.D.
+\end{ex}
+
+\begin{ex}{Classic and Polynomial U.F.Ds}
+\begin{itemize}
+    \item The ring of integers $\mathbb{Z}$ is a P.I.D., hence it is a U.F.D. Its unique factorizations correspond directly to the Fundamental Theorem of Arithmetic.
+    \item Polynomial rings over fields $F[x]$ are P.I.Ds, and thus are U.F.Ds.
+    \item The polynomial ring $\mathbb{Z}[x]$ is not a P.I.D., yet it remains a valid U.F.D. unique factorization domain. Similarly, multi-variable polynomial rings over a field $F[x, y]$ are U.F.Ds but not P.I.Ds.
+\end{itemize}
+\end{ex}
+
+\subsection{Ex: Chapter 9}
+
+\subsubsection{Algebraic Structures: Unique Factorization Domains}
+
+\begin{ex}{Irreducible but Not Prime in a Non-U.F.D.}
+In the quadratic ring $R = \mathbb{Z}[\sqrt{-5}]$, the element $3$ is irreducible because its field norm $N(3)=9$ cannot be factored into integer norms of non-units (which would require norm 3, but $a^2 + 5b^2 = 3$ has no integer solutions). However, $3$ is not prime because:
+\[ 3 \mid 9 = (2 + \sqrt{-5})(2 - \sqrt{-5}) \]
+yet $3 \nmid (2 + \sqrt{-5})$ and $3 \nmid (2 - \sqrt{-5})$ in $R$. Thus, $\mathbb{Z}[\sqrt{-5}]$ is not a U.F.D.
+\end{ex}
+
+\begin{ex}{Failure of Unique Factorization}
+In the same quadratic ring $R = \mathbb{Z}[\sqrt{-5}]$, the element $6$ exhibits two completely distinct factorizations into irreducible elements:
+\[ 6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5}) \]
+The components $2, 3, 1 + \sqrt{-5},$ and $1 - \sqrt{-5}$ are all checked to be irreducible, and none are associates of each other, explicitly violating the uniqueness condition of a U.F.D.
+\end{ex}
+
+\begin{ex}{Classic and Polynomial U.F.Ds}
+\begin{itemize}
+    \item The ring of integers $\mathbb{Z}$ is a P.I.D., hence it is a U.F.D. Its unique factorizations correspond directly to the Fundamental Theorem of Arithmetic.
+    \item Polynomial rings over fields $F[x]$ are P.I.Ds, and thus are U.F.Ds.
+    \item The polynomial ring $\mathbb{Z}[x]$ is not a P.I.D., yet it remains a valid U.F.D. unique factorization domain. Similarly, multi-variable polynomial rings over a field $F[x, y]$ are U.F.Ds but not P.I.Ds.
+\end{itemize}
+\end{ex}
+
+\section{Algebraic Structures: Polynomial Irreducibility Criteria}
+
+\begin{ex}{Low Degree Reducibility Failures}
+\begin{itemize}
+    \item The polynomial $p(x) = x^2 - 2$ has no roots in $\mathbb{Q}$, meaning it is irreducible over $\mathbb{Q}$. However, in $\mathbb{R}$, it has roots $\pm\sqrt{2}$ and factors as $(x-\sqrt{2})(x+\sqrt{2})$.
+    \item The polynomial $q(x) = x^4 + 2x^2 + 1 = (x^2 + 1)^2 \in \mathbb{Q}[x]$ has no roots in $\mathbb{Q}$, yet it is clearly reducible. This demonstrates that the root test fails for degrees $n \ge 4$.
+\end{itemize}
+\end{ex}
+
+\begin{ex}{Irreducibility via Reduction Modulo 3}
+Consider the polynomial $p(x) = x^3 - x^2 + 1 \in \mathbb{Z}[x]$. Reducing its coefficients modulo $3$ gives $\bar{p}(x) = x^3 - x^2 + 1 \in \mathbb{F}_3[x]$. Testing the elements of $\mathbb{F}_3$:
+\[ \bar{p}(0) = 1, \quad \bar{p}(1) = 1, \quad \bar{p}(2) = 8 - 4 + 1 = 5 \equiv 2 \pmod 3 \]
+Since $\bar{p}(x)$ has degree $3$ and no roots in $\mathbb{F}_3$, it is irreducible in $\mathbb{F}_3[x]$. By the reduction criterion, $p(x)$ is irreducible over $\mathbb{Q}$ and $\mathbb{Z}$.
+\end{ex}
+
+\begin{ex}{Applying Eisenstein's Criterion to the Integers}
+Consider the polynomial $p(x) = 3x^5 - 15x^3 + 10x - 5 \in \mathbb{Z}[x]$. Choosing the prime $p = 5$, we evaluate the coefficients:
+\begin{enumerate}
+    \item $5 \nmid 3$ (the leading coefficient),
+    \item $5 \mid -15$, $5 \mid 10$, and $5 \mid -5$,
+    \item $5^2 = 25 \nmid -5$ (the constant term).
+\end{enumerate}
+Since all three conditions are satisfied, Eisenstein's Criterion guarantees that $p(x)$ is irreducible over $\mathbb{Q}$ and $\mathbb{Z}$.
+\end{ex}
+
+\begin{ex}{Variable Substitutions and Cyclotomic Polynomials}
+Let $p$ be a prime. The $p$-th cyclotomic polynomial is defined as:
+\[ \Phi_p(x) = \frac{x^p - 1}{x - 1} = x^{p-1} + x^{p-2} + \dots + x + 1 \]
+Eisenstein's criterion cannot be applied directly to $\Phi_p(x)$ because no prime divides its coefficients. However, substituting $x = y + 1$ yields:
+\[ \Phi_p(y + 1) = \frac{(y + 1)^p - 1}{y} = y^{p-1} + \binom{p}{1}y^{p-2} + \dots + \binom{p}{p-2}y + p \]
+Every intermediate binomial coefficient $\binom{p}{k}$ is divisible by $p$, and the constant term $p$ is not divisible by $p^2$. Thus, $\Phi_p(y+1)$ is irreducible by Eisenstein's Criterion, proving $\Phi_p(x)$ is irreducible over $\mathbb{Q}$.
+\end{ex}
+
+\subsubsection{Algebraic Structures: Polynomials in U.F.Ds and Irreducibility Summary}
+
+\begin{ex}{Irreducible Elements in $\mathbb{Z}[x]$}
+In the Unique Factorization Domain $\mathbb{Z}[x]$, the irreducible elements fall into two distinct structural types:
+\begin{itemize}
+    \item Prime constants from the base ring $\mathbb{Z}$, such as $2, 3, 5, 7$. These are irreducible in $\mathbb{Z}[x]$ because they cannot be factored into non-units within $\mathbb{Z}[x]$.
+    \item Primitive polynomials of degree $n \ge 1$ whose coefficients share no common integer factors and which cannot be split into lower-degree polynomials, such as $x^2 + 1$ or $3x - 2$.
+\end{itemize}
+\end{ex}
+
+\begin{ex}{Counterexamples Exhibiting Strict Hierarchy Containment}
+The structural hierarchy links these domain classes via strict inclusions, as proven by the following canonical counterexamples:
+\begin{itemize}
+    \item $\mathbb{Z}$ is a Euclidean Domain with norm $N(a) = |a|$, and it is not a field.
+    \item $R = \mathbb{Z}[\frac{1 + \sqrt{-19}}{2}]$ is a Principal Ideal Domain, yet it is not a Euclidean Domain because it lacks any valid universal side divisors.
+    \item $\mathbb{Z}[x]$ and $\mathbb{Z}[x, y]$ are Unique Factorization Domains, yet they are not P.I.Ds because ideals like $(2, x)$ or $(x, y)$ require a minimum of two independent generators.
+    \item $\mathbb{Z}[\sqrt{-5}]$ is an Integral Domain, but it fails to be a U.F.D. because elements like $6$ factor non-uniquely as $2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})$, where these factors are irreducible but not prime.
+\end{itemize}
+\end{ex}
+
+\subsection{Ex: Chapter 13}
+
+\subsubsection{Algebraic Structures: Modules and Vector Spaces}
+
+\begin{ex}{Vector Spaces as Modules}
+If $F$ is a field, a unital left $F$-module $M$ is exactly a vector space over $F$. All standard vector space properties, configurations, and operations correspond to the basic axioms defining an abstract module structure over a field.
+\end{ex}
+
+\begin{ex}{Abelian Groups as $\mathbb{Z}$-Modules}
+Every abelian group $G$ is a unital $\mathbb{Z}$-module under the action defined by integer multiplication. For $n \in \mathbb{Z}^+$ and $g \in G$, define $n \cdot g = g + g + \dots + g$ ($n$ times), $0 \cdot g = 0$, and $(-n) \cdot g = -(n \cdot g)$. Submodules of $G$ match its standard subgroups.
+\end{ex}
+
+\begin{ex}{Ideals as Submodules}
+Let $R$ be a ring. Then $M = R$ is a left $R$-module under standard ring multiplication. A subset $I \subseteq R$ is a left submodule if and only if $I$ is a left ideal of $R$. Similarly, right submodules of $R$ correspond directly to right ideals.
+\end{ex}
+
+\begin{ex}{Polynomial Vector Space Submodules}
+Let $V$ be a vector space over a field $F$, and let $T: V \rightarrow V$ be a linear transformation. We can view $V$ as an $F[x]$-module by defining the action of a polynomial $f(x) = a_n x^n + \dots + a_0$ on a vector $v \in V$ as:
+\[ f(x) \cdot v = a_n T^n(v) + a_{n-1} T^{n-1}(v) + \dots + a_0 v \]
+A subspace $U \subseteq V$ is an $F[x]$-submodule if and only if $T(U) \subseteq U$, meaning $U$ is a $T$-invariant subspace.
+\end{ex}
+
+\subsubsection{Algebraic Structures: Quotient Modules and Homomorphisms}
+
+\begin{ex}{Linear Transformations as Module Homomorphisms}
+If $R = F$ is a field, then $M, N$ are vector spaces over $F$. An $R$-module homomorphism $\phi: M \rightarrow N$ is exactly a linear transformation between vector spaces. Pointwise addition makes $\text{Hom}_F(M, N)$ an $F$-vector space, and $\text{End}_F(M)$ corresponds to the associative algebra of linear transformations on $M$.
+\end{ex}
+
+\begin{ex}{Abelian Group Homomorphisms as $\mathbb{Z}$-Homomorphisms}
+Since abelian groups are $\mathbb{Z}-modules$, any standard group homomorphism $\psi: G \rightarrow H$ between abelian groups is automatically a $\mathbb{Z}$-module homomorphism. The scalar condition $\psi(n \cdot g) = n \cdot \psi(g)$ holds natively due to the additive laws of group maps.
+\end{ex}
+
+\begin{ex}{Ring Homomorphisms vs Module Homomorphisms}
+Let $M = R$ be a ring viewed as a left module over itself. A left module homomorphism $\phi: R \rightarrow R$ is uniquely determined by its value on the identity element $\phi(1) = \alpha$, yielding $\phi(r) = r\alpha$. Thus, $\text{End}_R(R) \cong R^{\text{op}}$ as a ring, which differs from ring homomorphisms because $\phi$ does not need to satisfy $\phi(xy) = \phi(x)\phi(y)$.
+\end{ex}
+
+\begin{ex}{Quotient Modules of Polynomial Vector Spaces}
+Let $V$ be an $F[x]$-module defined by a linear transformation $T: V \rightarrow V$. If $U \subseteq V$ is a $T$-invariant subspace, it forms an $F[x]$-submodule. The quotient space $V/U$ inherits the structure of an $F[x]$-module where the action of the variable $x$ corresponds directly to the induced transformation $\bar{T}: V/U \rightarrow V/U$ defined by $\bar{T}(v + U) = T(v) + U$.
+\end{ex}
+
+
 \section{English math}
+
 \begin{itemize}
     \item Adjacent = närliggande
     \item Edge = linje mellan två hörn
-    \item Vertex = corner (but not 90 degress always)
+    \item Vertex = therner (but not 90 degress always)
     \item Verticies = several vertex
     \item Face = side of object
     \item Cardinality = nr of elements
@@ -1528,7 +3605,11 @@ Since $|S_4| = 24$, we must have $HK = S_4$. Neither $H$ nor $K$ normalizes the 
     \item Involution = is a function or operation that is its own inverse, ex reflection
     \item Edow = inherets 
     \item succicient = nogrann
-    
-\end{itemize}
+    \item Deduced = something that is taken from something else (ex. a theorem)
+    \item Induced = something that is created from something else (induce laboratory)
+    \item Derived = something that is taken from something else (bil <- automobile)
+    \item Nessesarily = must be true, ex if A is true, then B must be true
+    \item Sufficeintly = enough to be true, ex if B is true, then A is true
 
+\end{itemize}
 \end{document}

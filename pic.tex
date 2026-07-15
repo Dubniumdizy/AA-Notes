@@ -1,0 +1,938 @@
+\documentclass[a4paper]{article}
+
+\usepackage{fontspec}
+
+\setmainfont{OpenDyslexic3-Regular.ttf}[
+    Path = {OpenDyslexic 3 (Beta - Windows, MacOS, Linux TTF)/},
+    BoldFont = OpenDyslexic3-Bold.ttf,
+    ItalicFont = OpenDyslexic3-Regular.ttf,
+    ItalicFeatures = {AutoFakeSlant=0.2},
+    BoldItalicFont = OpenDyslexic3-Bold.ttf,
+    BoldItalicFeatures = {AutoFakeSlant=0.2}
+]
+
+\usepackage{titlesec}
+
+\setcounter{secnumdepth}{4} 
+\setcounter{tocdepth}{4}
+\titleformat{\subsubsection}
+{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+\titlespacing*{\subsubsection}
+{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+
+\input{preamble.sty}
+\input{summary-preamble.sty}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+
+\title{Crash Course in Abstract Algebra MM5020}
+\author{Disa Degerholm}
+\date{\today}
+
+\lhead{MM5020}
+\chead{\textbf{Formula Sheet - AA}}
+\rhead{Disa Degerholm | \today}
+
+\begin{document}
+\makemytitlepage
+
+\section{Chapter 7}
+
+\begin{defi}{Ideal and Principal Ideal Domain}
+Let $R$ be a commutative ring.
+\begin{itemize}
+    \item A subset $I \subseteq R$ is an ideal ($I \trianglelefteq R$) if $(I, +) \le (R, +)$ and $\forall r \in R, a \in I \implies ra \in I$.
+    \item An ideal $I$ is principal if $I = \langle d \rangle = \{rd \mid r \in R\}$ for some $d \in R$.
+    \item An integral domain $R$ is a Principal Ideal Domain (PID) if every ideal in $R$ is principal.
+\end{itemize}
+\end{defi}
+
+\begin{ther}{$F[x]$ is a Principal Ideal Domain}
+Let $F$ be a field. Then $F[x]$ is a Principal Ideal Domain. Every ideal $I \trianglelefteq F[x]$ can be written as $I = \langle f(x) \rangle$. If $I \neq 0$, $f(x)$ is uniquely determined up to a nonzero scalar multiple in $F^\times$ (which is the set of units in $F$). ??? help intuition
+\end{ther}
+
+\begin{aha}
+The structural parallel between $\mathbb{Z}$ and $F[x]$ stems entirely from the existence of a division algorithm (Euclidean thererty) in both spaces.
+\end{aha}
+
+\subsection{Ring Homomorphisms and Quotient Rings}
+
+\begin{defi}{Ring Homomorphism}
+A ring homomorphism is a map $\phi: R \to S$ between rings satisfying:
+\begin{enumerate}
+    \item $\phi(a + b) = \phi(a) + \phi(b), \quad \forall a, b \in R$
+    \item $\phi(ab) = \phi(a)\phi(b), \quad \forall a, b \in R$
+\end{enumerate}
+If $R, S$ have identity $1_R, 1_S$, we additionally require $\phi(1_R) = 1_S$.
+\end{defi}
+
+\begin{defi}{Kernel of a Ring Homomorphism}
+Let $\phi: R \to S$ be a ring homomorphism. The kernel of $\phi$ is:
+$$\operatorname{ker}\phi = \{r \in R \mid \phi(r) = 0_S\}$$
+\end{defi}
+
+\begin{ther}{thererties of Homomorphisms}
+Let $\phi: R \to S$ be a ring homomorphism. Then:
+\begin{enumerate}
+    \item $\phi(0_R) = 0_S$
+    \item $\phi(-a) = -\phi(a), \quad \forall a \in R$
+    \item $\operatorname{ker}\phi \le R$ as an additive subgroup.
+    \item $\operatorname{Im}\phi = \{\phi(r) \mid r \in R\} \le S$ is a subring.
+\end{enumerate}
+\end{ther}
+
+\begin{defi}{Ideals in a Ring}
+Let $(R, +, \cdot)$ be a ring. A non-empty subset $I \subseteq R$ is classified based on how it absorbs multiplication from the rest of the ring:
+\begin{itemize}
+    \item \textbf{Left Ideal}: 
+    $(I, +) \le (R, +) \quad \text{and} \quad \forall r \in R, \, \forall x \in I: \, r \cdot x \in I$
+    
+    \item \textbf{Right Ideal}: 
+    $(I, +) \le (R, +) \quad \text{and} \quad \forall r \in R, \, \forall x \in I: \, x \cdot r \in I$
+    
+    \item \textbf{Two-Sided Ideal} (denoted $I \trianglelefteq R$): 
+    A subset that simultaneously satisfies both the left and right ideal conditions.
+\end{itemize}
+\end{defi}
+
+\begin{aha}
+Think of an ideal $I$ as a mathematical "black hole" inside a ring $R$ - both additive and multiplicative operations are drawn into it.
+\end{aha}
+
+\begin{add}
+The kernel of every ring homomorphism $\phi: R \to S$ is a two-sided ideal of $R$.
+\end{add}
+
+\begin{defi}{Quotient Ring}
+Let $I \trianglelefteq R$. The quotient ring $R/I = \{r + I \mid r \in R\}$ forms a ring under:
+\begin{enumerate}
+    \item $(a + I) + (b + I) = (a + b) + I$
+    \item $(a + I)(b + I) = ab + I$
+\end{enumerate}
+\end{defi}
+
+\begin{ther}{Natural Projection Map}
+Let $I \trianglelefteq R$. The natural projection $\pi: R \to R/I$ defined by $\pi(r) = r + I$ is a surjective ring homomorphism with $\operatorname{ker}\pi = I$.
+\end{ther}
+
+\begin{ther}{First Isomorphism Theorem for Rings}
+If $\phi: R \to S$ is a ring homomorphism, then $R/\operatorname{ker}\phi \cong \operatorname{Im}\phi$.
+\end{ther}
+
+\begin{ther}{Second Isomorphism Theorem for Rings}
+Let $A \le R$ be a subring and $B \trianglelefteq R$ be an ideal. Then $A + B = \{a + b \mid a \in A, b \in B\}$ is a subring of $R$, $A \cap B \trianglelefteq A$, and:
+$$(A + B)/B \cong A/(A \cap B)$$
+\end{ther}
+
+\begin{ther}{Third Isomorphism Theorem for Rings}
+Let $I, J \trianglelefteq R$ be ideals with $I \subseteq J$. Then $J/I \trianglelefteq R/I$ and:
+$$(R/I)/(J/I) \cong R/J$$
+\end{ther}
+
+\begin{ther}{Fourth Isomorphism Theorem for Rings}
+What: Let $I \trianglelefteq R$. There is a bijection between subrings $\bar{A}$ (or ideals) of $R$ containing $I$ and subrings $\bar{A}$ (or ideals) of $R/I$, given by $A \leftrightarrow A/I$ through:
+    
+$$A \longmapsto \pi(A) = A/I = \{a + I \mid a \in A\}$$
+$$\bar{A} \longmapsto \pi^{-1}(\bar{A}) = \{r \in R \mid r + I \in \bar{A}\}$$
+
+Why: This helps simplify the structure of $R$ by collapsing $I$ to zero, while preserving the relationships of subrings and ideals above $I$.
+\end{ther}
+
+\begin{defi}{Maximal Ideal}
+An ideal $M \trianglelefteq R$ is maximal if $M \neq R$ and whenever $I \trianglelefteq R$ with $M \subseteq I \subseteq R$, then $I = M$ or $I = R$.
+\end{defi}
+
+\begin{defi}{Prime Ideal}
+What: An ideal $P \trianglelefteq R$ in a commutative ring is prime if $P \neq R$ and whenever $ab \in P$ for $a, b \in R$, then $a \in P$ or $b \in P$.
+
+Why: This mirrors the thererty of prime numbers in $\mathbb{Z}$, where if a product is divisible by a prime, at least one of the factors must be divisible by that prime.
+\end{defi}
+
+\begin{ther}{Characterization of Prime and Maximal Ideals}
+Let $R$ be a commutative ring with identity $1 \neq 0$.
+\begin{enumerate}
+    \item $M \trianglelefteq R$ is maximal $\iff R/M$ is a field (since fields have no therer nontrivial ideals - simple rings).
+    \item $P \trianglelefteq R$ is prime $\iff R/P$ is an integral domain (since integral domains have no zero divisors).
+\end{enumerate}
+\end{ther}
+
+\begin{add}
+In a commutative ring with identity, every maximal ideal is a prime ideal, because every field is an integral domain.
+\end{add}
+
+\begin{defi}{Ideal Operations}
+What: Let $I$ and $J$ be ideals of a ring $R$.
+\begin{itemize}
+    \item Sum: $I + J = \{a + b \mid a \in I, b \in J\}$
+    \item Product: $IJ = \left\{ \sum_{k=1}^m a_k b_k \;\middle|\; a_k \in I, b_k \in J, m \in \mathbb{N} \right\}$
+    \item Powers: For $n \ge 1$, $I^n = \left\{ \sum_{\text{finite}} a_1 a_2 \cdots a_n \;\middle|\; a_i \in I \right\}$, defined inductively by $I^1 = I$ and $I^n = I I^{n-1}$.
+\end{itemize}
+
+
+Why: Establishes a rigorous arithmetic framework for ideals by using finite sums to guarantee algebraic closure.
+\end{defi}
+
+\begin{ther}{Ideal Containments}
+What: Let $I$ and $J$ be ideals of $R$.
+\begin{itemize}
+    \item $I+J$ is the smallest ideal of $R$ containing both $I$ and $J$.
+    \item $IJ \subseteq I \cap J$.
+    \item The set $\{ab \mid a \in I, b \in J\}$ is in general not closed under addition, so finite sums are required to form the ideal $IJ$.
+\end{itemize}
+
+
+Why: Illustrates that ideal addition expands to the smallest shared boundary, while ideal multiplication shrinks strictly inside their intersection.
+\end{ther}
+
+\subsection{thererties of Ideals}
+
+\begin{defi}{Subset Ideal Generator}
+What: Let $A$ be any subset of a ring $R$ with identity $1 \neq 0$. 
+\begin{enumerate}
+    \item Let $(A)$ denote the smallest ideal of $R$ containing $A$, called the ideal generated by $A$.
+    \item Let $RA$ denote the set of all finite sums of elements of the form $ra$ with $r \in R$ and $a \in A$, i.e., $RA = \{r_1a_1 + r_2a_2 + \cdots + r_na_n \mid r_i \in R, a_i \in A, n \in \mathbb{Z}^+\}$ (with the convention $RA = 0$ if $A = \emptyset$). Similarly, $AR = \{a_1r_1 + a_2r_2 + \cdots + a_nr_n \mid r_i \in R, a_i \in A, n \in \mathbb{Z}^+\}$ and $RAR = \{r_1a_1r_1' + r_2a_2r_2' + \cdots + r_na_nr_n' \mid r_i, r_i' \in R, a_i \in A, n \in \mathbb{Z}^+\}$.
+    \item An ideal generated by a single element is called a principal ideal.
+    \item An ideal generated by a finite set is called a finitely generated ideal.
+\end{enumerate}
+
+
+Why: Defines how any random collection of ring elements can be forced into a structural ideal by forming all possible linear combinations with ring elements.
+\end{defi}
+
+\begin{add}
+When $A = \{a\}$ or $\{a_1, a_2, \dots\}$, etc., we shall drop the set brackets and simply write $(a)$, $(a_1, a_2, \dots)$ for $(A)$, respectively.
+\end{add}
+
+\begin{ther}{Ideal Generation via Intersection}
+What: Let $A$ be a subset of a ring $R$. The ideal $(A)$ generated by $A$ satisfies:
+$$(A) = \bigcap_{\substack{I \text{ an ideal} \\ A \subseteq I}} I$$
+which means $(A)$ is the intersection of all ideals of $R$ that contain the set $A$.
+
+
+Why: Guarantees that the smallest ideal enclosing a subset can be constructed by finding the common overlap of all valid ideals containing that subset.
+\end{ther}
+
+\begin{ther}{One-Sided and Commutative Ideal Generation}
+What: Let $A$ be a subset of a ring $R$ with identity.
+\begin{itemize}
+    \item The left ideal generated by $A$ is precisely $RA$, which is the intersection of all left ideals containing $A$.
+    \item The right ideal generated by $A$ is precisely $AR$, and the two-sided ideal generated by $A$ is $RAR$.
+    \item If $R$ is commutative, then $RA = AR = RAR = (A)$.
+    \item When $R$ is commutative and $a \in R$, the principal ideal $(a)$ generated by $a$ is just the set of all $R$-multiples of $a$, i.e., $\{ra \mid r \in R\}$.
+\end{itemize}
+
+
+Why: In rings with identity, explicit formulas for one-sided ideals can be built directly, collapsing them into simple scalar multiples when the ring commutes.
+\end{ther}
+
+\begin{defi}{Non-Commutative Principal Ideal}
+What: If $R$ is not commutative and $a \in R$, the set $\{ras \mid r, s \in R\}$ is not necessarily the two-sided ideal generated by $a$ because it need not be closed under addition. In this case, the ideal generated by $a$ is $RaR$, which consists of all finite sums of elements of the form $ras$ with $r, s \in R$.
+
+
+Why: Highlights that without commutativity, single-element scaling fails closure under addition, requiring finite sums of two-sided products to form an ideal.
+\end{defi}
+
+\begin{ther}{Principal Ideal Containment Arithmetic}
+What: Let $R$ be a commutative ring and $a, b \in R$. 
+\begin{itemize}
+    \item $b \in (a)$ iff $b = ra$ for some $r \in R$, i.e., $a$ divides $b$ in $R$.
+    \item $b \in (a)$ iff $(b) \subseteq (a)$.
+\end{itemize}
+
+
+Why: Shows that containment between principal ideals perfectly captures and mirrors the basic divisibility arithmetic of the underlying ring elements.
+\end{ther}
+
+\begin{ther}{Ideals containing units}
+What: Let $I$ be an ideal of $R$.
+\begin{enumerate}
+    \item $I = R$ iff $I$ contains a unit.
+    \item Assume $R$ is commutative. Then $R$ is a field iff its only ideals are $0$ and $R$.
+\end{enumerate}
+
+
+Why: Establishes that units have the structural power to explode an ideal to fill the entire ring, making fields completely simple because every nonzero element acts as a unit.
+\end{ther}
+
+\begin{ther}{Injective Field Homomorphisms}
+What: If $R$ is a field, then any nonzero ring homomorphism from $R$ into another ring is an injection.
+
+
+Why: Because fields lack non-trivial therer ideals, the kernel of any non-zero mapping is forced to be completely empty, guaranteeing a flawless one-to-one embedding.
+\end{ther}
+
+\begin{add}
+If $D$ is a ring with identity $1 \neq 0$ in which the only left ideals and the only right ideals are $0$ and $D$, then $D$ is a division ring. Conversely, the only (left, right or two-sided) ideals in a division ring $D$ are $0$ and $D$. However, if $F$ is a field, then for any $n \ge 2$ the only two-sided ideals in the matrix ring $M_n(F)$ are $0$ and $M_n(F)$, even though this is not a division ring. Rings whose only two-sided ideals are $0$ and the whole ring are called simple rings. ??? help
+\end{add}
+
+\begin{defi}{Maximal Ideal}
+What: An ideal $M$ in an arbitrary ring $S$ is called a maximal ideal if $M \neq S$ and the only ideals containing $M$ are $M$ and $S$.
+
+
+Why: Identifies therer ideals that are structurally maxed out, leaving no room for any intermediate ideal to fit between them and the full ring.
+\end{defi}
+
+\begin{add}
+A general ring need not have maximal ideals. For example, take any abelian group which has no maximal subgroups (for example, $\mathbb{Q}$) and make it into a trivial ring by defining $ab = 0$ for all $a, b$. In such a ring the ideals are simply the subgroups and so there are no maximal ideals. The zero ring has no maximal ideals. ??? help go through
+\end{add}
+
+\begin{ther}{Existence of Maximal Ideals}
+What: In a ring with identity, every therer ideal is contained in a maximal ideal.
+
+
+Why: Ensures that as long as a ring possesses a multiplicative identity, any non-trivial ideal can be extended upward until it reaches a maximal boundary.
+\end{ther}
+
+\begin{ther}{Maximal Ideal Quotient Field Characterisation}
+What: Assume $R$ is commutative. The ideal $M$ is a maximal ideal iff the quotient ring $R/M$ is a field.
+
+
+Why: Slicing a commutative ring by a maximal ideal eliminates all intermediate ideal structures, perfectly yielding a field.
+\end{ther}
+
+\begin{defi}{Prime Ideal}
+What: Assume $R$ is commutative. An ideal $P$ is called a prime ideal if $P \neq R$ and whenever the product $ab$ of two elements $a, b \in R$ is an element of $P$, then at least one of $a$ and $b$ is an element of $P$.
+
+
+Why: Captures the foundational thererty of prime numbers within an algebraic ring framework by tracking how product containment splits down into individual factors.
+\end{defi}
+
+\begin{ther}{Prime Ideal Quotient Domain Characterisation}
+What: Assume $R$ is commutative. Then the ideal $P$ is a prime ideal in $R$ iff the quotient ring $R/P$ is an integral domain. 
+
+
+Why: Shows that prime ideals perfectly clean out zero divisors within the quotient ring, ensuring that products only vanish if an individual factor does.
+\end{ther}
+
+\begin{ther}{Maximal Ideals are Prime}
+What: Assume $R$ is commutative. Every maximal ideal of $R$ is a prime ideal.
+
+
+Why: Because every field is automatically an integral domain, the quotient conditions force maximal boundaries to function as prime boundaries.
+\end{ther}
+
+\subsection{Rings of Fractions}
+
+\begin{add}
+Let $R$ be a commutative ring in all of this section.
+$$\forall a \in R \setminus \mathcal{Z}(R), \, ab = ac \implies b = c$$
+where $\mathcal{Z}(R)$ is the set of zero divisors. If $a \in \mathcal{Z}(R) \implies a \notin R^\times$, meaning $ab = ac \not\implies b = c$ since $c = 0$ yields $ab = 0$.
+\end{add}
+
+\begin{ther}{Field of Fractions Goal}
+What: Let $R$ be a commutative ring. There exists a ring $Q$ such that $R \subseteq Q$ and:
+$$\forall a \in R \setminus (\mathcal{Z}(R) \cup \{0\}) \implies a \in Q^\times$$
+If $\mathcal{Z}(R) = \{0\}$, then $R$ is an integral domain and $Q$ is a field.
+
+
+Why: Establishes a systematic way to force regular cancellable ring elements into becoming fully invertible units inside an expanded fractional universe. ??? help
+\end{ther}
+
+\begin{add}
+Paradigm ??? help : $\mathbb{Z} \hookrightarrow \mathbb{Q}$ where $\frac{a}{b} = \frac{c}{d} \iff ad = bc$.
+$$\frac{a}{b} \in \mathbb{Q} \implies [(a, b)] \in (\mathbb{Z} \times (\mathbb{Z} \setminus \{0\})) / \sim$$
+$$\frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd} \quad \text{and} \quad \frac{a}{b} \times \frac{c}{d} = \frac{ac}{bd}$$
+Identification: $\mathbb{Z} \cong \{\frac{a}{1} \mid a \in \mathbb{Z}\} \subseteq \mathbb{Q}$ with $a^{-1} = \frac{1}{a} \in \mathbb{Q}$.
+\end{add}
+
+\begin{defi}{Fraction Denominator Restrictions}
+What: Let $b \in \mathcal{Z}(R) \cup \{0\}$ such that $\exists d \neq 0$ with $bd = 0$. Allowing $b^{-1}$ collapses the ring structure:
+$$d = \frac{d}{1} = \frac{bd}{b} = \frac{0}{b} = 0$$
+Hence, a denominator set $D \subseteq R$ must satisfy:
+\begin{itemize}
+    \item $0 \notin D$ and $D \cap \mathcal{Z}(R) = \emptyset$
+    \item $D \cdot D \subseteq D$ (multiplicatively closed)
+\end{itemize}
+
+
+Why: Prevents algebraic systems from collapsing into absolute zero by strictly blocking zero divisors from the denominator while maintaining closure under multiplication.
+\end{defi}
+
+\begin{ther}{Construction of Ring of Fractions}
+What: Let $R$ be a commutative ring and $\emptyset \neq D \subseteq R \setminus (\mathcal{Z}(R) \cup \{0\})$ with $D \cdot D \subseteq D$. There exists a commutative ring $Q$ with $1$ such that $R \subseteq Q$ and $D \subseteq Q^\times$:
+\begin{enumerate}
+    \item $Q = \{rd^{-1} \mid r \in R, d \in D\}$. If $D = R \setminus \{0\}$, then $Q$ is a field.
+    \item $\forall \varphi : R \hookrightarrow S$ (injective homomorphism with $\varphi(D) \subseteq S^\times$), $\exists ! \Phi : Q \hookrightarrow S$ such that $\Phi|_R = \varphi$.
+\end{enumerate}
+
+
+Why: Guarantees the canonical existence of a minimal ring extension where chosen non-zero-divisors can act as completely valid units.
+\end{ther}
+
+\begin{add}
+General construction setup in Section above: Let $\mathcal{F} = \{(r, d) \mid r \in R, d \in D\}$ under the relation $(r, d) \sim (s, e) \iff re = sd$.
+\end{add}
+
+\begin{defi}{Ring of Fractions and Quotient Field}
+What: Let $R, D$, and $Q$ be defined as above.
+\begin{enumerate}
+    \item $Q = D^{-1}R$ (the ring of fractions of $D$ with respect to $R$).
+    \item If $\mathcal{Z}(R) = \{0\}$ and $D = R \setminus \{0\}$, then $Q$ is the field of fractions or quotient field of $R$.
+\end{enumerate}
+
+
+Why: Explicitly names the mathematical structural spaces created when evaluating inverse fractions across complete rings and integral domains.
+\end{defi}
+
+\begin{add}
+Let $A \subseteq F$ where $F$ is a field. The subfield generated by $A$ is:
+$$\langle A \rangle = \bigcap \{ K \subseteq F \mid K \text{ is a subfield of } F \text{ and } A \subseteq K \}$$
+\end{add}
+
+\begin{ther}{Smallest Field of Fractions Embeddings}
+What: Let $R$ be an integral domain with field of fractions $Q$. If $R \cong R' \subseteq F$ for some field $F$, then:
+$$\langle R' \rangle \cong Q$$
+
+
+Why: Ensures that any large field containing a copy of our domain will inherently wrap around an exact duplicate of its absolute smallest field of fractions.
+\end{ther}
+
+\subsection{The Chineses Reminder Therom}
+
+\begin{defi}{Direct Product of Rings}
+What: Let $\{R_i\}_{i \in I}$ be a collection of rings. The ring direct product $R_1 \times R_2$ is the set of ordered pairs $(r_1, r_2)$ with $r_1 \in R_1, r_2 \in R_2$ equipped with component-wise operations:
+$$(r_1, r_2) + (s_1, s_2) = (r_1 + s_1, \, r_2 + s_2)$$
+$$(r_1, r_2)(s_1, s_2) = (r_1s_1, \, r_2s_2)$$
+A map $\varphi: R \to R_1 \times R_2$ is a homomorphism if and only if its induced component projections $\pi_i \circ \varphi$ are homomorphisms.
+
+
+Why: Merges separate rings into a single coordinate grid where all additions and multiplications execute independently within their own slots.
+\end{defi}
+
+\begin{defi}{Comaximal Ideals}
+What: Let $A, B$ be ideals of a ring $R$. $A$ and $B$ are comaximal if:
+$$A + B = R$$
+In $\mathbb{Z}$, this is equivalent to $\gcd(n,m)=1 \iff n\mathbb{Z} + m\mathbb{Z} = \mathbb{Z}$, matching the linear combination $nx + my = 1$.
+
+
+Why: Generalizes the concept of being relatively prime by requiring the sum of two ideal spaces to sweep out the entire ring.
+\end{defi}
+
+\begin{ther}{Chinese Remainder Theorem}
+What: Let $A_1, A_2, \dots, A_k$ be ideals in a ring $R$. The map $\phi: R \to R/A_1 \times R/A_2 \times \cdots \times R/A_k$ defined by:
+$$\phi(r) = (r + A_1, \, r + A_2, \, \dots, \, r + A_k)$$
+is a ring homomorphism with $\ker \phi = \bigcap_{i=1}^k A_i$. If $A_i, A_j$ are pairwise comaximal ($\forall i \neq j, A_i + A_j = R$), then $\phi$ is surjective and $\bigcap_{i=1}^k A_i = A_1 A_2 \cdots A_k$, yielding:
+$$R/(A_1 A_2 \cdots A_k) = R/\left(\bigcap_{i=1}^k A_i\right) \cong R/A_1 \times R/A_2 \times \cdots \times R/A_k$$
+
+
+Why: Provides a perfect multi-dimensional bridge showing that a modular system split across coprime boundaries breaks down uniquely into isolated parallel components.
+\end{ther}
+
+\begin{ther}{Chinese Remainder Theorem for Units}
+What: Let $m, n \in \mathbb{Z}^+$ be relatively prime ($\gcd(m,n)=1$). Then:
+$$\mathbb{Z}/mn\mathbb{Z} \cong (\mathbb{Z}/m\mathbb{Z}) \times (\mathbb{Z}/n\mathbb{Z})$$
+Taking the groups of units on both sides yields the multiplicative isomorphism:
+$$(\mathbb{Z}/mn\mathbb{Z})^\times \cong (\mathbb{Z}/m\mathbb{Z})^\times \times (\mathbb{Z}/n\mathbb{Z})^\times$$
+
+
+Why: Proves that splitting a modular integer ring along prime components preserves the multiplication structures among all invertible elements.
+\end{ther}
+
+\begin{add}
+Let $n = p_1^{\alpha_1} p_2^{\alpha_2} \cdots p_k^{\alpha_k}$ be the prime factorization of a positive integer $n$. Applying the theorem yields:
+$$\mathbb{Z}/n\mathbb{Z} \cong (\mathbb{Z}/p_1^{\alpha_1}\mathbb{Z}) \times (\mathbb{Z}/p_2^{\alpha_2}\mathbb{Z}) \times \cdots \times (\mathbb{Z}/p_k^{\alpha_k}\mathbb{Z})$$
+$$(\mathbb{Z}/n\mathbb{Z})^\times \cong (\mathbb{Z}/p_1^{\alpha_1}\mathbb{Z})^\times \times (\mathbb{Z}/p_2^{\alpha_2}\mathbb{Z})^\times \times \cdots \times (\mathbb{Z}/p_k^{\alpha_k}\mathbb{Z})^\times$$
+Comparing the orders on both sides yields the multiplicative formula for the Euler $\varphi$-function:
+$$\varphi(n) = \varphi(p_1^{\alpha_1})\varphi(p_2^{\alpha_2})\cdots\varphi(p_k^{\alpha_k})$$
+where for any prime power $\varphi(p^\alpha) = p^{\alpha-1}(p-1)$. This structurally breaks down the decomposition of the abelian group $(\mathbb{Z}/n\mathbb{Z})^\times$ into a direct product of cyclic groups.
+\end{add}
+
+\section{Chapter 8}
+
+\subsection{Algebraic Structures: Euclidean Domains}
+
+\begin{defi}{Norm on an Integral Domain}
+What: Let $R$ be an integral domain. A norm on $R$ is a function $N : R \rightarrow \mathbb{Z}^+ \cup \{0\}$ such that $N(0) = 0$. If $N(a) > 0$ for all $a \neq 0$, it is a positive norm.
+
+
+Why: A norm provides a rigorous mathematical way to measure the size or magnitude of elements within an abstract ring.
+\end{defi}
+
+\begin{defi}{Euclidean Domain}
+What: An integral domain $R$ is a Euclidean Domain if there exists a norm $N$ on $R$ such that for any $a, b \in R$ with $b \neq 0$, there exist $q, r \in R$ satisfying:
+\[ a = qb + r \quad \text{with } r = 0 \text{ or } N(r) < N(b) \]
+The element $q$ is the quotient and $r$ is the remainder.
+
+
+Why: This structure generalizes the familiar concept of long division with remainders from ordinary integers to more abstract algebraic realms.
+\end{defi}
+
+\begin{ther}{The Euclidean Algorithm}
+What: Let $R$ be a Euclidean Domain and $a, b \in R \setminus \{0\}$. Successive applications of the division algorithm yields a chain of equations:
+\begin{align*}
+a &= q_0b + r_0 \\
+b &= q_1r_0 + r_1 \\
+r_0 &= q_2r_1 + r_2 \\
+&\vdots \\
+r_{n-2} &= q_nr_{n-1} + r_n \\
+r_{n-1} &= q_{n+1}r_n
+\end{align*}
+where $r_n$ is the last nonzero remainder. The sequence of norms strictly decreases:
+\[ N(b) > N(r_0) > N(r_1) > \dots > N(r_n) \]
+terminating in a finite number of steps. The elements $q_i, r_i$ are not guaranteed to be unique.
+
+
+Why: This algorithmic chain systematically computes the greatest common divisor by shrinking the remainder's norm until the division is exact.
+\end{ther}
+
+\begin{ther}{Ideals in a Euclidean Domain}
+What: Every ideal $I$ in a Euclidean Domain $R$ is principal. More precisely, if $I \neq (0)$, then $I = (d)$ where $d$ is any nonzero element of $I$ of minimal norm:
+\[ d \in \{x \in I \setminus \{0\} \mid N(x) \le N(a) \; \forall a \in I \setminus \{0\}\} \]
+
+
+Why: The division algorithm guarantees that any element in the ideal can be divided by the minimal element without leaving a smaller, forbidden nonzero remainder.
+\end{ther}
+
+\begin{defi}{Divisibility and Multiples}
+What: Let $R$ be a commutative ring and $a, b \in R$ with $b \neq 0$. The element $a$ is a multiple of $b$ if $\exists x \in R$ such that $a = bx$. In this case, $b$ divides $a$ (written $b \mid a$). Equivalently, $b \mid a \iff a \in (b) \iff (a) \subseteq (b)$.
+
+
+Why: Divisibility translates structural containment of principal ideals into standard multiplicative equations.
+\end{defi}
+
+\begin{defi}{Greatest Common Divisor}
+What: A greatest common divisor of $a, b \in R \setminus \{0\}$ is a nonzero element $d \in R$ such that:
+\begin{enumerate}
+    \item $d \mid a$ and $d \mid b$,
+    \item If $d' \mid a$ and $d' \mid b$, then $d' \mid d$.
+\end{enumerate}
+In ideal language, if $I = (a, b)$, then $d$ is a greatest common divisor if $I \subseteq (d)$, and if $I \subseteq (d')$ then $(d) \subseteq (d')$.
+
+
+Why: A greatest common divisor represents the largest shared factor under the partial ordering of divisibility.
+\end{defi}
+
+\begin{ther}{GCD via Principal Ideals}
+What: If $a, b \in R \setminus \{0\}$ such that the ideal $(a, b) = (d)$, then $d = \text{g.c.d.}(a, b)$. A ring where every ideal generated by two elements is principal is a Bezout Domain.
+
+
+Why: When the combined ideal of two elements simplifies into a single principal ideal, its generator naturally satisfies all requirements of a greatest common divisor.
+\end{ther}
+
+\begin{ther}{Uniqueness of GCD and Units}
+What: Let $R$ be an integral domain. If $(d) = (d')$, then $d' = ud$ for some unit $u \in R^{\times}$. If $d, d'$ are both greatest common divisors of $a$ and $b$, then $d' = ud$.
+
+
+Why: Greatest common divisors are not absolutely unique, but they are uniquely determined up to multiplication by an invertible unit.
+\end{ther}
+
+\begin{ther}{Bézout's Identity in Euclidean Domains}
+What: Let $R$ be a Euclidean Domain and $a, b \in R \setminus \{0\}$. Let $d = r_n$ be the last nonzero remainder of the Euclidean Algorithm for $a$ and $b$. Then:
+\begin{enumerate}
+    \item $d = \text{g.c.d.}(a, b)$,
+    \item $(d) = (a, b)$, so $d$ can be written as an $R$-linear combination:
+    \[ d = ax + by \quad \text{for some } x, y \in R \]
+\end{enumerate}
+
+
+Why: The Euclidean Algorithm provides an explicit, constructible method to express the greatest common divisor using the original two elements.
+\end{ther}
+
+\begin{add}{Linear Diophantine Equations}
+The equation $ax + by = N$ is solvable for integers $x, y$ if and only if $\text{g.c.d.}(a, b) \mid N$. If $x_0, y_0$ is a particular solution, the general solution is given by:
+\[ x = x_0 + m\frac{b}{(a,b)}, \quad y = y_0 - m\frac{a}{(a,b)} \quad \text{for } m \in \mathbb{Z} \]
+\end{add}
+
+\begin{defi}{Universal Side Divisor}
+What: Let $\tilde{R} = R^{\times} \cup \{0\}$. An element $u \in R \setminus \tilde{R}$ is a universal side divisor if for every $x \in R$, there exists $z \in \tilde{R}$ such that $u \mid (x - z)$. This means $x = qu + z$ where $z = 0$ or $z \in R^{\times}$.
+
+
+Why: Universal side divisors weaken the Euclidean condition, offering a tactical test to prove a ring lacks a division algorithm.
+\end{defi}
+
+\begin{ther}{Universal Side Divisors Criterion}
+What: Let $R$ be an integral domain that is not a field. If $R$ is a Euclidean Domain, then there exist universal side divisors in $R$. 
+
+
+Why: A minimal norm non-unit element in a Euclidean domain is structurally forced to function as a universal side divisor.
+\end{ther}
+
+\subsection{Algebraic Structures: Principal Ideal Domains}
+
+\begin{defi}{Principal Ideal Domain}
+What: A Principal Ideal Domain (P.I.D.) is an integral domain in which every ideal is principal.
+
+
+Why: This constraint guarantees that every ideal, no matter how large or complex, can be cleanly collapsed down into the multiples of a single generating element.
+\end{defi}
+
+\begin{ther}{Euclidean Domains are P.I.Ds}
+What: Every Euclidean Domain is a Principal Ideal Domain.
+
+
+Why: The structural existence of a division algorithm acts as a spatial sorting tool that automatically reduces every ideal to a principal ideal generated by an element of minimal norm.
+\end{ther}
+
+\begin{add}{Algorithmic vs Existential Properties}
+A significant advantage of Euclidean Domains over Principal Ideal Domains is that although greatest common divisors exist in both settings, Euclidean Domains possess an explicit algorithm for computing them. Results depending on the existence of greatest common divisors may be proved in the larger class of P.I.Ds, although concrete calculation of examples is more effectively carried out using a Euclidean Algorithm.
+\end{add}
+
+\begin{ther}{Greatest Common Divisors in P.I.Ds}
+What: Let $R$ be a Principal Ideal Domain and let $a, b \in R \setminus \{0\}$. Let $d$ be a generator for the principal ideal generated by $a$ and $b$, so $(d) = (a, b)$. Then:
+\begin{enumerate}
+    \item $d$ is a greatest common divisor of $a$ and $b$,
+    \item $d$ can be written as an $R$-linear combination of $a$ and $b$, i.e., $\exists x, y \in R$ with:
+    \[ d = ax + by \]
+    \item $d$ is unique up to multiplication by a unit of $R$.
+\end{enumerate}
+
+
+Why: This guarantees that the greatest common divisor in a P.I.D. behaves identically to Bezout's identity in the integers, even without a division algorithm.
+\end{ther}
+
+\begin{ther}{Prime Ideals are Maximal in a P.I.D.}
+What: Every nonzero prime ideal in a Principal Ideal Domain is a maximal ideal.
+
+
+Why: The principal structural chain forces any ideal sandwiched between a nonzero prime ideal and the entire ring to either collapse inward or expand outward to the whole ring.
+\end{ther}
+
+\begin{ther}{Polynomial Rings and Fields}
+What: If $R$ is a commutative ring such that the polynomial ring $R[x]$ is a Principal Ideal Domain (or a Euclidean Domain), then $R$ is necessarily a field.
+
+
+Why: For a polynomial ring to maintain a principal ideal structure, its underlying ring must possess multiplicative inverses for all its nonzero scalars.
+\end{ther}
+
+\begin{defi}{Dedekind-Hasse Norm}
+What: Let $R$ be an integral domain. A positive norm $N$ on $R$ is a Dedekind-Hasse norm if for every nonzero $a, b \in R$, either $a \in (b)$ or there exists a nonzero element in the ideal $(a, b)$ of norm strictly smaller than the norm of $b$. That is, either $b \mid a$ in $R$ or $\exists s, t \in R$ with:
+\[ 0 < N(sa - tb) < N(b) \]
+
+
+Why: This norm establishes a slightly weaker condition than a strict division algorithm, focusing purely on shrinking the size of elements within a combined ideal.
+\end{defi}
+
+\begin{add}{Euclidean Domains Weakening}
+A ring $R$ is Euclidean with respect to a positive norm $N$ if it is always possible to satisfy the Dedekind-Hasse condition with $s = 1$. Thus, the Dedekind-Hasse condition is a structural weakening of the standard Euclidean condition.
+\end{add}
+
+\begin{ther}{P.I.D. Characterization via Dedekind-Hasse Norms}
+What: An integral domain $R$ is a Principal Ideal Domain if and only if $R$ possesses a Dedekind-Hasse norm.
+
+
+Why: This equivalence establishes that the capacity to generate all ideals with a single element is perfectly synonymous with the ability to measure down to a minimal norm inside any joint ideal.
+\end{ther}
+
+\subsection{Algebraic Structures: Unique Factorization Domains}
+
+\begin{defi}{Irreducible and Prime Elements}
+What: Let $R$ be an integral domain and $p \in R \setminus \{0\}$ be a non-unit.
+\begin{enumerate}
+    \item $p$ is irreducible in $R$ if whenever $p = ab$ for $a, b \in R$, then either $a$ or $b$ is a unit in $R$.
+    \item $p$ is prime in $R$ if whenever $p \mid ab$ for $a, b \in R$, then either $p \mid a$ or $p \mid b$.
+\end{enumerate}
+
+
+Why: Irreducibility captures the atomic structural property of having no proper factors, whereas primality captures a specific structural property regarding ideal division.
+\end{defi}
+
+\begin{add}{Ideal Theoretic Interpretation}
+In an integral domain $R$, a nonzero element $p$ is prime if and only if the principal ideal $(p)$ is a prime ideal. An element $p$ is irreducible if and only if the ideal $(p)$ is maximal among all proper principal ideals.
+\end{add}
+
+\begin{ther}{Primes are Irreducible}
+What: In any integral domain, every prime element is irreducible.
+
+
+Why: If a prime element could be broken into two proper factors, its prime divisibility property would force one factor to be a multiple of the prime itself, forcing the other factor to be an invertible unit.
+\end{ther}
+
+\begin{ther}{Irreducibles are Prime in a P.I.D.}
+What: In a Principal Ideal Domain, a nonzero element is prime if and only if it is irreducible.
+
+
+Why: The principal ideal structure forces the maximal condition of an irreducible ideal to expand fully into a maximal ideal, which always implies a prime ideal.
+\end{ther}
+
+\begin{defi}{Associate Elements}
+What: Two elements $a, b \in R$ are associates if $a = ub$ for some unit $u \in R^{\times}$, which is equivalent to saying $(a) = (b)$.
+
+
+Why: Associates represent elements that differ only by an invertible scaling factor, rendering them structurally equivalent regarding factorization.
+\end{defi}
+
+\begin{defi}{Unique Factorization Domain}
+What: A Unique Factorization Domain (U.F.D.) is an integral domain $R$ in which every nonzero element $r \in R$ that is not a unit can be factored as:
+\[ r = p_1 p_2 \dots p_n \]
+where each $p_i$ is an irreducible element of $R$, and this factorization is unique up to order and associate scaling. That is, if $r = q_1 q_2 \dots q_m$ is another factorization into irreducibles, then $n = m$ and there exists a permutation $\sigma$ such that $p_i$ and $q_{\sigma(i)}$ are associates for all $i$.
+
+
+Why: This formalizes the fundamental arithmetic property where every element decomposes uniquely into a canonical set of atomic, irreducible parts.
+\end{defi}
+
+\begin{ther}{Irreducibles are Prime in a U.F.D.}
+What: In a Unique Factorization Domain, a nonzero element is prime if and only if it is irreducible.
+
+
+Why: The uniqueness constraint on factorizations prevents an irreducible element from dividing a product without cleanly dividing one of the individual factors.
+\end{ther}
+
+\begin{ther}{P.I.Ds are U.F.Ds}
+What: Every Principal Ideal Domain is a Unique Factorization Domain.
+
+
+Why: The ascending chain condition on ideals in a P.I.D. guarantees that factorization factorization processes must terminate, while the equivalence of primes and irreducibles ensures uniqueness.
+\end{ther}
+
+\begin{defi}{Greatest Common Divisor in a U.F.D.}
+What: Let $R$ be a U.F.D. and $a, b \in R \setminus \{0\}$. Let $p_1, p_2, \dots, p_r$ be a collection of distinct irreducibles such that $a = u \prod p_i^{\alpha_i}$ and $b = v \prod p_i^{\beta_i}$ for units $u, v$ and exponents $\alpha_i, \beta_i \ge 0$. The greatest common divisor is:
+\[ d = \text{g.c.d.}(a, b) = \prod p_i^{\min(\alpha_i, \beta_i)} \]
+
+
+Why: In a U.F.D., the greatest common divisor can always be explicitly extracted by finding the minimum powers of all prime building blocks present in both prime decompositions.
+\end{defi}
+
+\section{Chapter 9}
+
+\section{Algebraic Structures: Unique Factorization Domains}
+
+\begin{defi}{Irreducible and Prime Elements}
+What: Let $R$ be an integral domain and $p \in R \setminus \{0\}$ be a non-unit.
+\begin{enumerate}
+    \item $p$ is irreducible in $R$ if whenever $p = ab$ for $a, b \in R$, then either $a$ or $b$ is a unit in $R$.
+    \item $p$ is prime in $R$ if whenever $p \mid ab$ for $a, b \in R$, then either $p \mid a$ or $p \mid b$.
+\end{enumerate}
+
+
+Why: Irreducibility captures the atomic structural property of having no proper factors, whereas primality captures a specific structural property regarding ideal division.
+\end{defi}
+
+\begin{add}{Ideal Theoretic Interpretation}
+In an integral domain $R$, a nonzero element $p$ is prime if and only if the principal ideal $(p)$ is a prime ideal. An element $p$ is irreducible if and only if the ideal $(p)$ is maximal among all proper principal ideals.
+\end{add}
+
+\begin{ther}{Primes are Irreducible}
+What: In any integral domain, every prime element is irreducible.
+
+
+Why: If a prime element could be broken into two proper factors, its prime divisibility property would force one factor to be a multiple of the prime itself, forcing the other factor to be an invertible unit.
+\end{ther}
+
+\begin{ther}{Irreducibles are Prime in a P.I.D.}
+What: In a Principal Ideal Domain, a nonzero element is prime if and only if it is irreducible.
+
+
+Why: The principal ideal structure forces the maximal condition of an irreducible ideal to expand fully into a maximal ideal, which always implies a prime ideal.
+\end{ther}
+
+\begin{defi}{Associate Elements}
+What: Two elements $a, b \in R$ are associates if $a = ub$ for some unit $u \in R^{\times}$, which is equivalent to saying $(a) = (b)$.
+
+
+Why: Associates represent elements that differ only by an invertible scaling factor, rendering them structurally equivalent regarding factorization.
+\end{defi}
+
+\begin{defi}{Unique Factorization Domain}
+What: A Unique Factorization Domain (U.F.D.) is an integral domain $R$ in which every nonzero element $r \in R$ that is not a unit can be factored as:
+\[ r = p_1 p_2 \dots p_n \]
+where each $p_i$ is an irreducible element of $R$, and this factorization is unique up to order and associate scaling. That is, if $r = q_1 q_2 \dots q_m$ is another factorization into irreducibles, then $n = m$ and there exists a permutation $\sigma$ such that $p_i$ and $q_{\sigma(i)}$ are associates for all $i$.
+
+
+Why: This formalizes the fundamental arithmetic property where every element decomposes uniquely into a canonical set of atomic, irreducible parts.
+\end{defi}
+
+\begin{ther}{Irreducibles are Prime in a U.F.D.}
+What: In a Unique Factorization Domain, a nonzero element is prime if and only if it is irreducible.
+
+
+Why: The uniqueness constraint on factorizations prevents an irreducible element from dividing a product without cleanly dividing one of the individual factors.
+\end{ther}
+
+\begin{ther}{P.I.Ds are U.F.Ds}
+What: Every Principal Ideal Domain is a Unique Factorization Domain.
+
+
+Why: The ascending chain condition on ideals in a P.I.D. guarantees that factorization factorization processes must terminate, while the equivalence of primes and irreducibles ensures uniqueness.
+\end{ther}
+
+\begin{defi}{Greatest Common Divisor in a U.F.D.}
+What: Let $R$ be a U.F.D. and $a, b \in R \setminus \{0\}$. Let $p_1, p_2, \dots, p_r$ be a collection of distinct irreducibles such that $a = u \prod p_i^{\alpha_i}$ and $b = v \prod p_i^{\beta_i}$ for units $u, v$ and exponents $\alpha_i, \beta_i \ge 0$. The greatest common divisor is:
+\[ d = \text{g.c.d.}(a, b) = \prod p_i^{\min(\alpha_i, \beta_i)} \]
+
+
+Why: In a U.F.D., the greatest common divisor can always be explicitly extracted by finding the minimum powers of all prime building blocks present in both prime decompositions.
+\end{defi}
+
+\subsection{Algebraic Structures: Polynomial Irreducibility Criteria}
+
+\begin{ther}{Roots and Linear Factors}
+What: Let $F$ be a field and let $p(x) \in F[x]$ be a polynomial of degree $n \ge 1$. The polynomial $p(x)$ has a linear factor $(x - \alpha) \in F[x]$ if and only if it has a root $\alpha \in F$, i.e., $p(\alpha) = 0$.
+
+
+Why: Finding a root of a polynomial is algebraically identical to discovering a structural linear factor that cleanly divides it without a remainder.
+\end{ther}
+
+\begin{ther}{Irreducibility of Low-Degree Polynomials}
+What: Let $F$ be a field. A polynomial $p(x) \in F[x]$ of degree $2$ or $3$ is irreducible over $F$ if and only if it has no roots in $F$.
+
+
+Why: For small degrees, any proper factorization must contain at least one linear factor, making the presence of roots a perfect test for reducibility.
+\end{ther}
+
+\begin{ther}{Reduction Modulo a Prime Ideal}
+What: Let $R$ be a Unique Factorization Domain, $F$ its field of fractions, and $p(x) \in R[x]$ a non-zero polynomial of degree $n \ge 1$ with leading coefficient not divisible by a prime element $\pi \in R$. Let $\bar{p}(x) \in (R/(\pi))[x]$ denote the polynomial obtained by reducing all coefficients modulo the principal ideal $(\pi)$. If $\bar{p}(x)$ is irreducible over the quotient ring $R/(\pi)$, then $p(x)$ is irreducible over $F$. If $p(x)$ is primitive, it is also irreducible over $R$.
+
+
+Why: Projecting coefficients into a simpler modular ring maps any complex factorization down with it, meaning that a lack of factors mod $\pi$ guarantees a lack of factors over the original domain.
+\end{ther}
+
+\begin{ther}{Eisenstein's Criterion}
+What: Let $P$ be a prime ideal in the Unique Factorization Domain $R$, and let $p(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_0 \in R[x]$ where $n \ge 1$. If:
+\begin{enumerate}
+    \item $a_n \notin P$,
+    \item $a_i \in P$ for all $i \in \{0, 1, \dots, n-1\}$,
+    \item $a_0 \notin P^2$,
+\end{enumerate}
+then $p(x)$ is irreducible over the field of fractions $F$. If $p(x)$ is primitive, it is irreducible in $R[x]$. In the case of $R = \mathbb{Z}$ and $P = (p)$, this means $p \nmid a_n$, $p \mid a_i$ for $i < n$, and $p^2 \nmid a_0$.
+
+
+Why: The structural constraints on the prime power divisibility of the constant term lock the polynomial, preventing it from splitting into two separate factors modulo the prime.
+\end{ther}
+
+\subsection{Algebraic Structures: Polynomials in U.F.Ds and Irreducibility Summary}
+
+\begin{ther}{Factorization and Primes in Polynomial Rings}
+What: Let $R$ be a Unique Factorization Domain and let $p(x) \in R[x]$. If $p(x)$ is a primitive polynomial, then it is irreducible in $R[x]$ if and only if it is a prime element in $R[x]$. More generally, the irreducible elements in $R[x]$ are precisely the prime elements of $R$ together with the primitive, irreducible polynomials of degree $n \ge 1$.
+
+
+Why: In the polynomial extension of a U.F.D., the structural alignment between primes and irreducibles is preserved perfectly, encompassing both the scalar constants from the base ring and the primitive polynomials.
+\end{ther}
+
+\begin{add}{Summary of Ring Containment Hierarchies}
+The text provides a concluding comparative overview of the distinct classes of rings studied up to this point, emphasizing their nested structural inclusions:
+\[ \text{Fields} \subset \text{Euclidean Domains} \subset \text{Principal Ideal Domains} \subset \text{Unique Factorization Domains} \subset \text{Integral Domains} \]
+\begin{itemize}
+    \item Every class is strictly contained in the next; none of these containment implications can be reversed in general.
+    \item Greatest common divisors exist across all these structures (except possibly for arbitrary general integral domains), but their explicit computation via an algorithm is unique to Euclidean domains.
+    \item The equivalence of prime and irreducible elements holds inside all P.I.Ds and U.F.Ds, but breaks down in general integral domains.
+\end{itemize}
+\end{add}
+
+\begin{ther}{Summary Table of Structural Properties}
+What: The structural differences between these domain classifications are summarized systematically across principal ideal properties, factorization rules, and element relationships:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Ring Property} & \textbf{E.D.} & \textbf{P.I.D.} & \textbf{U.F.D.} & \textbf{I.D.} \\ \hline
+Every ideal is principal & Yes & Yes & No & No \\ \hline
+Irreducibles are prime & Yes & Yes & Yes & No \\ \hline
+Unique factorization into irreducibles & Yes & Yes & Yes & No \\ \hline
+Has a division algorithm / norm & Yes & No & No & No \\ \hline
+\end{tabular}
+\end{table}
+
+
+Why: This table organizes the foundational milestones of commutative algebra, highlighting exactly where algorithmic division terminates and where factorization properties still hold.
+\end{ther}
+
+\section{Chapter 13}
+
+\subsection{Algebraic Structures: Modules and Vector Spaces}
+
+\begin{defi}{Left $R$-Module}
+What: Let $R$ be a ring. A left $R$-module $M$ consists of an abelian group $(M, +)$ and an action of $R$ on $M$ (a map $R \times M \rightarrow M$, denoted $r \cdot m$) satisfying:
+\begin{enumerate}
+    \item $(r + s)m = rm + sm \quad \forall r, s \in R, \, m \in M$
+    \item $(rs)m = r(sm) \quad \forall r, s \in R, \, m \in M$
+    \item $r(m + n) = rm + rn \quad \forall r \in R, \, m, n \in M$
+\end{enumerate}
+If $R$ has an identity element $1$, we also require $1 \cdot m = m$ for all $m \in M$, and $M$ is called a unital left $R$-module.
+
+
+Why: An $R$-module generalizes a vector space by allowing the scalars to originate from a general ring rather than requiring them to belong to a field.
+\end{defi}
+
+\begin{defi}{Right $R$-Module}
+What: Let $R$ be a ring. A right $R$-module $M$ consists of an abelian group $(M, +)$ and an action of $R$ on the right ($M \times R \rightarrow M$, denoted $m \cdot r$) satisfying:
+\begin{enumerate}
+    \item $m(r + s) = mr + ms \quad \forall r, s \in R, \, m \in M$
+    \item $m(rs) = (mr)s \quad \forall r, s \in R, \, m \in M$
+    \item $(m + n)r = mr + nr \quad \forall r \in R, \, m, n \in M$
+\end{enumerate}
+If $R$ has an identity $1$, $m \cdot 1 = m$ for all $m \in M$ specifies a unital right $R$-module.
+
+
+Why: When the scalar ring is non-commutative, placing scalars on the right ensures that multiplication tracks correctly without reversing order properties.
+\end{defi}
+
+\begin{add}{Commutative Ring Simplification}
+If the underlying ring $R$ is commutative, then every left $R$-module can be given the structure of a right $R$-module (and vice versa) by defining $m \cdot r = r \cdot m$. In this case, the distinction between left and right modules is dropped entirely.
+\end{add}
+
+\begin{defi}{Module Subgroup Identities}
+What: Let $M$ be an $R$-module. The identity elements of the ring and group interact under module action such that:
+\begin{enumerate}
+    \item $0 \cdot m = 0 \quad \forall m \in M$
+    \item $r \cdot 0 = 0 \quad \forall r \in R$
+    \item $(-r)\cdot m = -(rm) = r \cdot (-m) \quad \forall r \in R, \, m \in M$
+\end{enumerate}
+
+
+Why: These identities guarantee that the additive structure of the underlying ring maps consistently to the additive identity and inverses within the module.
+\end{defi}
+
+\begin{defi}{Submodule}
+What: Let $M$ be an $R$-module. A subset $N \subseteq M$ is a submodule of $M$ (denoted $N \le M$) if $N$ is a subgroup of $M$ under addition and is closed under the action of $R$, meaning $r \cdot n \in N$ for all $r \in R$ and $n \in N$.
+
+
+Why: Submodules represent stable internal linear structures that inherit all background module properties under restricted scalar multiplication.
+\end{defi}
+
+\begin{ther}{Submodule Criterion}
+What: Let $M$ be an $R$-module and $N$ a non-empty subset of $M$. Then $N$ is a submodule of $M$ if and only if for all $x, y \in N$ and $r \in R$:
+\[ x + ry \in N \]
+
+
+Why: This single algebraic test combines subgroup closure, inverses, and scalar scaling requirements into one condition.
+\end{ther}
+
+\subsection{Algebraic Structures: Quotient Modules and Homomorphisms}
+
+\begin{defi}{Module Homomorphism}
+What: Let $R$ be a ring and let $M, N$ be left $R$-modules. A map $\phi: M \rightarrow N$ is an $R$-module homomorphism if it satisfies:
+\begin{enumerate}
+    \item $\phi(x + y) = \phi(x) + \phi(y) \quad \forall x, y \in M$
+    \item $\phi(r \cdot x) = r \cdot \phi(x) \quad \forall r \in R, \, x \in M$
+\end{enumerate}
+The set of all left $R$-module homomorphisms from $M$ to $N$ is denoted by $\text{Hom}_R(M, N)$.
+
+
+Why: A module homomorphism acts as a structurally invariant transformation that preserves both addition and scalar scaling layouts across different modules.
+\end{defi}
+
+\begin{defi}{Quotient Module}
+What: Let $M$ be a left $R$-module and let $N \le M$ be a submodule. The quotient module $M/N$ is the set of cosets $\{x + N \mid x \in M\}$ forming an abelian group under addition, equipped with an $R$-action defined by:
+\[ r \cdot (x + N) = (r \cdot x) + N \quad \forall r \in R, \, x \in M \]
+
+
+Why: This groups an entire subsystem into equivalent cosets, collapsing the coordinates inside $N$ down to zero while preserving the scaling laws on the remaining elements.
+\end{defi}
+
+\begin{ther}{The Isomorphism Theorems}
+What: Let $M, N$ be left $R$-modules and let $A, B \le M$ be submodules.
+\begin{enumerate}
+    \item \textbf{First Isomorphism Theorem:} If $\phi \in \text{Hom}_R(M, N)$, then $\text{Ker}(\phi) \le M$, $\text{Im}(\phi) \le N$, and:
+    \[ M/\text{Ker}(\phi) \cong \text{Im}(\phi) \]
+    \item \textbf{Second Isomorphism Theorem:} Let $A, B$ be submodules of $M$. Then $(A + B)/B \cong A/(A \cap B)$.
+    \item \textbf{Third Isomorphism Theorem:} Let $A \subseteq B$ be submodules of $M$. Then $B/A \le M/A$ and:
+    \[ (M/A)/(B/A) \cong M/B \]
+    \item \textbf{Fourth (Correspondence) Isomorphism Theorem:} There is a bijection between submodules of $M$ containing $N$ and submodules of $M/N$.
+\end{enumerate}
+
+
+Why: These theorems prove that structural decompositions via kernels, quotients, and factor blocks line up precisely in the module setting just as they do for groups and rings.
+\end{ther}
+
+\begin{defi}{Module Endomorphisms}
+What: An $R$-module homomorphism from $M$ to itself is an endomorphism. The set $\text{End}_R(M) = \text{Hom}_R(M, M)$ forms a ring under pointwise addition and function composition.
+
+
+Why: Endomorphisms turn the geometric configurations of a module back into an algebraic ring structure via composition loops.
+\end{defi}
+
+\end{document}

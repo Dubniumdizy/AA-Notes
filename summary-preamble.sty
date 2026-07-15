@@ -126,9 +126,13 @@
   {\vspace{0.5em}}
 
 % 6) Exempel 
-%\newenvironment{ex}[1]
-%  {\vspace{0.5em}\noindent\colorbox{examplecolor!30}{\uline{\textit{\textcolor{black}{Proof Summary (#1):}}}}\par\vspace{0.3em}\noindent\itshape}
-%  {\hfill$\square$\vspace{0.5em}}
+\RenewDocumentEnvironment{ex}{o}
+  {\vspace{0.5em}\noindent
+   \IfNoValueTF{#1}
+     {\colorbox{examplecolor!30}{\uline{\textit{\textcolor{black}{Example:}}}}}
+     {\colorbox{examplecolor!30}{\uline{\textit{\textcolor{black}{Example (#1):}}}}}
+   \par\vspace{0.3em}\noindent}
+  {\vspace{0.5em}}
 
 % 7) Keywords
 \providecommand{\key}[1]{\colorbox{magenta!30}{\textbf{\textcolor{black}{#1}}}}

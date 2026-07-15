@@ -1,0 +1,5169 @@
+Crash Course in Abstract Algebra MM5020
+Disa Degerholm
+13/07-2026
+
+Chapter 0.........................................................................................................................................
+Basics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Integers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Integers modulo n . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+1
+1
+2
+3
+
+Chapter 1 .........................................................................................................................................
+Binary operations and groups . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Dihedral Groups . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Symmetric Groups . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Matrix Groups . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+The Quaternion Group . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Homomorphisms and Isomorphisms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Group Actions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+4
+4
+5
+6
+7
+7
+8
+9
+
+Chapter 2 ......................................................................................................................................... 10
+Subgroups . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+Centralizers, normalizers, stabilizers, kernals . . . . . . . . . . . . . . . . . . . . . . . 11
+Cyclic groups and subgroups . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+Subgroups genereated by subsets of a group . . . . . . . . . . . . . . . . . . . . . . 14
+Chapter 3......................................................................................................................................... 15
+Quotient Groups and Homomorphisms . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+Cosets and Lagrange’s Therom . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+Isomorphism Theorems . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+Transpositions and the Alternating Group . . . . . . . . . . . . . . . . . . . . . . . . . 22
+Chapter 4......................................................................................................................................... 23
+Group Actions: Orbits and Stabilizers . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+Left Multiplication Actions and Cayley’s Theorem . . . . . . . . . . . . . . . . . . . 25
+Groups acting on themselves by Conjugation . . . . . . . . . . . . . . . . . . . . . . 26
+Automorhpisms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+Sylow’s Theorems . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+Chapter 5 ......................................................................................................................................... 31
+Direct Products . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+The Fundamental Theorem of Finitely Generated Abelian Groups . . . . . . . 33
+Chapter 7 ......................................................................................................................................... 35
+Basics Definitions and Examples of Rings . . . . . . . . . . . . . . . . . . . . . . . . . 35
+Examples: polynomial rings, matrix rings, and group rings and group rings 37
+Ring Homomorphisms and Quotient Rings . . . . . . . . . . . . . . . . . . . . . . . . . 38
+thererties of Ideals . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+Rings of Fractions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+The Chineses Reminder Therom . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+1
+
+Chapter 8......................................................................................................................................... 47
+Algebraic Structures: Euclidean Domains . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+Algebraic Structures: Principal Ideal Domains . . . . . . . . . . . . . . . . . . . . . . . 49
+Example Compilation..................................................................................................................... 51
+Ex: Chapter 0 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+Relations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+Divisibility And Modulo Basics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+Ex: Chapter 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+Operations And Group Structures . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+Element Orders And Presentations . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+Permutations And Morphisms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+Isomorphisms And Actions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+Ex: Chapter 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 55
+Subgroups And Inclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 55
+Local Subgroups And Generation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+Actions, Spans, And Word Generation . . . . . . . . . . . . . . . . . . . . . . . . 56
+Ex: Chapter 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 57
+Fibers, Kernels, And Morphisms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 57
+Quotient Structures And Index thererties . . . . . . . . . . . . . . . . . . . . . . . 58
+Ex: Chapter 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+Left Multiplication Actions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+Conjugacy Classes and Class Equations . . . . . . . . . . . . . . . . . . . . . . . 61
+Inner Automorphisms and Automorphism Groups . . . . . . . . . . . . . . . . . 63
+Sylow Theorems and Applications . . . . . . . . . . . . . . . . . . . . . . . . . . . . 63
+Ex: Chapter 5 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 65
+Direct Products . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 65
+Classification of Finite Abelian Groups . . . . . . . . . . . . . . . . . . . . . . . . 66
+Ex: Chapter 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+Rings and Fields . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+Polynomial rings, matrix rings and group rings . . . . . . . . . . . . . . . . . . 69
+Ring Homomorphisms and Quotient Rings . . . . . . . . . . . . . . . . . . . . . . 70
+thererties of Ideals . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 71
+Rings of Fractions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 71
+The Chinese Reminder Therom . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 72
+Ex: Chapter 8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 72
+Algebraic Structures: Euclidean Domains . . . . . . . . . . . . . . . . . . . . . . . . 72
+Algebraic Structures: Principal Ideal Domains . . . . . . . . . . . . . . . . . . . . 74
+English math.................................................................................................................................... 75
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Chapter 0
+Basics
+Definition (Set Theory Basics):
+• Subsets are defined by conditions: 𝐵 = {𝑎 ∈ 𝐴 | conditions on 𝑎}.
+• The
+
+order
+
+or
+
+cardinality
+
+of a set 𝐴 is denoted by |𝐴| (the element count
+
+for finite sets). OBS |𝑔|= |< 𝑔 > |= |𝐺|
+• The
+
+Cartesian product
+
+is 𝐴 × 𝐵 = {(𝑎, 𝑏) | 𝑎 ∈ 𝐴, 𝑏 ∈ 𝐵}.
+
+Definition (Well-Definedness):
+A map 𝑓 : 𝐴 → 𝐵 is well-defined if inputs with different names but equal value
+match to the same unique output state:
+𝑥 = 𝑦 =⇒ 𝑓 (𝑥) = 𝑓 (𝑦)
+To prove a rule is well-defined:
+1. Assume two different representations are equal: 𝑥 = 𝑦.
+2. Evaluate the outputs 𝑓 (𝑥) and 𝑓 (𝑦) using the rule definition.
+3. Show that outputs are completely identical: 𝑓 (𝑥) = 𝑓 (𝑦).
+
+Definition (Image, Preimage, and Fibers):
+Let 𝑓 : 𝐴 → 𝐵 be a mapping function.
+1. Image: 𝑓 (𝐴) = {𝑏 ∈ 𝐵 | ∃𝑎 ∈ 𝐴 s.t. 𝑓 (𝑎) = 𝑏} (all reachable target points).
+2. Preimage: 𝑓 −1 (𝐶) = {𝑎 ∈ 𝐴 | 𝑓 (𝑎) ∈ 𝐶} (the source items that map into area 𝐶).
+3. Fiber over 𝑏: 𝑓 −1 ({𝑏}) = {𝑎 ∈ 𝐴 | 𝑓 (𝑎) = 𝑏} (the full vertical slice of items hitting
+item 𝑏).
+
+Theorem (Inverse Invariants and Finite Bijections):
+Let 𝑓 : 𝐴 → 𝐵:
+1. 𝑓 injective (1-to-1)
+
+⇐⇒ ∃ left inverse map 𝑔 s.t. 𝑔 ∘ 𝑓 = id𝐴 .
+
+2. 𝑓 surjective (onto)
+
+⇐⇒ ∃ right inverse map ℎ s.t. 𝑓 ∘ ℎ = id𝐵 .
+
+3. 𝑓 bijective (1-to-1 ∧ onto)
+4. If |𝐴|= |𝐵|< ∞ =⇒
+
+⇐⇒ ∃! 𝑓 −1 : 𝐵 → 𝐴 s.t. 𝑓 ∘ 𝑓 −1 = id𝐵 ∧ 𝑓 −1 ∘ 𝑓 = id𝐴 .
+
+(𝑓 bijective
+
+⇐⇒ 𝑓 injective
+
+⇐⇒ 𝑓 surjective).
+
+Definition (Permutations, Restrictions, and Extensions):
+Let 𝐴 ⊆ 𝐵:
+
+1
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+∼
+=
+
+1. Permutation: A perfect internal rearranging bijection 𝑓 : 𝐴 −
+→ 𝐴.
+2. Restriction: 𝑓 |𝐴 : 𝐴 → 𝐶 where we shrink the input domain of 𝑓 : 𝐵 → 𝐶 down to
+𝐴.
+3. Extension: 𝑓 : 𝐵 → 𝐶
+𝑓 |𝐴 = 𝑔.
+
+where we grow the domain of 𝑔 : 𝐴 → 𝐶
+
+up to 𝐵
+
+s.t.
+
+Definition (Binary Relations and Equivalence Relations):
+Let 𝐴 ̸= ∅:
+1. Binary Relation: 𝑅 ⊆ 𝐴 × 𝐴. We write 𝑎 ∼ 𝑏 ⇐⇒ (𝑎, 𝑏) ∈ 𝑅.
+2. ∼ is an
+
+equivalence relation
+
+(a) Reflexivity: 𝑎 ∼ 𝑎
+
+(a rule generalizing structural equality)
+
+⇐⇒ :
+
+∀𝑎 ∈ 𝐴 (everything links to itself).
+
+(b) Symmetry: 𝑎 ∼ 𝑏 =⇒ 𝑏 ∼ 𝑎
+
+∀𝑎, 𝑏 ∈ 𝐴 (two-way connection link).
+
+(c) Transitivity: 𝑎 ∼ 𝑏 ∧ 𝑏 ∼ 𝑐 =⇒ 𝑎 ∼ 𝑐 ∀𝑎, 𝑏, 𝑐 ∈ 𝐴 (daisy-chain links).
+3. Equivalence class: [𝑎] = {𝑥 ∈ 𝐴 | 𝑥 ∼ 𝑎} (the isolated cell or cluster of elements
+linked to 𝑎). 𝑥 ∈ [𝑎] is a representative name tag.
+
+Definition (Partition of a Set):
+Slicing a set 𝐴 into non-overlapping nonempty cells {𝐴𝑖 | 𝑖 ∈ 𝐼} s.t.:
+⋃︀
+1. Covering: 𝐴 = 𝑖∈𝐼 𝐴𝑖 .
+2. Disjointness: 𝐴𝑖 ∩ 𝐴𝑗 = ∅
+
+∀𝑖 ̸= 𝑗.
+
+Theorem (Equivalence Relations and Partitions):
+Let 𝐴 ̸= ∅:
+1. Equivalence relation ∼ =⇒
+2. Partition {𝐴𝑖 } =⇒
+
+partitions 𝐴 into disjoint class cells [𝑎].
+
+defines equivalence via (𝑎 ∼ 𝑏 ⇐⇒ 𝑎, 𝑏 ∈ 𝐴𝑖 in same cell).
+
+Integers
+Theorem (Fundamental thererties of the Integers Z):
+1. Well-Ordering: ∅ ̸= 𝐴 ⊆ Z+ =⇒ ∃! 𝑚 ∈ 𝐴 s.t. 𝑚 ≤ 𝑎 ∀𝑎 ∈ 𝐴 (every positive set has
+a lowest floor floorboard).
+2. Divisibility: 𝑎 | 𝑏 ⇐⇒ 𝑏 = 𝑎𝑐 for some 𝑐 ∈ Z (𝑎 ̸= 0).
+3. GCD: 𝑑 = gcd(𝑎, 𝑏) =⇒ 𝑑 | 𝑎 ∧ 𝑑 | 𝑏.
+⇐⇒ gcd(𝑎, 𝑏) = 1.
+
+If
+
+𝑒 | 𝑎 ∧ 𝑒 | 𝑏 =⇒ 𝑒 | 𝑑.
+
+Relatively
+
+prime
+
+4. LCM: 𝑙 = lcm(𝑎, 𝑏) =⇒ 𝑎 | 𝑙 ∧ 𝑏 | 𝑙. If 𝑎 | 𝑚 ∧ 𝑏 | 𝑚 =⇒ 𝑙 | 𝑚.
+Product link: gcd(𝑎, 𝑏) · lcm(𝑎, 𝑏) = |𝑎𝑏|. a/b+c/d uses LCM. ??? how important is
+this and how accurate is my pic downloaded (see all points below as well)
+5. Division Algorithm: 𝑎 = 𝑞𝑏 + 𝑟 uniquely, where 0 ≤ 𝑟 < |𝑏|.
+2
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+6. Euclidean Algorithm: Iterative remainder scaling to compute gcd(𝑎, 𝑏):
+𝑟𝑘−2 = 𝑞𝑘 𝑟𝑘−1 + 𝑟𝑘 =⇒ last nonzero remainder 𝑟𝑛 = gcd(𝑎, 𝑏)
+7. Bézout’s Identity: For 𝑎, 𝑏 ∈ 𝑍 and 𝑎2 + 𝑏2 ̸= 0 then ∃𝑥, 𝑦 ∈ Z s.t. gcd(𝑎, 𝑏) = 𝑎𝑥 + 𝑏𝑦.
+??? help with ex
+8. Primes: 𝑝 > 1 with positive divisors {1, 𝑝}.
+Euclid’s Lemma: 𝑝 prime ∧ 𝑝 | 𝑎𝑏 =⇒ 𝑝 | 𝑎 ∨ 𝑝 | 𝑏.
+9. Fundamental Theorem: Unique unique factorization factorization paths:
+𝑛=
+
+𝑠
+∏︁
+
+𝛼1 𝛼2
+𝛼𝑠
+𝑖
+𝑝𝛼
+𝑖 = 𝑝1 𝑝2 · · · 𝑝𝑠
+
+(𝑝1 < 𝑝2 < · · · < 𝑝𝑠 )
+
+𝑖=1
+
+˓→ Comment:
+
+GCD/LCM via Primes: Let 𝑎 =
+gcd(𝑎, 𝑏) =
+
+∏︁ min(𝛼 ,𝛽 )
+𝑖 𝑖
+𝑝𝑖
+
+∏︀ 𝛼𝑖
+∏︀
+𝑝𝑖 and 𝑏 = 𝑝𝛽𝑖 𝑖 :
+
+and
+
+lcm(𝑎, 𝑏) =
+
+∏︁ max(𝛼 ,𝛽 )
+𝑖 𝑖
+𝑝𝑖
+
+Definition (Euler 𝜙-function):
+𝜙(𝑛) = |{𝑎 ∈ Z+ | 𝑎 ≤ 𝑛 ∧ gcd(𝑎, 𝑛) = 1}| (counts total numbers coprime to 𝑛). ??? when
+is this used help with ex same for therom below
+
+Theorem (thererties and Evaluation of 𝜙(𝑛)):
+1. Prime Powers: 𝜙(𝑝𝑎 ) = 𝑝𝑎 − 𝑝𝑎−1 = 𝑝𝑎−1 (𝑝 − 1). Special case a=a yields 𝜙(𝑝) = 𝑝 − 1.
+2. Multiplicativity: 𝜙(𝑎𝑏) = 𝜙(𝑎)𝜙(𝑏) ⇐⇒ gcd(𝑎, 𝑏) = 1.
+∏︀𝑠
+𝛼𝑠
+1
+𝑖 −1
+3. General Formula: 𝑛 = 𝑝𝛼
+=⇒ 𝜙(𝑛) = 𝑖=1 𝑝𝛼
+(𝑝𝑖 − 1).
+1 · · · 𝑝𝑠
+𝑖
+
+Integers modulo n
+Definition (Modular Congruence and Z/𝑛Z):
+Fix 𝑛 ∈ Z+ . Equivalence link on Z:
+𝑎 ≡ 𝑏 (mod 𝑛) ⇐⇒ 𝑛 | (𝑏 − 𝑎)
+Congruence class / Residue cell bucket:
+𝑎
+¯ = [𝑎] = {𝑎 + 𝑘𝑛 | 𝑘 ∈ Z} = {𝑎, 𝑎 ± 𝑛, 𝑎 ± 2𝑛, . . . }
+Modulo grid set: Z/𝑛Z = {0̄, 1̄, . . . , 𝑛 − 1}. Reducing 𝑎 mod 𝑛 maps 𝑎 ↦→ 𝑟 ∈ [0, 𝑛 − 1].
+
+Definition (Modular Arithmetic in Z/𝑛Z):
+𝑎
+¯ + ¯𝑏 = 𝑎 + 𝑏
+
+and
+
+3
+
+𝑎
+¯ · ¯𝑏 = 𝑎𝑏
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+˓→ Comment:
+pendent
+
+of
+
+Quotient Analogy: Operations work identically on the entire class inde-
+
+representative
+
+˓→ Comment:
+
+choice,
+
+analogous
+
+to
+
+fraction
+
+equivalence
+
+in
+
+Q
+
+(e.g.,
+
+1
+2
+
+= 24 ).
+
+Coprimality of Classes: gcd(𝑎, 𝑛) = 1 =⇒ gcd(𝑎 + 𝑘𝑛, 𝑛) = 1 ∀𝑘 ∈ Z (coprimality is
+
+invariant for the entire class cell).
+
+Definition (The Group of Units (Z/𝑛Z)× ):
+Multiplicative subgroup of classes coprime to 𝑛:
+(Z/𝑛Z)× = {¯
+𝑎 ∈ Z/𝑛Z | gcd(𝑎, 𝑛) = 1} =⇒ |(Z/𝑛Z)× |= 𝜙(𝑛)
+
+Theorem (Computing Multiplicative Inverses via Bézout’s Identity):
+gcd(𝑎, 𝑛) = 1 =⇒ 𝑎𝑥 + 𝑛𝑦 = 1 =⇒ 𝑎𝑥 ≡ 1 (mod 𝑛) =⇒ 𝑎
+¯−1 = 𝑥
+¯ in (Z/𝑛Z)× .
+
+Chapter 1
+Binary operations and groups
+Definition (Binary Operation):
+A map ⋆ : 𝐺 × 𝐺 → 𝐺, where we denote ⋆(𝑎, 𝑏) as 𝑎 ⋆ 𝑏.
+• Associative: 𝑎 ⋆ (𝑏 ⋆ 𝑐) = (𝑎 ⋆ 𝑏) ⋆ 𝑐 ∀𝑎, 𝑏, 𝑐 ∈ 𝐺 (grouping numbers differently doesn’t
+change the final result).
+• Commutative:
+2 + 3 = 3 + 2).
+
+𝑎⋆𝑏 = 𝑏⋆𝑎
+
+∀𝑎, 𝑏 ∈ 𝐺
+
+(order
+
+of
+
+elements
+
+does
+
+not
+
+matter,
+
+like
+
+Definition (Group):
+An ordered pair (𝐺, ⋆) closed under a binary operation ⋆ satisfying:
+1. Associative: (𝑎 ⋆ 𝑏) ⋆ 𝑐 = 𝑎 ⋆ (𝑏 ⋆ 𝑐) ∀𝑎, 𝑏, 𝑐 ∈ 𝐺.
+2. Unit element (Identity): ∃! 𝑒 ∈ 𝐺 s.t. 𝑎 ⋆ 𝑒 = 𝑒 ⋆ 𝑎 = 𝑎
+like adding 0 or multiplying by 1).
+
+∀𝑎 ∈ 𝐺 (a do-nothing”element,
+
+3. Inverse: ∀𝑎 ∈ 𝐺, ∃! 𝑎−1 ∈ 𝐺 s.t. 𝑎 ⋆ 𝑎−1 = 𝑎−1 ⋆ 𝑎 = 𝑒 (an element that ”undoes”𝑎).
+Abelian Group:
+
+Commutative condition holds
+
+Theorem (thererties of Groups):
+Let (𝐺, ⋆) be a group:
+1. Identity 𝑒 is strictly unique.
+2. ∀𝑎 ∈ 𝐺, its inverse 𝑎−1 is strictly unique.
+4
+
+⇐⇒ 𝑎 ⋆ 𝑏 = 𝑏 ⋆ 𝑎
+
+∀𝑎, 𝑏 ∈ 𝐺.
+
+MM5020
+
+3. (𝑎−1 )−1 = 𝑎
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+∀𝑎 ∈ 𝐺 (undoing an undo gets you back to the start).
+
+4. (𝑎 ⋆ 𝑏)−1 = 𝑏−1 ⋆ 𝑎−1 (socks-and-shoes rule: to undo putting on socks then shoes,
+you must take off shoes first).
+5. 𝑎1 ⋆ 𝑎2 ⋆ . . . ⋆ 𝑎𝑛 value is independent of bracketing (generalized associative law).
+˓→ Comment:
+
+Operation often written as ∘ or omitted: 𝑎𝑎 . . . 𝑎 = 𝑎𝑛 where 𝑎0 = 1.
+
+Theorem (Cancellation Laws):
+Let 𝑎, 𝑏 ∈ 𝐺. Equations 𝑎𝑥 = 𝑏 and 𝑦𝑎 = 𝑏 have unique solutions for 𝑥, 𝑦 ∈ 𝐺.
+1. Left Cancellation: 𝑎𝑢 = 𝑎𝑣 =⇒ 𝑢 = 𝑣.
+2. Right Cancellation: 𝑢𝑏 = 𝑣𝑏 =⇒ 𝑢 = 𝑣.
+˓→ Comment:
+
+To verify a unique identity or inverse, left-side or right-side check is
+
+sufficient due to cancellation laws.
+
+Definition (Order of an Element):
+The order of 𝑥 ∈ 𝐺 is |𝑥|= min{𝑛 ∈ Z+ | 𝑥𝑛 = 1} (how many times you operate an
+element with itself to reach the identity). If no such 𝑛 exists =⇒ |𝑥|= ∞.
+˓→ Comment:
+
+Note: |𝑥| denotes absolute value for numbers, cardinality for sets, and
+
+period/order for group elements.
+
+Definition (Multiplication Table / Group Table):
+For finite 𝐺 = {𝑔1 , 𝑔2 , . . . , 𝑔𝑛 } with 𝑔1 = 1, the table is an 𝑛 × 𝑛 grid where row 𝑖,
+column 𝑗 entry is 𝑔𝑖 𝑔𝑗 (like a times-table grid for the group).
+
+Dihedral Groups
+Definition (Symmetry):
+Symmetries of a regular 𝑛-gon (𝑛 ≥ 3), denoted 𝐷2𝑛 , track vertex shifts uniquely
+via permutations 𝜎 of {1, 2, . . . , 𝑛} (rigid motions mapping an item onto itself).
+
+Theorem (Calculations in Dihedral Groups):
+1. Rotations: {1, 𝑟, 𝑟2 , . . . , 𝑟𝑛−1 } are distinct ∧ 𝑟𝑛 = 1 =⇒ |𝑟|= 𝑛.
+2. Reflections: |𝑠|= 2
+
+∀.
+
+3. 𝑠 ̸= 𝑟 : ∀𝑖 (reflections turn the polygon over: rotations keep it on the table).
+𝑖
+
+4. Distinct elements setup: 𝑠𝑟𝑖 ̸= 𝑠𝑟𝑗 ∀𝑖 ̸= 𝑗 =⇒
+𝐷2𝑛 = {1, 𝑟, 𝑟2 , . . . , 𝑟𝑛−1 , 𝑠, 𝑠𝑟, 𝑠𝑟2 , . . . , 𝑠𝑟𝑛−1 }
+5
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Unique canonical forms: 𝑠𝑘 𝑟𝑖 for 𝑘 ∈ {0, 1} and 0 ≤ 𝑖 ≤ 𝑛 − 1.
+5. Reflection-rotation flip: 𝑟𝑠 = 𝑠𝑟−1 =⇒ 𝑟 ∧ 𝑠 do not commute.
+6. Generalized flip rule: 𝑟𝑖 𝑠 = 𝑠𝑟−𝑖
+
+Definition (Generators, Relations
+
+∀0 ≤ 𝑖 ≤ 𝑛.
+
+& Presentations):
+
+• Generators: 𝑆 ⊆ 𝐺 =⇒ ∀𝑔 ∈ 𝐺 is a finite product of elements in 𝑆 ∪ 𝑆 −1 (the
+building blocks of the group). Denoted 𝐺 = ⟨𝑆⟩.
+• Relations: Equations satisfied by generators, 𝑅𝑖 = 1.
+• Presentation:
+rules 𝑅𝑖 .
+
+𝐺 = ⟨𝑆 | 𝑅1 , 𝑅2 , . . . , 𝑅𝑚 ⟩
+
+entirely
+
+specifies
+
+group
+
+structure
+
+via
+
+its
+
+Symmetric Groups
+Definition (Symmetric Group 𝑆Ω ):
+The group of all shuffling mappings on a set Ω:
+∼
+=
+
+𝑆Ω = {𝜎 : Ω −
+→ Ω}
+
+under function composition ∘
+
+Theorem (Order and Cycle Decomposition of 𝑆𝑛 ):
+1. Order: |𝑆𝑛 |= 𝑛!
+commute).
+
+(total
+
+ways
+
+to
+
+rearrange
+
+𝑛
+
+distinct
+
+objects,
+
+meaning
+
+they
+
+2. Cycle Decomposition: ∀𝜎 ∈ 𝑆𝑛 splits uniquely into disjoint cycles.
+3. Abelian boundary: 𝑆𝑛 is non-abelian ∀𝑛 ≥ 3.
+˓→ Comment:
+
+Singletons (𝑥) mean 𝜎(𝑥) = 𝑥 (fixed items) and are conventionally omitted.
+
+Definition (Length of a Cycle
+
+& Disjoint Cycles):
+
+A cycle containing 𝑡 items is a 𝑡-cycle. Two cycles are disjoint if they share
+no tracking elements. Disjoint elements allow uniform representation across 𝑆𝑚≥𝑛 .
+
+Theorem (Inverses and Composition in 𝑆𝑛 ):
+1. Inverses: 𝜎 −1 is obtained by reversing the item order inside each individual
+cycle of 𝜎.
+2. Composition Direction: Evaluated strictly right to left following step-by-step
+element tracking maps: (𝜎 ∘ 𝜏 )(𝑥) = 𝜎(𝜏 (𝑥)).
+
+6
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Theorem (Commutativity of Disjoint Cycles):
+If 𝜎, 𝜏 share no items in common
+can happen in any order).
+
+=⇒ 𝜎 ∘ 𝜏 = 𝜏 ∘ 𝜎 (independent rearrangements
+
+Theorem (Order of a Permutation with Equal Cycle Lengths):
+If 𝜎 ∈ 𝑆𝑚 breaks down into disjoint cycles all having length 𝑛 =⇒ |𝜎|= 𝑛, meaning:
+𝜎 𝑛 = id
+
+Matrix Groups
+Definition (Field and 𝐹 × ):
+A structure (𝐹, +, ·) where algebra rules match ordinary numbers:
+1. (𝐹, +) is an abelian group with identity 0.
+2. (𝐹 ∖ {0}, ·) is an abelian group with identity 1, denoted 𝐹 × .
+3. Distributivity: 𝑎 · (𝑏 + 𝑐) = 𝑎𝑏 + 𝑎𝑐 ∀𝑎, 𝑏, 𝑐 ∈ 𝐹 .
+
+Definition (General Linear Group 𝐺𝐿𝑛 (𝐹 )):
+The group of all grid-transformations that don’t flatten the space to zero:
+𝐺𝐿𝑛 (𝐹 ) = {𝐴 ∈ 𝑀𝑛×𝑛 (𝐹 ) | det(𝐴) ̸= 0}
+
+Theorem (Orders of Finite Fields and 𝐺𝐿𝑛 (𝐹 )):
+Let 𝐹 be a finite field.
+1. Size bound: |𝐹 |= 𝑞 = 𝑝𝑚 (𝑝 prime, 𝑚 ∈ Z+ ).
+2. Total matrix invertible states count:
+|𝐺𝐿𝑛 (𝐹 )|=
+
+𝑛−1
+∏︁
+
+(𝑞 𝑛 − 𝑞 𝑖 ) = (𝑞 𝑛 − 1)(𝑞 𝑛 − 𝑞) · · · (𝑞 𝑛 − 𝑞 𝑛−1 )
+
+𝑖=0
+
+The Quaternion Group
+Definition (Quaternion Group 𝑄8 ):
+A 3D rotational analogue non-abelian system of size |𝑄8 |= 8:
+𝑄8 = {±1, ±𝑖, ±𝑗, ±𝑘}
+Rules:
+7
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+1. 1 · 𝑎 = 𝑎 · 1 = 𝑎 ∀𝑎 ∈ 𝑄8 .
+2. (−1)2 = 1 ∧ (−1)𝑎 = 𝑎(−1) = −𝑎
+
+∀𝑎 ∈ 𝑄8 .
+
+3. Square boundaries: 𝑖2 = 𝑗 2 = 𝑘 2 = −1.
+4. Cross products (clock rule):
+𝑖𝑗𝐴𝑛𝑑 = 𝑘, 𝐴𝑛𝑑𝑗𝑘𝐴𝑛𝑑 = 𝑖, 𝐴𝑛𝑑𝑘𝑖𝐴𝑛𝑑 = 𝑗
+𝑗𝑖𝐴𝑛𝑑 = −𝑘, 𝐴𝑛𝑑𝑘𝑗𝐴𝑛𝑑 = −𝑖, 𝐴𝑛𝑑𝑖𝑘𝐴𝑛𝑑 = −𝑗
+
+Homomorphisms and Isomorphisms
+Definition (Homomorphism and Isomorphism):
+Let (𝐺, ⋆) and (𝐻, ◇) be structural groups.
+1. Map 𝜙 : 𝐺 → 𝐻 is a
+
+homomorphism
+
+if it respects operations: 𝜙(𝑥 ⋆ 𝑦) = 𝜙(𝑥) ◇ 𝜙(𝑦)
+
+(perfect transformation translating tracking paths consistently).
+2. Map
+
+is
+
+an
+
+isomorphism
+
+(∼
+=)
+
+if it is a structural homomorphism and a
+perfect 1-to-1 match (bijection). 𝐺 ∼
+= 𝐻 =⇒ identical groups wearing different
+names.
+𝜙
+
+Theorem (Invariance of Abelian thererty under Morphisms):
+Let 𝜙 : 𝐺 → 𝐻 be a homomorphism:
+1. 𝐺 ∼
+= 𝐻 =⇒ (𝐺 abelian ⇐⇒ 𝐻 abelian).
+2. 𝜙(𝐺) = 𝐻 (surjective) ∧ 𝐺 abelian =⇒ 𝐻 abelian.
+
+Theorem (Group Isomorphism thererties):
+1. ∼
+= defines a valid equivalence relation on any collection of groups.
+2. |Δ|= |Ω| =⇒ 𝑆Δ ∼
+= 𝑆Ω .
+
+Theorem (Basic thererties of Homomorphisms):
+Every group homomorphism 𝜙 : 𝐺 → 𝐻 satisfies:
+1. 𝜙(1𝐺 ) = 1𝐻
+2. 𝜙(𝑥−1 ) = 𝜙(𝑥)−1
+
+Theorem (Finite Symmetric Group Isomorphisms):
+𝑆Δ ∼
+= 𝑆Ω ⇐⇒ |Δ|= |Ω|.
+
+Theorem (Classification of Groups of Order 6):
+
+8
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Every group of order 6 falls into exactly one of two categories:
+1. Non-abelian case: 𝐺 ∼
+= 𝑆3 ∼
+= 𝐷6 ∼
+= 𝐺𝐿2 (F2 ).
+2. Abelian case: 𝐺 ∼
+= Z/6Z.
+
+Definition (Isomorphism with cyclic gorups):
+A group 𝐺 is isomorphic to the Cyclic Group of Order 𝑛 (𝐶𝑛 ) iff it contains
+an element of order 𝑛:
+𝐺∼
+= 𝐶𝑛 ⇐⇒ ∃𝑥 ∈ 𝐺 s.t. |𝑥|= 𝑛
+
+Definition (Isomorphisms with elementary abelian p-groups):
+A group 𝐺 is isomorphic to the Elementary Abelian 𝑝-group of rank 𝑘 (𝑉𝑝𝑘 ) iff
+its total order is 𝑝𝑘 and every non-identity element has an order of 𝑝:
+𝐺∼
+= (Z/𝑝Z)𝑘 ⇐⇒ |𝐺|= 𝑝𝑘
+
+∧
+
+∀𝑥 ∈ 𝐺 ∖ {𝑒},
+
+|𝑥|= 𝑝
+
+where 𝑝 is a prime number. For 𝑝 = 2, 𝑘 = 2, this specifies the Klein Four-Group
+(𝑉4 ).
+
+Theorem (Invariants under Isomorphism):
+∼
+=
+
+𝜙:𝐺−
+→ 𝐻 =⇒
+
+structural preservation thererties match:
+
+1. Size invariant: |𝐺|= |𝐻|.
+2. Commutativity matches.
+3. Orders match: |𝑥|= |𝜙(𝑥)|.
+
+Theorem (Isomorphism Criteria via Presentations):
+Let group G have generators with relations s.t 𝐺 = ⟨𝑠1 , . . . , 𝑠𝑚 | ℛ⟩ have size |𝐺|= 𝑛.
+If target maps them to 𝑟𝑖 ∈ 𝐻, where H is another Group, that also satisfy
+relations ℛ under assignment 𝑠𝑖 ↦→ 𝑟𝑖 :
+1. ∃!
+
+homomorphism 𝜙 : 𝐺 → 𝐻 mapping 𝜙(𝑠𝑖 ) = 𝑟𝑖 .
+
+2. If all generators 𝑟𝑖
+onto (surjective).
+3. If 𝜙 is onto
+
+reaches the entire group H, i.e ⟨𝑟1 , . . . , 𝑟𝑚 ⟩ = 𝐻 =⇒ 𝜙 is
+
+∧ |𝐻|= 𝑛 =⇒ 𝐺 ∼
+= 𝐻 (finite).
+
+Group Actions
+Definition (Group Action):
+A tracking map 𝐺 × 𝐴 → 𝐴 (elements of group 𝐺 move or rearrange points on
+a board 𝐴 dynamically), satisfying:
+1. Compatibility: 𝑔1 · (𝑔2 · 𝑎) = (𝑔1 𝑔2 ) · 𝑎
+
+∀𝑔1 , 𝑔2 ∈ 𝐺, 𝑎 ∈ 𝐴.
+9
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+2. Identity: 1 · 𝑎 = 𝑎 ∀𝑎 ∈ 𝐴.
+
+Theorem (Permutation Representation of an Action):
+Let 𝐺 act on 𝐴. Each 𝑔 ∈ 𝐺 induces a map 𝜎𝑔 (𝑎) = 𝑔 · 𝑎:
+1. Permutation thererty: 𝜎𝑔 ∈ 𝑆𝐴
+
+∀𝑔 ∈ 𝐺.
+
+2. Permutation Representation:
+group homomorphism.
+
+Map
+
+𝜙 : 𝐺 → 𝑆𝐴
+
+defined
+
+by
+
+𝜙(𝑔) = 𝜎𝑔
+
+is
+
+a
+
+valid
+
+Definition (Faithful Actions and Kernels):
+Let 𝐺 act on
+homomorphism).
+
+𝐴
+
+with
+
+structural
+
+representation
+
+𝜙 : 𝐺 → 𝑆𝐴
+
+(where
+
+phi
+
+is
+
+a
+
+1. Kernel: Subgroup of elements that cause zero motion:
+ker(𝜙) = {𝑔 ∈ 𝐺 | 𝑔 · 𝑎 = 𝑎
+2. Faithful Action: Different group
+⇐⇒ ker(𝜙) = {1} (𝜙 is injective).
+
+elements
+
+∀𝑎 ∈ 𝐴}
+always
+
+cause
+
+different
+
+moves
+
+Chapter 2
+Subgroups
+˓→ Comment:
+
+Methods to decode structure:
+
+1. Sub-structures: Subsets satisfying identical axioms (𝐻 ≤ 𝐺, subrings, subspaces).
+2. Quotients: Homomorphic maps onto smaller targets (𝐺 → 𝐺/𝑁 ).
+
+Definition (Subgroup):
+𝐻 ⊆ 𝐺 is a
+
+subgroup
+
+(𝐻 ≤ 𝐺)
+
+⇐⇒ 𝐻 ̸= ∅ ∧ ∀𝑥, 𝑦 ∈ 𝐻 =⇒ 𝑥𝑦 ∈ 𝐻 ∧ 𝑥−1 ∈ 𝐻. I.e closure
+
+and inverse (identity and associativity comes for free due to the parent group
+and a subset also having the same thererties).
+˓→ Comment:
+
+Operation restriction
+
+−1
+=⇒ 1𝐺 = 1𝐻 ∈ 𝐻 ∧ (𝑥)−1
+𝐻 = (𝑥)𝐺 .
+
+Theorem (The Subgroup Criterion):
+𝐻 ≤ 𝐺 ⇐⇒ 𝐻 ̸= ∅ ∧ (∀𝑥, 𝑦 ∈ 𝐻 =⇒ 𝑥𝑦 −1 ∈ 𝐻).
+Finite Case Constraint: If |𝐻|< ∞, then 𝐻 ≤ 𝐺 ⇐⇒ 𝐻 ̸= ∅ ∧ (∀𝑥, 𝑦 ∈ 𝐻 =⇒ 𝑥𝑦 ∈ 𝐻).
+˓→ Comment:
+
+|𝐻|< ∞ ∧ 𝑥 ∈ 𝐻 =⇒ 𝑥𝑎 = 𝑥𝑏 (𝑏 > 𝑎) =⇒ 𝑥𝑏−𝑎 = 1 ∈ 𝐻. Let 𝑛 = 𝑏 − 𝑎 =⇒ |𝑥|= 𝑛 =⇒
+
+𝑥−1 = 𝑥𝑛−1 ∈ 𝐻.
+
+10
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Centralizers, normalizers, stabilizers, kernals
+Definition (Centralizer of 𝐴 in 𝐺):
+Let ∅ ̸= 𝐴 ⊆ 𝐺. The centralizer of 𝐴 in 𝐺 is some elements in G must commute
+with every single element in A individually:
+𝐶𝐺 (𝐴) = {𝑔 ∈ 𝐺 | 𝑔𝑎𝑔 −1 = 𝑎
+If 𝐴 = {𝑎} ( singleton )
+
+∀𝑎 ∈ 𝐴} = {𝑔 ∈ 𝐺 | 𝑔𝑎 = 𝑎𝑔
+
+∀𝑎 ∈ 𝐴}
+
+=⇒ 𝐶𝐺 (𝑎). Note 𝑎𝑛 ∈ 𝐶𝐺 (𝑎) ∀𝑛 ∈ Z.
+
+Definition (Center of 𝐺):
+The
+G:
+
+center of 𝐺
+
+is all elements in G that commute with the the entire gorup
+𝑍(𝐺) = {𝑔 ∈ 𝐺 | 𝑔𝑥 = 𝑥𝑔
+
+˓→ Comment:
+
+∀𝑥 ∈ 𝐺}
+
+Structural Note: Specialized case: 𝑍(𝐺) = 𝐶𝐺 (𝐺) =⇒ 𝑍(𝐺) ≤ 𝐺.
+
+Definition (Normalizer of 𝐴 in 𝐺):
+Let ∅ ̸= 𝐴 ⊆ 𝐺 and conjugate set 𝑔𝐴𝑔 −1 = {𝑔𝑎𝑔 −1 | 𝑎 ∈ 𝐴}. The normalizer of 𝐴 in 𝐺
+is that elements don’t need to commute with each individual element in A.
+Instead, they commute with the set A as a whole, which means they can
+scramble (permute) the elements inside A:
+𝑁𝐺 (𝐴) = {𝑔 ∈ 𝐺 | 𝑔𝐴𝑔 −1 = 𝐴}
+
+Theorem (Normalizer Subgroup thererty):
+∅ ̸= 𝐴 ⊆ 𝐺 =⇒ 𝑁𝐺 (𝐴) ≤ 𝐺.
+˓→ Comment:
+
+Centralizer vs. Normalizer Inclusion: 𝐶𝐺 (𝐴) ≤ 𝑁𝐺 (𝐴)
+
+Definition (Stabilizer and Kernel of an Action):
+Let 𝐺 act on 𝑆.
+1. Stabilizer of 𝑠 ∈ 𝑆: 𝐺𝑠 = {𝑔 ∈ 𝐺 | 𝑔 · 𝑠 = 𝑠}.
+2. Kernel of action: ker = {𝑔 ∈ 𝐺 | 𝑔 · 𝑠 = 𝑠 ∀𝑠 ∈ 𝑆}.
+
+Theorem (Stabilizer and Kernel Subgroup thererty):
+If 𝐺 acts on 𝑆 =⇒ 𝐺𝑠 ≤ 𝐺
+
+∀𝑠 ∈ 𝑆 ∧ ker ≤ 𝐺.
+
+11
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Theorem (Structural Derivations via Actions):
+Let 𝒫(𝐺) be the power set of 𝐺 (all possible subsets).
+1. The Normalizer as a Stabilizer: Conjugation action 𝐺×𝒫(𝐺) → 𝒫(𝐺) via 𝑔·𝐵 = 𝑔𝐵𝑔 −1 :
+𝑁𝐺 (𝐴) = 𝐺𝐴 = {𝑔 ∈ 𝐺 | 𝑔𝐴𝑔 −1 = 𝐴} =⇒ 𝑁𝐺 (𝐴) ≤ 𝐺
+2. The Centralizer as an Action Kernel: Define a new action 𝑁𝐺 (𝐴) × 𝐴 → 𝐴 via
+𝑔 · 𝑎 = 𝑔𝑎𝑔 −1 :
+ker = {𝑔 ∈ 𝑁𝐺 (𝐴) | 𝑔𝑎𝑔 −1 = 𝑎 ∀𝑎 ∈ 𝐴} = 𝐶𝐺 (𝐴) =⇒ 𝐶𝐺 (𝐴) ≤ 𝑁𝐺 (𝐴) ≤ 𝐺
+3. The Center as a Global Kernel: Conjugation action 𝐺 × 𝐺 → 𝐺 via 𝑔 · 𝑥 = 𝑔𝑥𝑔 −1 :
+ker = {𝑔 ∈ 𝐺 | 𝑔𝑥𝑔 −1 = 𝑥
+
+∀𝑥 ∈ 𝐺} = 𝑍(𝐺) =⇒ 𝑍(𝐺) ≤ 𝐺
+
+Cyclic groups and subgroups
+Definition (Cyclic Group):
+𝐻 is
+
+cyclic
+
+if generated by one element 𝑥 ∈ 𝐻.
+
+• Multiplicative: 𝐻 = ⟨𝑥⟩ = {𝑥𝑛 | 𝑛 ∈ Z}.
+• Additive: 𝐻 = ⟨𝑥⟩ = {𝑛𝑥 | 𝑛 ∈ Z}.
+𝑥 is a
+
+generator
+
+˓→ Comment:
+
+of 𝐻.
+
+Basic thererties of Cyclic Groups:
+
+1. Multiple Generators: ⟨𝑥⟩ = ⟨𝑥−1 ⟩.
+2. Commutativity: Cyclic groups are abelian: 𝑥𝑎 𝑥𝑏 = 𝑥𝑎+𝑏 = 𝑥𝑏 𝑥𝑎 .
+3. Elements vs Exponents: ⟨𝑥⟩ contains structural group elements (mod n), not exponents.
+Distinct exponents can yield identical elements (e.g., in ⟨𝑖⟩ ⊆ C× , |𝑖|= 4 =⇒ 𝑖1 = 𝑖5 = 𝑖9 ).
+
+Up to isomorphism, a cyclic group of finite order 𝑛 is unique (Z/𝑛Z), and an
+infinite cyclic group is unique (Z).
+Theorem (Subgroups of Cyclic Groups):
+Let 𝐻 = ⟨𝑥⟩.
+1. 𝐾 ≤ 𝐻 =⇒ 𝐾 is cyclic. 𝐾 = {1} or 𝐾 = ⟨𝑥𝑑 ⟩ where 𝑑 = min{𝑚 ∈ Z+ | 𝑥𝑚 ∈ 𝐾}.
+2. If |𝐻|= 𝑛 < ∞ ∧ 𝐾 ≤ 𝐻 =⇒ 𝐾 = ⟨𝑥𝑑 ⟩ where 𝑑 | 𝑛 ∧ |𝐾|= 𝑛𝑑 .
+
+Definition (Maximal subgorup):
+A subgroup 𝑀 of a group 𝐺 is called a Maximal Subgroup if 𝑀 ̸= 𝐺 and the
+only subgroups containing 𝑀 are 𝑀 and 𝐺 themselves:
+𝑀 <𝐺
+
+∧
+
+(∀𝐾 ≤ 𝐺,
+
+𝑀 ≤ 𝐾 ≤ 𝐺 =⇒ 𝐾 = 𝑀
+12
+
+∨
+
+𝐾 = 𝐺)
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Theorem (Subgroup Inclusion Criteria for Cyclic Groups):
+Let 𝐺 = ⟨𝑥⟩ be a finite cyclic group. The subgroup ⟨𝑥𝑘 ⟩ is contained within the
+subgroup ⟨𝑥𝑎 ⟩ iff 𝑎 divides 𝑘 in Z:
+⟨𝑥𝑘 ⟩ ≤ ⟨𝑥𝑎 ⟩ ⇐⇒ 𝑎 | 𝑘
+
+˓→ Comment:
+
+𝐻∼
+= 𝑍𝑛 ∼
+= Z/𝑛Z if |𝐻|= 𝑛, and 𝐻 ∼
+= Z if |𝐻|= ∞.
+
+Theorem (Orders of Powers of Generators):
+Let 𝑥 ∈ 𝐺 and 𝑎 ∈ Z ∖ {0}.
+1. |𝑥|= ∞ =⇒ |𝑥𝑎 |= ∞.
+𝑛
+2. |𝑥|= 𝑛 < ∞ =⇒ |𝑥𝑎 |= gcd(𝑛,𝑎)
+.
+
+3. 𝑎 | 𝑛 =⇒ |𝑥𝑎 |= 𝑛𝑎 .
+
+Theorem (Powers of Cycles application):
+Let 𝜎 be a cycle of length 𝑚 in the symmetric group 𝑆𝑛 . For any integer 𝑘,
+the permutation 𝜎 𝑘 is a product of gcd(𝑚, 𝑘) disjoint cycles, each of which has
+length:
+𝑚
+gcd(𝑚, 𝑘)
+
+Theorem (Generators of Cyclic Groups):
+Let 𝐻 = ⟨𝑥⟩.
+1. |𝑥|= ∞ =⇒ 𝐻 = ⟨𝑥𝑎 ⟩ ⇐⇒ 𝑎 = ±1.
+2. |𝑥|= 𝑛 < ∞ =⇒ 𝐻 = ⟨𝑥𝑎 ⟩ ⇐⇒ gcd(𝑎, 𝑛) = 1. Total generators = 𝜙(𝑛).
+
+Theorem (Subgroup Structure of Cyclic Groups):
+Let 𝐻 = ⟨𝑥⟩.
+1. 𝐾 ≤ 𝐻 =⇒ 𝐾 = ⟨𝑥𝑑 ⟩ where 𝑑 = min{𝑚 ∈ Z+ | 𝑥𝑚 ∈ 𝐾} or 𝐾 = {1}.
+2. |𝐻|= ∞and if a and b are non negative and 𝑎 ̸= 𝑏 =⇒ ⟨𝑥𝑎 ⟩ ̸= ⟨𝑥𝑏 ⟩ for 𝑎, 𝑏 ≥ 0.
+⟨𝑥𝑚 ⟩ = ⟨𝑥|𝑚| ⟩ =⇒ bijection between nontrivial subgroups and Z+ , namely betweem
+k that genereates < 𝑥𝑘 > and 𝑘𝑍.
+3. |𝐻|= 𝑛 < ∞ =⇒ ∀𝑎 | 𝑛, ∃! subgroup of each divisor a 𝐾 ≤ 𝐻 s.t. |𝐾|= 𝑎, where
+𝐾 = ⟨𝑥𝑛/𝑎 ⟩. If one tries to divise by m, where m isn’t a divisor of n then
+⟨𝑥𝑚 ⟩ = ⟨𝑥gcd(𝑛,𝑚) ⟩ =⇒ bijection between subgroups and divisors of 𝑛.
+
+13
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Theorem (Closure under containment):
+Let 𝐺 be a group, and let 𝑋 ≤ 𝐺. If an element 𝑎 belongs to 𝑋, then the
+cyclic subgroup generated by 𝑎 is a subgroup of 𝑋, that is:
+𝑎 ∈ 𝑋 =⇒ ⟨𝑎⟩ ≤ 𝑋
+
+Definition (Cyclic Group of Order 4):
+(𝐶4 ) is a group generated by a single element of order 4:
+𝐶4 = ⟨𝑥 | 𝑥4 = 1⟩ = {1, 𝑥, 𝑥2 , 𝑥3 }
+where ∃𝑥 ∈ 𝐶4 such that |𝑥|= 4.
+
+Definition (Klein Four-Group):
+(𝑉4 ) is the smallest non-cyclic group, structurally equivalent to the direct product
+𝐶2 × 𝐶2 :
+𝑉4 = ⟨𝑎, 𝑏 | 𝑎2 = 1, 𝑏2 = 1, 𝑎𝑏 = 𝑏𝑎⟩ = {1, 𝑎, 𝑏, 𝑎𝑏}
+where every non-identity element satisfies 𝑥2 = 1.
+
+Theorem (Classification of Groups of Order 4):
+Any group 𝐺 with order |𝐺|= 4 is isomorphic to either the cyclic group 𝐶4 or
+the Klein four-group 𝑉4 , otherwise it is not a group of order 4 (including cyclic).
+
+Subgroups genereated by subsets of a group
+Theorem (Intersection of Subgroups):
+If 𝒜 ̸= ∅ ∧ 𝐻 ≤ 𝐺; following is also a subgroup of G ∀𝐻 ∈ 𝒜 =⇒
+
+⋂︀
+
+𝐻∈𝒜 𝐻 ≤ 𝐺.
+
+Definition (Subgroup Generated by a Subset):
+Let 𝐴 ⊆ 𝐺. The
+
+subgroup generated by 𝐴
+⟨𝐴⟩ =
+
+⋂︁
+
+is:
+𝐻
+
+𝐴⊆𝐻
+𝐻≤𝐺
+
+⟨𝐴⟩ ≤ 𝐺 is the unique minimal subgroup containing 𝐴 =⇒ 𝐴 ⊆ 𝐾 ≤ 𝐺 =⇒ ⟨𝐴⟩ ≤ 𝐾.
+˓→ Inntuition:
+• Top-Down:
+
+The Top-Down vs. Bottom-Up Approach:
+⋂︀
+
+𝐻 proves existence and uniqueness of the minimal subgroup.
+
+• Bottom-Up: Constructive characterization defining elements explicitly via words.
+
+14
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+¯
+Definition (The Set of Words 𝐴):
+Let 𝐴 ⊆ 𝐺. The set of
+
+words
+
+𝐴¯ is:
+
+𝐴¯ = {𝑎𝜖11 𝑎𝜖22 · · · 𝑎𝜖𝑛𝑛 | 𝑛 ∈ Z≥0 , 𝑎𝑖 ∈ 𝐴, 𝜖𝑖 = ±1}
+Convention: 𝐴 = ∅ =⇒ 𝐴¯ = {1}.
+
+Theorem (Constructive Characterization of ⟨𝐴⟩):
+𝐴¯ = ⟨𝐴⟩
+
+˓→ Comment:
+form:
+
+Simplification
+
+and
+
+Special
+
+Cases:
+
+By
+
+simplifying
+
+𝐴¯
+
+=⇒
+
+reduced
+
+word
+
+𝛼𝑛
++
+1 𝛼2
+⟨𝐴⟩ = {𝑎𝛼
+1 𝑎2 · · · 𝑎𝑛 | 𝑎𝑖 ∈ 𝐴, 𝛼𝑖 ∈ Z, 𝑎𝑖 ̸= 𝑎𝑖+1 , 𝑛 ∈ Z }
+𝛼
+
+1
+𝑘
+• Abelian Case: 𝐺 abelian ∧ 𝐴 = {𝑎1 , . . . , 𝑎𝑘 } =⇒ ⟨𝐴⟩ = {𝑎𝛼
+1 · · · 𝑎𝑘 | 𝛼𝑖 ∈ Z}.
+
+• Finite Abelian Bound: 𝐺 abelian ∧ |𝑎𝑖 |= 𝑑𝑖 < ∞ =⇒ 0 ≤ 𝛼𝑖 < 𝑑𝑖 : |⟨𝐴⟩|≤ 𝑑1 𝑑2 · · · 𝑑𝑘
+• Non-Abelian Case: Complex structural expansion; cannot collect bases cleanly.
+
+˓→ Comment:
+
+Add element y to cycle <x>:
+
+• Centralizer Extension: 𝑦 ∈ 𝐶𝐺 (𝑥) =⇒ ⟨𝑥, 𝑦⟩ is abelian
+• Normalizer Extension: 𝑦 ∈ 𝑁𝐺 (⟨𝑥⟩) =⇒
+not be abelian therfor.
+
+=⇒ |⟨𝑥, 𝑦⟩|≤ |𝑥||𝑦|.
+
+preserves cycle layout but might permute and
+
+Chapter 3
+Quotient Groups and Homomorphisms
+Definition (Fibers of a Homomorphism):
+Let 𝜙 : 𝐺 → 𝐻 be a homomorphism. The
+
+fiber
+
+over 𝑎 ∈ Im(𝜙) ⊆ 𝐻 is:
+
+𝑋𝑎 = 𝜙−1 (𝑎) = {𝑔 ∈ 𝐺 | 𝜙(𝑔) = 𝑎}
+
+˓→ Inntuition:
+
+Visualizing the Partition: Fibers partition the domain 𝐺 into disjoint blocks,
+
+each projecting under 𝜙 to a single target point in 𝐻.
+
+Theorem (Fiber Multiplication and Quotient Structure):
+Target operations induce a valid group structure on the set of fibers. Let 𝑋𝑎 , 𝑋𝑏
+be fibers over 𝑎, 𝑏 ∈ 𝐻:
+𝑋𝑎 𝑋𝑏 = 𝑋𝑎𝑏
+Group thererties are inherited from 𝐻:
+15
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+1. Associativity: (𝑋𝑎 𝑋𝑏 )𝑋𝑐 = 𝑋(𝑎𝑏)𝑐 = 𝑋𝑎(𝑏𝑐) = 𝑋𝑎 (𝑋𝑏 𝑋𝑐 ).
+2. Identity: Identity fiber is 𝑋1𝐻 = 𝜙−1 (1𝐻 ).
+3. Inverses: (𝑋𝑎 )−1 = 𝑋𝑎−1 = 𝜙−1 (𝑎−1 ).
+This group of fibers is the
+
+quotient group
+
+of 𝐺, and (𝐺/ker 𝜙) ∼
+= Im(𝜙) ≤ 𝐻.
+
+Definition (Kernel of a Homomorphism):
+The
+
+kernel of 𝜙
+
+is the fiber mapping to the codomain identity 1𝐻 :
+ker 𝜙 = {𝑔 ∈ 𝐺 | 𝜙(𝑔) = 1} = 𝜙−1 (1𝐻 )
+
+Theorem (Basic thererties of Homomorphisms):
+Let 𝜙 : 𝐺 → 𝐻 be a homomorphism:
+1. 𝜙(1𝐺 ) = 1𝐻
+2. 𝜙(𝑔 −1 ) = 𝜙(𝑔)−1
+3. 𝜙(𝑔 𝑛 ) = 𝜙(𝑔)𝑛
+4. ker 𝜙 ≤ 𝐺
+5. Im(𝜙) ≤ 𝐻
+
+Definition (Quotient Group 𝐺/𝐾):
+Let
+
+𝐾 = ker 𝜙.
+
+multiplication:
+
+The
+
+quotient group
+𝑋𝑌 = 𝜙−1 (𝑎𝑏)
+
+𝐺/𝐾
+
+consists
+
+of
+
+the
+
+where 𝑋 = 𝜙−1 (𝑎), 𝑌 = 𝜙−1 (𝑏)
+
+16
+
+fibers
+
+of
+
+𝜙,
+
+under
+
+MM5020
+
+˓→ Comment:
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Algebraic Structural Notes:
+
+• Identity element 1𝐺/𝐾 = 𝐾.
+• Elements are translates (cosets) of 𝐾, collapsing 𝐾 to the identity via equivalence
+mod 𝐾.
+• Direct construction: 𝑎 ∈ 𝑋, 𝑏 ∈ 𝑌 =⇒ 𝑋𝑌 = unique fiber containing 𝑎𝑏.
+
+Theorem (Fibers as Cosets):
+Let 𝐾 = ker 𝜙 and fiber 𝑋 = 𝜙−1 (𝑎). For any fixed 𝑢 ∈ 𝑋:
+𝑋 = 𝑢𝐾 = 𝐾𝑢 = {𝑢𝑘 | 𝑘 ∈ 𝐾}
+
+Definition (Left and Right Cosets):
+Let 𝑁 ≤ 𝐺 and 𝑔 ∈ 𝐺:
+• Left coset: 𝑔𝑁 = {𝑔𝑛 | 𝑛 ∈ 𝑁 },
+𝑥 ∈ 𝑔𝑁 acts as a
+
+˓→ Inntuition:
+
+representative
+
+Right coset: 𝑁 𝑔 = {𝑛𝑔 | 𝑛 ∈ 𝑁 }.
+for that coset.
+
+It is like a shifted copy of the subset.
+
+Theorem (Cosets contains representative):
+Let 𝐻 ≤ 𝐺. ∀𝑔 ∈ 𝐺, the coset 𝐻𝑔 contains its representative element 𝑔. That is,
+since 1 ∈ 𝐻, it follows that 1 · 𝑔 = 𝑔 ∈ 𝐻𝑔.
+
+Theorem (Generators of cosets):
+Let 𝐻 ≤ 𝐺 and let 𝑥, 𝑦 ∈ 𝐺. If 𝑥 ∈ 𝑦𝐻, then the left cosets generated by 𝑥 and
+𝑦 are identical, i.e., 𝑥𝐻 = 𝑦𝐻.
+
+Theorem (Well-Defined Quotient Operation via Cosets):
+Let 𝐾 = ker 𝜙. The set of left cosets (set of fibers) 𝐺/𝐾 forms a group (similar
+to Im) under:
+(𝑢𝐾) ∘ (𝑣𝐾) = (𝑢𝑣)𝐾
+Well-defined: 𝑢1 ∈ 𝑢𝐾 ∧ 𝑣1 ∈ 𝑣𝐾 =⇒ 𝑢1 𝑣1 ∈ (𝑢𝑣)𝐾 =⇒ 𝑢1 𝑣1 𝐾 = 𝑢𝑣𝐾.
+˓→ Comment:
+
+¯ = 𝐺/𝐾
+Bar Notation for Quotient Elements: Coset unification: 𝑢
+¯ = 𝑢𝐾 =⇒ 𝐺
+
+with operation:
+𝑢
+¯ · 𝑣¯ = 𝑢𝑣
+
+˓→ Comment:
+
+The
+
+Well-Definedness
+
+Condition
+
+for
+
+Arbitrary
+
+Subgroups:
+
+Coset
+
+space
+
+multiplication (𝑢𝑁 )(𝑣𝑁 ) = (𝑢𝑣)𝑁 fails for arbitrary 𝑁 ≤ 𝐺 due to representative dependency. A
+
+17
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Figur 1: Coset multiplication in 𝐺/𝐾 computed via independent representative points
+𝑢 ∈ 𝑋 and 𝑣 ∈ 𝑌 mapping to 𝑎𝑏 ∈ 𝐻.
+group structure forms ⇐⇒ 𝑁 is the kernel of a homomorphism, which uniquely characterizes
+normal subgroups.
+
+Theorem (Coset Partition thererty):
+Two elements u and v land in the exact same shifted neighborhood (coset) iff
+the distanceör relative step between them lives inside the base subgroup N. Left
+cosets of 𝑁 ≤ 𝐺 partition 𝐺, satisfying:
+𝑢𝑁 = 𝑣𝑁 ⇐⇒ 𝑣 −1 𝑢 ∈ 𝑁
+
+Theorem (Normality and Well-Defined Coset Multiplication):
+Let 𝑁 ≤ 𝐺: then (𝑢𝑁 )(𝑣𝑁 ) = (𝑢𝑣)𝑁 is well-defined ⇐⇒ 𝑔𝑛𝑔 −1 ∈ 𝑁 ∀𝑔 ∈ 𝐺, 𝑛 ∈ 𝑁 . can only
+multiply shifted neighborhoods (cosets) cleanly if the base subgroup N is normal.
+Well-definedness endows 𝐺/𝑁 with a group structure where 1𝐺/𝑁 = 1𝑁 ∧(𝑔𝑁 )−1 = 𝑔 −1 𝑁 .
+
+Definition (Normal Subgroup):
+A subgroup 𝑁 ≤ 𝐺 is normal in 𝐺 (denoted 𝑁 ▷ 𝐺) if:
+𝑔𝑁 𝑔 −1 ⊆ 𝑁
+
+∀𝑔 ∈ 𝐺
+
+Equivalently, this structural containment means that conjugating any element of
+the subgroup by any element of the parent group forces the result to remain
+invariant within the subgroup.
+
+Theorem (Equivalences of Normality):
+18
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Let 𝑁 ≤ 𝐺. The following are equivalent:
+1. 𝑁 ▷ 𝐺
+2. 𝑁𝐺 (𝑁 ) = 𝐺
+3. 𝑔𝑁 = 𝑁 𝑔
+
+∀𝑔 ∈ 𝐺
+
+4. (𝑢𝑁 )(𝑣𝑁 ) = (𝑢𝑣)𝑁 is well-defined
+5. 𝑔𝑁 𝑔 −1 ⊆ 𝑁
+
+∀𝑔 ∈ 𝐺
+
+Theorem (Normality via Kernels):
+𝑁 ▷ 𝐺 ⇐⇒ 𝑁 = ker 𝜙 for some homomorphism 𝜙.
+
+Cosets and Lagrange’s Therom
+Definition (Index of a Subgroup and Lagranges Therom):
+For any subgroup 𝐻 ≤ 𝐺, the number of left cosets (𝑖𝑛𝑑𝑒𝑥) of 𝐻 in 𝐺, denoted
+|𝐺|
+by |𝐺 : 𝐻|. For finite groups, |𝐺 : 𝐻|= |𝐻|
+, i.e the order of H divides G perfectly.
+
+Theorem (Tower Rule / Transitivity of Index):
+Let 𝐺 be a finite group, and let 𝐻 and 𝐾 be subgroups of 𝐺 such
+𝐻 ≤ 𝐾 ≤ 𝐺. Then the index of 𝐻 in 𝐺 satisfies the multiplicative relation:
+
+that
+
+[𝐺 : 𝐻] = [𝐺 : 𝐾][𝐾 : 𝐻]
+
+Theorem (Orders of Elements and Prime Groups):
+This states that the total size of a group strictly controls the behavior of its
+individual elements and completely forces the structure of the group if its size
+is a prime number.
+⃒
+⃒
+1. For any 𝑥 ∈ 𝐺, |𝑥| ⃒ |𝐺|. Consequently, 𝑥|𝐺| = 1 for all 𝑥 ∈ 𝐺.
+2. If |𝐺|= 𝑝 (where 𝑝 is prime), then 𝐺 is cyclic
+
+=⇒ 𝐺 ∼
+= 𝑍𝑝 .
+
+Theorem (Fermat’s Little Theorem):
+Let 𝑝 be a prime number. For any integer 𝑎 such that 𝑝 - 𝑎:
+𝑎𝑝−1 ≡ 1 (mod 𝑝)
+Alternatively, for any integer 𝑎:
+𝑎𝑝 ≡ 𝑎
+
+(mod 𝑝)
+
+19
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Theorem (Euler’s Theorem):
+Let 𝑛 be a positive integer. For any integer 𝑎 such that gcd(𝑎, 𝑛) = 1:
+𝑎𝜙(𝑛) ≡ 1
+
+(mod 𝑛)
+
+where 𝜙(𝑛) denotes Euler’s totient function.
+
+Theorem (Inverses to Lagrange’s Theorem):
+1. Cauchy’s Theorem: Lagrange says if an element has order p, then p must
+divide |G|. Cauchy reverses this only for prime numbers: if a prime p divides
+the total group size, you are guaranteed to find a localized
+cyclic loop of
+⃒
+⃒
+exactly that prime length. If 𝐺 is a finite group and 𝑝 ⃒ |𝐺| (𝑝 prime), then
+𝐺 contains an element of order 𝑝.
+2. Sylow’s Theorem: Sylow’s Theorem takes Cauchy’s prime concept and scales
+it up to the absolute maximum possible power of that prime (𝑝𝑎 ) that divides
+the group size. If 𝐺 is a finite group of order 𝑝𝛼 𝑚 where 𝑝 - 𝑚 (𝑝 prime),
+then 𝐺 has a subgroup of order 𝑝𝛼 .
+
+Definition (Subgroup Product Set 𝐻𝐾):
+For subgroups 𝐻, 𝐾 ≤ 𝐺, the product set is 𝐻𝐾 = {ℎ𝑘 | ℎ ∈ 𝐻, 𝑘 ∈ 𝐾}.
+
+Theorem (Cardinality and Subgroup Criteria for 𝐻𝐾):
+1. If 𝐻 and 𝐾 are finite subgroups of a group, then:
+|𝐻𝐾|=
+
+|𝐻||𝐾|
+|𝐻 ∩ 𝐾|
+
+2. 𝐻𝐾 ≤ 𝐺 iff 𝐻𝐾 = 𝐾𝐻.
+3. If 𝐻, 𝐾 ≤ 𝐺 and 𝐻 ≤ 𝑁𝐺 (𝐾) (i.e., 𝐻 normalizes 𝐾), then 𝐻𝐾 ≤ 𝐺. In particular,
+if 𝐾 ▷ 𝐺, then 𝐻𝐾 ≤ 𝐺 for any 𝐻 ≤ 𝐺.
+
+Isomorphism Theorems
+Theorem (The First Isomorphism Theorem):
+Let 𝜙 : 𝐺 → 𝐻 be a group homomorphism. Then:
+ker 𝜙 E 𝐺
+
+˓→ Inntuition:
+
+Is
+
+used
+
+to
+
+link
+
+𝐺/ker 𝜙 ∼
+= 𝜙(𝐺)
+
+and
+
+together
+
+homomorhisms
+
+whichever is simpler.
+
+˓→ Comment:
+
+there Injective Link:
+
+20
+
+with
+
+qoutient
+
+groups
+
+to
+
+use
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+1. 𝜙 is injective ⇐⇒ ker 𝜙 = {1}.
+2. Index-image identity: |𝐺 : ker 𝜙|= |𝜙(𝐺)|.
+
+Theorem (The Second (Diamond) Isomorphism Theorem):
+Let 𝐴, 𝐵 ≤ 𝐺 and 𝐴 ≤ 𝑁𝐺 (𝐵) (𝐴 normalizes 𝐵, keeping it safe). Then:
+𝐵 ▷ 𝐴𝐵,
+
+𝐴 ∩ 𝐵 ▷ 𝐴,
+
+𝐴𝐵 ≤ 𝐺
+
+Quotient Shapes Match (Diamond Rule): 𝐴𝐵/𝐵 ∼
+= 𝐴/(𝐴 ∩ 𝐵)
+
+Figur 2: Diamond subgroup lattice configuration.
+˓→ Inntuition:
+
+Compares products with simpler intersections of subgroups.
+
+Theorem (The Third Isomorphism Theorem):
+Let 𝐻, 𝐾 ▷ 𝐺 with 𝐻 ≤ 𝐾 (nested normal buckets). Then:
+𝐾/𝐻 ▷ 𝐺/𝐻
+
+and
+
+(𝐺/𝐻)/(𝐾/𝐻) ∼
+= 𝐺/𝐾
+
+¯ 𝐾
+¯ ∼
+Bar Notation (Fraction Cancel Rule): 𝐺/
+= 𝐺/𝐾
+
+˓→ Inntuition:
+
+¯ = 𝐺/𝐻, 𝐾
+¯ = 𝐾/𝐻
+where 𝐺
+
+Simplifies nested qoutient gorups to understand hierachies of subgroups.
+
+Theorem (The Fourth (Lattice) Isomorphism Theorem):
+Let 𝑁 ▷ 𝐺. There is a perfect 1-to-1 structural bijection between subgroups 𝐴 ≤ 𝐺
+containing 𝑁 (𝑁 ≤ 𝐴) and subgroups 𝐴¯ = 𝐴/𝑁 ≤ 𝐺/𝑁 .
+thererties for all 𝐴, 𝐵 ≤ 𝐺 containing 𝑁 :
+¯
+1. Inclusion: 𝐴 ≤ 𝐵 ⇐⇒ 𝐴¯ ≤ 𝐵.
+¯ : 𝐴|.
+¯
+2. Index Match: |𝐵 : 𝐴|= |𝐵
+¯ 𝐵⟩.
+¯
+3. Join Map: ⟨𝐴, 𝐵⟩/𝑁 = ⟨𝐴,
+
+21
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+¯
+4. Intersection Map: (𝐴 ∩ 𝐵)/𝑁 = 𝐴¯ ∩ 𝐵.
+¯
+5. Normality: 𝐴 ▷ 𝐺 ⇐⇒ 𝐴¯ ▷ 𝐺.
+
+Theorem (Induced Homomorphisms on Quotients):
+Let Φ : 𝐺 → 𝐻 be a homomorphism and 𝑁 ▷ 𝐺. An induced mapping function
+𝜙 : 𝐺/𝑁 → 𝐻 defined by 𝜙(𝑔𝑁 ) = Φ(𝑔) is well-defined ⇐⇒ 𝑁 ≤ ker Φ.
+If above is true, the triangular tracking path commutes completely: Φ = 𝜙 ∘ 𝜋 where
+𝜋 : 𝐺 → 𝐺/𝑁 .
+
+Figur 3: Commutative mapping triangle diagram.
+
+Transpositions and the Alternating Group
+Definition (Transposition):
+A 2-cycle (𝑖 𝑗) is a
+
+transposition
+
+(swaps two items, leaves the rest untouched).
+
+Theorem (Generation of 𝑆𝑛 via Transpositions):
+Every permutation 𝜎 ∈ 𝑆𝑛 can be written as a finite product of transpositions
+(not uniquely disjoint):
+𝑆𝑛 = ⟨𝑇 ⟩
+
+where
+
+𝑇 = {(𝑖 𝑗) | 1 ≤ 𝑖 < 𝑗 ≤ 𝑛}
+
+Definition (Sign of a Permutation):
+∏︀
+Let 𝜎 ∈ 𝑆𝑛 act on polynomial Δ = 1≤𝑖<𝑗≤𝑛 (𝑥𝑖 − 𝑥𝑗 ) by index switching.
+𝜎(Δ) = ±Δ.
+The tracking signature map is defined by:
+⎧
+⎨+1, if 𝜎(Δ) = Δ =⇒ 𝜎 is an even permutation
+𝜖(𝜎) =
+⎩−1, if 𝜎(Δ) = −Δ =⇒ 𝜎 is an odd permutation
+
+Theorem (Sign Homomorphism):
+The signature tracking map 𝜖 : 𝑆𝑛 → {±1} is a surjective homomorphism:
+𝜖(transposition) = −1
+
+(all transpositions are odd)
+22
+
+Then
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Definition (Alternating Group 𝐴𝑛 ):
+The
+
+alternating group of degree 𝑛 ,
+
+denoted
+
+𝐴𝑛 ,
+
+is
+
+the
+
+kernel
+
+of
+
+the
+
+sign
+
+homomorphism 𝜖 (the group of all even permutations).
+
+Theorem (thererties of 𝐴𝑛 ):
+By the First Isomorphism Theorem, 𝑆𝑛 /𝐴𝑛 ∼
+= {±1}. Thus:
+1. Size index rule: |𝐴𝑛 |= 12 |𝑆𝑛 |= 12 (𝑛! ).
+2. Odd/Even sign math: (even)(even) = (odd)(odd) = even, and (even)(odd) = odd.
+3. Parity rule from factorization counts:
+{︃
++1, if 𝜎 is a product of an even number of transpositions
+𝜖(𝜎) =
+−1, if 𝜎 is a product of an odd number of transpositions
+4. Cycle length parity link: An 𝑚-cycle is an even permutation
+(an 𝑚-cycle is odd ⇐⇒ 𝑚 is even).
+
+⇐⇒ 𝑚 is odd
+
+5. Sub-cycle parity count rule: 𝜎 is odd (i.e has an odd number of cycles) ⇐⇒
+the number of cycles of even length in its disjoint cycle decomposition is
+odd.
+6. Simplicity boundary: 𝐴𝑛 is a non-abelian simple group ∀𝑛 ≥ 5.
+??? help understand pic
+
+Figur 4: The planar subgroup lattice structure graph of 𝐴4 .
+
+Chapter 4
+Group Actions: Orbits and Stabilizers
+Definition (Orbit of an Element):
+Let 𝐺 act on a nonempty set 𝐴. The orbit of an element 𝑎 ∈ 𝐴 is the subset
+of all points in 𝐴 that 𝑎 can be moved to by the elements of 𝐺:
+𝒪𝑎 = {𝑔 · 𝑎 | 𝑔 ∈ 𝐺}
+23
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Theorem (Action Equivalence and Partition):
+Let 𝐺 act on 𝐴. The relation defined by:
+𝑎 ∼ 𝑏 ⇐⇒ 𝑎 = 𝑔 · 𝑏 for some 𝑔 ∈ 𝐺
+is an equivalence relation. Consequently, the distinct orbits partition the set 𝐴
+into non-overlapping cells.
+
+Figur 5: ??? True
+
+Theorem (The Orbit-Stabilizer Theorem):
+Let 𝐺 be a group acting on a nonempty set 𝐴. For each 𝑎 ∈ 𝐴, there is a
+perfect 1-to-1 structural bijection between the left cosets of the stabilizer 𝐺𝑎 in
+𝐺 and the elements of the orbit 𝒪𝑎 . In the finite case, this establishes:
+|𝒪𝑎 |= |𝐺 : 𝐺𝑎 |=
+
+|𝐺|
+|𝐺𝑎 |
+
+Definition (Transitive Action):
+An action of 𝐺 on 𝐴 is transitive ⇐⇒ it has exactly one orbit (any element
+in 𝐴 can be mapped to any other element in 𝐴 by the action of 𝐺).
+∀𝑎, 𝑏 ∈ 𝐴, ∃𝑔 ∈ 𝐺
+
+s.t. 𝑎 = 𝑔 · 𝑏
+
+Theorem (Conjugacy of Stabilizers and Kernel of Transitive Action):
+Let 𝐺 be a group acting on a set 𝐴.
+
+24
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+1. If 𝑎, 𝑏 ∈ 𝐴 and 𝑏 = 𝑔 · 𝑎 for some 𝑔 ∈ 𝐺, then the stabilizers are conjugate:
+𝐺𝑏 = 𝑔𝐺𝑎 𝑔 −1
+2. If 𝐺 acts transitively on 𝐴, then the kernel of the action is the intersection
+of all conjugate stabilizers:
+⋂︁
+ker =
+𝑔𝐺𝑎 𝑔 −1
+𝑔∈𝐺
+
+Theorem (Existence of Cycle Decompositions):
+Let 𝜎 ∈ 𝑆𝑛 and let cyclic group 𝐺 = ⟨𝜎⟩ act on 𝐴 = {1, 2, . . . , 𝑛}. The orbits of ⟨𝜎⟩
+are the sets of integers comprising the cycles in the unique cycle decomposition
+of 𝜎. On an orbit of size 𝑑, 𝜎 acts as a 𝑑-cycle.
+??? help rewrite above simpler
+
+Left Multiplication Actions and Cayley’s Theorem
+Definition (Left Multiplication Action on Itself):
+A group 𝐺 acts on itself (𝐴 = 𝐺) via left multiplication tracking paths:
+𝑔 · 𝑎 = 𝑔𝑎
+
+∀𝑔 ∈ 𝐺, 𝑎 ∈ 𝐺
+
+This action is always transitive ∧ faithful, and the stabilizer of any point is
+trivial (𝐺𝑎 = 1).
+
+Definition (Left Multiplication Action on Left Cosets):
+Let 𝐻 ≤ 𝐺 and 𝐴 = 𝐺/𝐻 = {𝑎𝐻 | 𝑎 ∈ 𝐺} be the set of all left cosets. The left
+multiplication action of 𝐺 on 𝐴 is:
+𝑔 · 𝑎𝐻 = 𝑔𝑎𝐻
+
+∀𝑔 ∈ 𝐺, 𝑎𝐻 ∈ 𝐺/𝐻
+
+^??? how is this applied
+Theorem (thererties of Left Coset Multiplication Action):
+Let 𝜋𝐻 : 𝐺 → 𝑆𝐺/𝐻 be the permutation representation map afforded by the left
+coset action. Then:
+1. Transitivity: 𝐺 acts transitivity on 𝐺/𝐻.
+2. Stabilizer: The stabilizer of the baseline point 1𝐻 ∈ 𝐺/𝐻 is exactly 𝐻.
+3. Kernel: The kernel of the action is the intersection of all conjugate subgroups:
+⋂︁
+ker 𝜋𝐻 =
+𝑥𝐻𝑥−1
+𝑥∈𝐺
+
+ker 𝜋𝐻 is a normal subgroup (ker 𝜋𝐻 ▷ 𝐺) and constitutes the **largest normal
+subgroup** of 𝐺 completely contained within 𝐻.
+25
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+^??? help wtf
+Theorem (Cayley’s Theorem):
+Every group is isomorphic to a subgroup of
+|𝐺|= 𝑛 < ∞ =⇒ 𝐺 is isomorphic to a subgroup of 𝑆𝑛 .
+
+some
+
+˓→ Comment:
+
+embedding
+
+The
+
+Left
+
+Regular
+
+Representation:
+
+The
+
+symmetric
+
+map
+
+group.
+
+𝐺 ˓→ 𝑆𝑛
+
+If
+
+given
+
+by Cayley’s theorem (by evaluating cosets of 𝐻 = 1) provides coordinate-free concrete
+representations of abstract groups as permutation clusters. ??? check I understood
+
+Theorem (Smallest Prime Index Normality Criterion):
+Let 𝐺 be a finite group of order 𝑛 and 𝑝 be the **smallest prime divisor** of
+|𝐺|. If 𝐻 ≤ 𝐺 has index |𝐺 : 𝐻|= 𝑝 =⇒ 𝐻 ▷ 𝐺 (subgroups matching the lowest prime
+divisor cell floor must be normal).
+
+Groups acting on themselves by Conjugation
+Definition (Group Action by Conjugation):
+Let 𝐺 be a group. The action of 𝐺 on itself by conjugation is a map from
+𝐺 × 𝐺 → 𝐺 defined by 𝑔 · 𝑎 = 𝑔𝑎𝑔 −1 for all 𝑔 ∈ 𝐺, 𝑎 ∈ 𝐺.
+
+Definition (Conjugate Elements and Classes):
+Two elements 𝑎 and 𝑏 of 𝐺 are conjugate in 𝐺 if there exists some 𝑔 ∈ 𝐺
+such that 𝑏 = 𝑔𝑎𝑔 −1 . The orbits of 𝐺 acting on itself by conjugation are called
+the conjugacy classes of 𝐺.
+
+Definition (Conjugation on Subsets):
+For any subset 𝑆 ⊆ 𝐺 and 𝑔 ∈ 𝐺, define 𝑔𝑆𝑔 −1 = {𝑔𝑠𝑔 −1 | 𝑠 ∈ 𝑆}. The group 𝐺 acts
+on the power set 𝒫(𝐺) by 𝑔 · 𝑆 = 𝑔𝑆𝑔 −1 . Two subsets 𝑆 and 𝑇 are conjugate if
+𝑇 = 𝑔𝑆𝑔 −1 for some 𝑔 ∈ 𝐺. ??? application
+
+Theorem (Size of a Conjugacy Class):
+The number of conjugates of a subset 𝑆 ⊆ 𝐺 is the index of its normalizer,
+|𝐺 : 𝑁𝐺 (𝑆)|. In particular, the number of conjugates of an element 𝑠 ∈ 𝐺 (the size
+of its conjugacy class) is the index of its centralizer, |𝐺 : 𝐶𝐺 (𝑠)|.
+
+Theorem (The Class Equation):
+Let 𝐺 be a finite group and let 𝑔1 , 𝑔2 , . . . , 𝑔𝑟 be representatives of the distinct
+
+26
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+conjugacy classes of 𝐺 not contained in the center 𝑍(𝐺). Then:
+|𝐺|= |𝑍(𝐺)|+
+
+𝑟
+∑︁
+|𝐺 : 𝐶𝐺 (𝑔𝑖 )|
+𝑖=1
+
+˓→ Inntuition:
+
+The size of every conjugacy class must divide the total order of the
+
+group |𝐺| because each term |𝐺 : 𝐶𝐺 (𝑔𝑖 )| is the index of a subgroup.
+
+Theorem (Center of Prime Power Groups):
+If 𝑝 is a prime and 𝑃 is a group of prime power order 𝑝𝛼 for 𝛼 ≥ 1, then 𝑃
+has a nontrivial center: 𝑍(𝑃 ) ̸= 1. ??? primme power
+
+Theorem (Groups of Order 𝑝2 ):
+If |𝑃 |= 𝑝2 for a prime 𝑝, then 𝑃 is abelian. More precisely, 𝑃 ∼
+= Z𝑝2 or 𝑃 ∼
+= Z𝑝 × Z𝑝 .
+
+Theorem (Cycle Decomposition of Conjugates):
+Let 𝜎, 𝜏 ∈ 𝑆𝑛 . If 𝜎 has cycle decomposition (𝑎1 𝑎2 . . . 𝑎𝑘1 )(𝑏1 𝑏2 . . . 𝑏𝑘2 ) . . . , then 𝜏 𝜎𝜏 −1 has
+the cycle decomposition (𝜏 (𝑎1 )𝜏 (𝑎2 ) . . . 𝜏 (𝑎𝑘1 ))(𝜏 (𝑏1 )𝜏 (𝑏2 ) . . . 𝜏 (𝑏𝑘2 )) . . . .
+
+Definition (Cycle Type and Partition):
+If 𝜎 ∈ 𝑆𝑛 is the product of disjoint cycles of lengths 𝑛1 , 𝑛2 , . . . , 𝑛𝑟 with 𝑛1 ≤ 𝑛2 ≤ . . . ≤ 𝑛𝑟
+(including 1-cycles), then (𝑛1 , 𝑛2 , . . . , 𝑛𝑟 ) is the cycle type of 𝜎. A partition of 𝑛
+is a nondecreasing sequence of positive integers whose sum is 𝑛.
+
+Theorem (Conjugacy in Symmetric Groups):
+Two elements of 𝑆𝑛 are conjugate in 𝑆𝑛 iff they have the same cycle type.
+The number of conjugacy classes in 𝑆𝑛 equals the number of partitions of 𝑛.
+˓→ Comment:
+𝑛(𝑛−1)...(𝑛−𝑚+1)
+,
+𝑚
+
+For
+
+an
+
+𝑚-cycle
+
+𝜎 ∈ 𝑆𝑛 ,
+
+the
+
+number
+
+of
+
+conjugates
+
+of
+
+𝜎
+
+is
+
+given
+
+by
+
+and the order of its centralizer is |𝐶𝑆𝑛 (𝜎)|= 𝑚 · (𝑛 − 𝑚)!. ??? why last formula
+
+Definition (Simple Group):
+A group 𝐺 is simple if |𝐺|> 1 and whenever 𝐻 E 𝐺, then 𝐻 = {1} or 𝐻 = 𝐺.
+
+Theorem (Simplicity of 𝐴5 ):
+𝐴5 is a simple group.
+
+27
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+˓→ Comment:
+
+Normal subgroups 𝐻 E 𝐺 must be a union of entire conjugacy classes of
+
+𝐺. If 𝑥 ∈ 𝐻 ∩ 𝒦, then 𝒦 ⊆ 𝐻. ???
+
+Definition (Right Group Action):
+A right group action of 𝐺 on a nonempty set 𝐴 is a map 𝐴 × 𝐺 → 𝐴, denoted
+by 𝑎 · 𝑔, such that (𝑎 · 𝑔1 ) · 𝑔2 = 𝑎 · (𝑔1 𝑔2 ) and 𝑎 · 1 = 𝑎 for all 𝑎 ∈ 𝐴, 𝑔1 , 𝑔2 ∈ 𝐺. In this
+notation, right conjugation is written as 𝑎𝑔 = 𝑔 −1 𝑎𝑔.
+
+Theorem (𝐺/𝑍(𝐺) Cyclic implies Abelian):
+If 𝐺 is a group and 𝐺/𝑍(𝐺) is cyclic, then 𝐺 is abelian.
+˓→ Inntuition:
+
+If 𝐺 is a non-abelian group of order 15, then |𝑍(𝐺)| cannot be 3 or 5
+
+because that would force |𝐺/𝑍(𝐺)| to be prime (5 or 3), making 𝐺/𝑍(𝐺) cyclic and thus 𝐺
+abelian, which is a contradiction.
+
+??? below true
+Theorem (Conjugacy in Direct Products):
+Let 𝐺 = 𝐴 × 𝐵 and (𝑎1 , 𝑎2 ), (𝑏1 , 𝑏2 ) ∈ 𝐺.
+independent component actions:
+
+Elements
+
+conjugate
+
+coordinate-wise
+
+under
+
+(𝑏1 , 𝑏2 ) ∈ Cl(𝑎1 , 𝑎2 ) ⇐⇒ ∃(𝑔1 , 𝑔2 ) ∈ 𝐺 s.t. (𝑔1 , 𝑔2 )(𝑎1 , 𝑎2 )(𝑔1−1 , 𝑔2−1 ) = (𝑏1 , 𝑏2 )
+⇐⇒ 𝑔1 𝑎1 𝑔1−1 = 𝑏1 ∧ 𝑔2 𝑎2 𝑔2−1 = 𝑏2 ⇐⇒ 𝑏1 ∈ Cl(𝑎1 ) ∧ 𝑏2 ∈ Cl(𝑎2 )
+Decomposition Rule:
+
+Cl(𝑎1 , 𝑎2 ) = Cl(𝑎1 ) × Cl(𝑎2 )
+
+Theorem (Product Size Rule):
+By the cardinality
+multiplicatively:
+
+of
+
+Cartesian
+
+product
+
+sets,
+
+the
+
+total
+
+class
+
+size
+
+scales
+
+|Cl(𝑎1 , 𝑎2 )|= |Cl(𝑎1 ) × Cl(𝑎2 )|= |Cl(𝑎1 )|·|Cl(𝑎2 )|
+
+Theorem (Abelian Conjugacy Isolation):
+Let 𝐺 be an abelian group. Commutativity
+instantly, freezing elements in place:
+∀𝑔, 𝑎 ∈ 𝐺 :
+
+cancels
+
+𝑔𝑎𝑔 −1 = 𝑔𝑔 −1 𝑎 = 𝑒𝑎 = 𝑎
+
+Cl(𝑎) = {𝑎} =⇒ |Cl(𝑎)|= 1
+
+28
+
+the
+
+sandwich
+
+operations
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Automorhpisms
+Definition (Automorphism):
+∼
+
+Aut(𝐺) = {𝜎 : 𝐺 −
+→ 𝐺 | 𝜎 is an isomorphism}
+˓→ Comment:
+
+(Aut(𝐺), ∘) ≤ 𝑆𝐺
+
+Theorem (Conjugation on Normal Subgroups):
+Let 𝐻 E 𝐺. The map 𝜓 : 𝐺 → Aut(𝐻) defined by 𝑔 ↦→ 𝜙𝑔 , where 𝜙𝑔 (ℎ) = 𝑔ℎ𝑔 −1 , is a
+homomorphism. ker 𝜓 = 𝐶𝐺 (𝐻) =⇒ 𝐺/𝐶𝐺 (𝐻) ∼
+= Subgroup(Aut(𝐻))
+
+Theorem (Conjugate Subgroup Isomorphism):
+𝐾 ≤ 𝐺, 𝑔 ∈ 𝐺 =⇒ 𝐾 ∼
+= 𝑔𝐾𝑔 −1 =⇒ |𝐾|= |𝑔𝐾𝑔 −1 |
+
+Theorem (𝑁/𝐶 Theorem):
+𝐻 ≤ 𝐺 =⇒ 𝑁𝐺 (𝐻)/𝐶𝐺 (𝐻) ∼
+= Subgroup(Aut(𝐻)). If 𝐻 = 𝐺 =⇒ 𝐺/𝑍(𝐺) ∼
+= Inn(𝐺) ≤ Aut(𝐺).
+(Inn(G) is the group of inner automorphisms of G i.e Inn(𝐺) = {𝜙𝑔 ∈ Aut(𝐺) | 𝜙𝑔 (𝑥) =
+𝑔𝑥𝑔 −1 , ∀𝑥 ∈ 𝐺}.)
+˓→ Inntuition:
+
+The theorem above could be interpreted as:
+
+• 𝑁𝐺 (𝐻) is the set of elements in G that commutes with H as a whole
+• 𝐶𝐺 (𝐻) is the set of elements in G that commutes with every element of H
+• The quotient 𝑁𝐺 (𝐻)/𝐶𝐺 (𝐻) is intuatilvy the set of elements in G that commutes with
+H as a whole but not necessarily with every element of H =⇒ 𝑁𝐺 (𝐻)/𝐶𝐺 (𝐻)| is the
+number of distinct ways to conjugate H by elements of G
+• Subgroup(Aut(𝐻)) is the set of automorphisms of H that are induced by conjugation
+by elements of G which is similar to the previous since conjugation by elements of
+G is a special type of automorphism of H
+• =⇒ 𝑁𝐺 (𝐻)/𝐶𝐺 (𝐻) ∼
+= Subgroup(Aut(𝐻))
+
+Definition (Inner Automorphism):
+Inn(𝐺) = {𝜙𝑔 ∈ Aut(𝐺) | 𝜙𝑔 (𝑥) = 𝑔𝑥𝑔 −1 , ∀𝑥 ∈ 𝐺}
+
+Definition (Characteristic Subgroup):
+𝐻 char 𝐺 ⇐⇒ 𝜎(𝐻) = 𝐻, ∀𝜎 ∈ Aut(𝐺) (called characteristic subgroup of G).
+˓→ Comment:
+1. 𝐻 char 𝐺 =⇒ 𝐻 E 𝐺
+2. ∃! 𝐻 ≤ 𝐺 s.t. |𝐻|= 𝑘 =⇒ 𝐻 char 𝐺 (H is unique and k is arbitrary)
+
+29
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+3. 𝐾 char 𝐻 ∧ 𝐻 E 𝐺 =⇒ 𝐾 E 𝐺
+
+Theorem (Automorphism Group of a Cyclic Group):
+Aut(Z𝑛 ) ∼
+= (Z/𝑛Z)× =⇒ |Aut(Z𝑛 )|= 𝜙(𝑛) (Z𝑛 is a cyclic group of order n and 𝜙(𝑛) is
+the Euler’s totient function).
+
+Theorem (Automorphism Groups of Special Groups):
+1. 𝑝 odd prime
+
+=⇒ Aut(Z𝑝 ) ∼
+= Z𝑝−1 ∧ Aut(Z𝑝2 ) ∼
+= Z𝑝(𝑝−1)
+
+2. 𝑛 ≥ 3 =⇒ Aut(Z2𝑛 ) ∼
+= 𝑍2 × 𝑍2𝑛−2 (where Z is not cyclic but has a cyclic subgroup
+of index 2)
+3. 𝑉 ∼
+= Z𝑛𝑝 =⇒ Aut(𝑉 ) ∼
+= 𝐺𝐿𝑛 (F𝑝 ) (where V is an abelian gorup adativelly with pv=0
+∀𝑣 ∈ 𝑉 and |𝑉 |= 𝑝𝑛 means it is a n dimensional vector space over a feild F𝑝 )
+4. 𝑛 ̸= 6 =⇒ Aut(𝑆𝑛 ) = Inn(𝑆𝑛 ) ∼
+= 𝑆𝑛
+5. 𝑛 = 6 =⇒ |Aut(𝑆6 ) : Inn(𝑆6 )|= 2
+6. Aut(𝐷8 ) ∼
+= 𝐷8 ∧ Aut(𝑄8 ) ∼
+= 𝑆4
+{︃
+
+˓→ Comment:
+
+2
+
+For prime 𝑝 and |𝑃 |= 𝑝 : |Aut(𝑃 )|=
+
+𝑝(𝑝 − 1)
+𝑝(𝑝 − 1)2 (𝑝 + 1)
+
+𝑃 ∼
+= Z𝑝2
+𝑃 ∼
+= Z𝑝 × Z𝑝
+
+(where first
+
+case is cyclic and second case is non-cyclic but abelian ??? notation)
+
+Sylow’s Theorems
+Definition (p-Group and Sylow p-Subgroup):
+Let 𝐺 be a group and 𝑝 be a prime.
+1. A group of order 𝑝𝛼 for 𝛼 ≥ 1 is a 𝑝-group. Subgroups which are 𝑝-groups
+are 𝑝-subgroups.
+2. If |𝐺|= 𝑝𝛼 𝑚 where 𝑝 - 𝑚, then a subgroup of order 𝑝𝛼 is a Sylow 𝑝-subgroup
+of 𝐺.
+3. The set of Sylow 𝑝-subgroups of 𝐺 is denoted by Syl𝑝 (𝐺), and 𝑛𝑝 (𝐺) = |Syl𝑝 (𝐺)|.
+(Where 𝑛𝑝 is the number of Sylow 𝑝-subgroups of G).
+
+Theorem (Sylow’s Theorem):
+Let 𝐺 be a group of order 𝑝𝛼 𝑚 where 𝑝 - 𝑚, then:
+1. Syl𝑝 (𝐺) ̸= ∅.
+2. If 𝑃 ∈ Syl𝑝 (𝐺) and 𝑄 is any 𝑝-subgroup of 𝐺, then ∃𝑔 ∈ 𝐺 such that 𝑄 ≤ 𝑔𝑃 𝑔 −1 .
+Any two Sylow 𝑝-subgroups are conjugate in 𝐺.
+3. 𝑛𝑝 ≡ 1 (mod 𝑝). Moreover, 𝑛𝑝 = |𝐺 : 𝑁𝐺 (𝑃 )|, hence 𝑛𝑝 | 𝑚. ??? intuition
+
+Theorem (Sylow Intersection Lemma):
+30
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Let 𝑃 ∈ Syl𝑝 (𝐺). If 𝑄 is any 𝑝-subgroup of 𝐺, then 𝑄 ∩ 𝑁𝐺 (𝑃 ) = 𝑄 ∩ 𝑃 .
+
+Theorem (Characterization of Unique Sylow Subgroups):
+Let 𝑃 ∈ Syl𝑝 (𝐺). The following are equivalent:
+1. 𝑃 is the unique Sylow 𝑝-subgroup (𝑛𝑝 = 1).
+2. 𝑃 E 𝐺.
+3. 𝑃 char 𝐺.
+4. ∀𝑋 ⊆ 𝐺 such that |𝑥| is a power of 𝑝 for all 𝑥 ∈ 𝑋, then ⟨𝑋⟩ is a 𝑝-group.
+
+Theorem (Simplicity Condition for Order 60):
+If |𝐺|= 60 and 𝑛5 > 1, then 𝐺 is simple. (n represents the number of Sylow
+p-subgroups of G).
+
+Theorem (Simplicity of 𝐴5 ):
+𝐴5 is simple.
+
+Theorem (Uniqueness of Simple Group of Order 60):
+If 𝐺 is a simple group of order 60, then 𝐺 ∼
+= 𝐴5 .
+
+Chapter 5
+Direct Products
+Definition (Direct Product of Finite Groups):
+Let 𝐺1 , 𝐺2 , . . . , 𝐺𝑛 be a finite collection of groups with operations ⋆1 , ⋆2 , . . . , ⋆𝑛
+respectively. The direct product 𝐺1 × 𝐺2 × . . . × 𝐺𝑛 is the set of 𝑛-tuples (𝑔1 , 𝑔2 , . . . , 𝑔𝑛 )
+where 𝑔𝑖 ∈ 𝐺𝑖 , with the operation defined componentwise:
+(𝑔1 , 𝑔2 , . . . , 𝑔𝑛 ) ⋆ (ℎ1 , ℎ2 , . . . , ℎ𝑛 ) = (𝑔1 ⋆1 ℎ1 , 𝑔2 ⋆2 ℎ2 , . . . , 𝑔𝑛 ⋆𝑛 ℎ𝑛 )
+Written multiplicatively, the operation is:
+(𝑔1 , 𝑔2 , . . . , 𝑔𝑛 )(ℎ1 , ℎ2 , . . . , ℎ𝑛 ) = (𝑔1 ℎ1 , 𝑔2 ℎ2 , . . . , 𝑔𝑛 ℎ𝑛 )
+
+Definition (Direct Product of Countable Groups):
+Let 𝐺1 , 𝐺2 , . . . be a countable sequence of groups. The direct product 𝐺1 × 𝐺2 × . . .
+is the set of sequences (𝑔1 , 𝑔2 , . . . ) where 𝑔𝑖 ∈ 𝐺𝑖 , with the operation defined
+componentwise:
+(𝑔1 , 𝑔2 , . . . ) ⋆ (ℎ1 , ℎ2 , . . . ) = (𝑔1 ⋆1 ℎ1 , 𝑔2 ⋆2 ℎ2 , . . . )
+31
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Theorem (Order of a Direct Product):
+If 𝐺1 , . . . , 𝐺𝑛 are finite groups, their direct product is a group of order:
+|𝐺1 × 𝐺2 × . . . × 𝐺𝑛 |= |𝐺1 ||𝐺2 |. . . |𝐺𝑛 |
+If any factor 𝐺𝑖 is infinite, the direct product is infinite.
+˓→ Comment:
+
+The direct product is associative componentwise, possesses identity element
+
+(11 , 12 , . . . , 1𝑛 ), and the inverse of an element is given componentwise by (𝑔1−1 , 𝑔2−1 , . . . , 𝑔𝑛−1 ).
+Rearranging the factors results in an isomorphic direct product.
+
+Theorem (Direct Product Component Subgroups):
+Let 𝐺 = 𝐺1 × . . . × 𝐺𝑛 . For each fixed 𝑖:
+1. 𝐺𝑖 ∼
+= {(1, 1, . . . , 1, 𝑔𝑖 , 1, . . . , 1) | 𝑔𝑖 ∈ 𝐺𝑖 } E 𝐺.
+2. 𝐺/𝐺𝑖 ∼
+= 𝐺1 × . . . × 𝐺𝑖−1 × 𝐺𝑖+1 × . . . × 𝐺𝑛 .
+
+Theorem (Projection Homomorphisms):
+For each fixed 𝑖, the projection map 𝜋𝑖 : 𝐺1 × . . . × 𝐺𝑛 → 𝐺𝑖 defined by:
+𝜋𝑖 ((𝑔1 , 𝑔2 , . . . , 𝑔𝑛 )) = 𝑔𝑖
+is a surjective homomorphism with kernel:
+ker 𝜋𝑖 = {(𝑔1 , . . . , 𝑔𝑖−1 , 1, 𝑔𝑖+1 , . . . , 𝑔𝑛 ) | 𝑔𝑗 ∈ 𝐺𝑗 for 𝑗 ̸= 𝑖} ∼
+= 𝐺1 × . . . × 𝐺𝑖−1 × 𝐺𝑖+1 × . . . × 𝐺𝑛
+
+Theorem (Commutativity of Element Components):
+If 𝑥 = (1, . . . , 1, 𝑔𝑖 , 1, . . . , 1) and 𝑦 = (1, . . . , 1, 𝑔𝑗 , 1, . . . , 1) with 𝑖 ̸= 𝑗, then 𝑥𝑦 = 𝑦𝑥. ??? ok to
+swap bc what
+˓→ Inntuition:
+
+The subgroups therresponding to each factor 𝐺𝑖 behave like ”coordinate
+
+axesåithin the direct product space, matching the structure seen in linear geometry.
+
+Theorem (Order of an Element in a Direct Product):
+Let 𝑥 = (𝑥1 , 𝑥2 , . . . , 𝑥𝑛 ) ∈ 𝐺1 × . . . × 𝐺𝑛 . The order of 𝑥 is the least common multiple
+of the orders of its components:
+|𝑥|= lcm(|𝑥1 |, |𝑥2 |, . . . , |𝑥𝑛 |)
+If any component 𝑥𝑖 has infinite order, then 𝑥 has infinite order.
+
+Definition (Elementary Abelian p-Group):
+32
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+For a prime 𝑝 and 𝑛 ∈ Z+ , the elementary abelian group 𝐸𝑝𝑛 is the direct product
+of 𝑛 copies of Z𝑝 :
+𝐸𝑝𝑛 = Z𝑝 × Z𝑝 × . . . × Z𝑝 (𝑛 factors)
+It is an abelian group of order 𝑝𝑛 satisfying 𝑥𝑝 = 1 for all 𝑥 ∈ 𝐸𝑝𝑛 .
+
+Theorem (Subgroups of Order p in an Elementary Abelian Group of Order 𝑝2 ):
+The elementary abelian group of order 𝑝2 , 𝐸𝑝2 = Z𝑝 × Z𝑝 , contains exactly 𝑝 + 1
+subgroups of order 𝑝.
+
+The Fundamental Theorem of Finitely Generated Abelian Groups
+Definition (Finitely Generated Group):
+A group 𝐺 is finitely generated if there exists a finite subset 𝐴 ⊆ 𝐺 such that
+𝐺 = ⟨𝐴⟩.
+
+Definition (Free Abelian Group):
+For each 𝑟 ∈ Z with 𝑟 ≥ 0, the free abelian group of rank 𝑟 is Z𝑟 = Z × Z × . . . × Z
+(𝑟 copies), where Z0 = 1.
+
+Theorem (Fundamental Theorem of Finitely Generated Abelian Groups):
+Let 𝐺 be a finitely generated abelian group. Then:
+1. 𝐺 ∼
+= Z𝑟 × Z𝑛1 × Z𝑛2 × . . . × Z𝑛𝑠 for integers satisfying:
+(a) 𝑟 ≥ 0 and 𝑛𝑗 ≥ 2 for all 𝑗, and
+(b) 𝑛𝑖+1 | 𝑛𝑖 for 1 ≤ 𝑖 ≤ 𝑠 − 1. ??? application help
+2. The decomposition is unique: if 𝐺 ∼
+= Z𝑡 × Z𝑚1 × Z𝑚2 × . . . × Z𝑚𝑢 satisfies conditions
+(a) and (b), then 𝑡 = 𝑟, 𝑢 = 𝑠, and 𝑚𝑖 = 𝑛𝑖 for all 𝑖.
+
+Definition (Free Rank and Invariant Factors):
+The integer 𝑟 in the decomposition theorem above is the free rank (or Betti
+number) of 𝐺. The integers 𝑛1 , 𝑛2 , . . . , 𝑛𝑠 are the invariant factors of 𝐺. The
+expression is the invariant factor decomposition of 𝐺.
+˓→ Comment:
+• A finitely generated abelian group is finite
+• The order of
+|𝐺|= 𝑛1 𝑛2 . . . 𝑛𝑠 .
+
+a
+
+finite
+
+abelian
+
+group
+
+⇐⇒ 𝑟 = 0.
+
+equals
+
+the
+
+product
+
+of
+
+its
+
+invariant
+
+factors:
+
+• Every prime divisor of |𝐺| must divide the first invariant factor 𝑛1 .
+• If 𝑛 is squarefree (integers not divisible by any square, i.e., products of distinct
+primes), there is only one possible list of invariant factors (𝑛1 = 𝑛).
+
+33
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Theorem (Classification of Squarefree Order Abelian Groups):
+If 𝑛 is the product of distinct primes, then up to isomorphism the only abelian
+group of order 𝑛 is the cyclic group Z𝑛 .
+
+Theorem (Primary Decomposition Theorem):
+𝛼𝑘
+1 𝛼2
+Let 𝐺 be an abelian group of order 𝑛 > 1 with prime factorization 𝑛 = 𝑝𝛼
+1 𝑝2 . . . 𝑝𝑘 .
+Then:
+𝑖
+1. 𝐺 ∼
+= 𝐴1 × 𝐴2 × . . . × 𝐴𝑘 , where |𝐴𝑖 |= 𝑝𝛼
+𝑖 .
+
+2. For each 𝐴 ∈ {𝐴1 , 𝐴2 , . . . , 𝐴𝑘 } with |𝐴|= 𝑝𝛼 :
+𝐴∼
+= Z𝑝𝛽1 × Z𝑝𝛽2 × . . . × Z𝑝𝛽𝑡
+with 𝛽1 ≥ 𝛽2 ≥ . . . ≥ 𝛽𝑡 ≥ 1 and 𝛽1 + 𝛽2 + · · · + 𝛽𝑡 = 𝛼.
+3. This decomposition is unique. ??? welp help whole therom
+
+Definition (Elementary Divisors):
+𝛽
+
+The prime powers 𝑝𝑖 𝑗 appearing in the primary decomposition are the elementary
+divisors of 𝐺. The expression is the elementary divisor decomposition of 𝐺.
+˓→ Comment:
+
+The total number of nonisomorphic abelian groups of prime power order
+𝛼
+
+1 𝛼2
+𝑘
+𝑝 equals the number of partitions of 𝛽. For 𝑛 = 𝑝𝛼
+1 𝑝2 . . . 𝑝𝑘 , the number of nonisomorphic
+abelian groups of order 𝑛 is 𝑞1 𝑞2 . . . 𝑞𝑘 , where 𝑞𝑖 is the number of partitions of 𝛼𝑖 . ???
+huh
+
+𝛽
+
+Theorem (Isomorphism Criterion for Cyclic Products):
+1. Z𝑚 × Z𝑛 ∼
+= Z𝑚𝑛 ⇐⇒ gcd(𝑚, 𝑛) = 1.
+𝛼𝑘
+1 𝛼2
+∼ 𝛼
+𝛼
+𝛼
+2. If 𝑛 = 𝑝𝛼
+1 𝑝2 . . . 𝑝𝑘 , then Z𝑛 = Z𝑝1 1 × Z𝑝2 2 × . . . × Z𝑝 𝑘 .
+𝑘
+
+˓→ Comment:
+
+Conversion algorithms between structural variants:
+
+• Invariant Factors → Elementary Divisors: Factor each invariant factor 𝑛𝑖 into prime
+powers. The collection of all non-trivial prime powers forms the elementary divisors.
+• Elementary Divisors → Invariant Factors: Collect elementary divisors by prime base.
+Arrange the powers of each prime in nonincreasing order. Align the lists by padding
+with 1s at the end so they have equal length 𝑡. Multiply the components across
+prime bases for each row 𝑖 ∈ {1, . . . , 𝑡} to reconstruct 𝑛𝑖 , matching the divisibility rule
+𝑛𝑖+1 | 𝑛𝑖 .
+??? go through
+
+Definition (Rank and Exponent of an Abelian Group):
+Let 𝐺 be a finite abelian group.
+1. If 𝐺 is of type (𝑛1 , 𝑛2 , . . . , 𝑛𝑡 ), the integer 𝑡 is the rank of 𝐺.
+
+34
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+2. The exponent of 𝐺 is the smallest positive integer 𝑛 such that 𝑥𝑛 = 1 for
+all 𝑥 ∈ 𝐺. (Exponant and order are different concepts. Exponent is the least
+common multiple of the orders of all elements in the group, while order is
+the total number of elements in the group.)
+
+Chapter 7
+Basics Definitions and Examples of Rings
+Definition (Ring):
+A ring 𝑅 is a set with two binary operations (associative) + and × satisfying:
+1. (𝑅, +) is an abelian group.
+2. × is associative: (𝑎 × 𝑏) × 𝑐 = 𝑎 × (𝑏 × 𝑐) for all 𝑎, 𝑏, 𝑐 ∈ 𝑅.
+3. Distributive laws hold in 𝑅: ∀𝑎, 𝑏, 𝑐 ∈ 𝑅,
+(𝑎 + 𝑏) × 𝑐 = (𝑎 × 𝑐) + (𝑏 × 𝑐) and
+
+𝑎 × (𝑏 + 𝑐) = (𝑎 × 𝑏) + (𝑎 × 𝑐)
+
+Definition (Commutative Ring and Identity):
+1. A ring 𝑅 is commutative if 𝑎𝑏 = 𝑏𝑎 for all 𝑎, 𝑏 ∈ 𝑅.
+2. A ring 𝑅 has an identity (or contains a 1) if ∃1 ∈ 𝑅 such that 1 × 𝑎 = 𝑎 × 1 = 𝑎
+for all 𝑎 ∈ 𝑅.
+˓→ Comment:
+• The additive identity is denoted by 0, and the additive inverse of 𝑎 is −𝑎.
+• Distributive laws force the additive group (𝑅, +) to be abelian if 𝑅 has a 1.
+
+Definition (Division Ring and Field):
+A ring 𝑅 with identity 1 ̸= 0 is a division ring (or skew field) if ∀𝑎 ∈ 𝑅 ∖ {0},
+∃𝑎−1 ∈ 𝑅 such that 𝑎𝑎−1 = 𝑎−1 𝑎 = 1. A commutative division ring is a field.
+
+Theorem (Elementary Ring thererties):
+Let 𝑅 be a ring. Then:
+1. 0𝑎 = 𝑎0 = 0 for all 𝑎 ∈ 𝑅 (annihilation by zero).
+2. (−𝑎)𝑏 = 𝑎(−𝑏) = −(𝑎𝑏) for all 𝑎, 𝑏 ∈ 𝑅 (negation distributes over multiplication).
+3. (−𝑎)(−𝑏) = 𝑎𝑏 for all 𝑎, 𝑏 ∈ 𝑅 (negation of a product).
+4. If 𝑅 has identity 1, the identity is unique and −𝑎 = (−1)𝑎 (where −1 is the
+additive inverse of 1).
+
+35
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Definition (Zero Divisor and Unit):
+Let 𝑅 be a ring.
+1. A nonzero element 𝑎 ∈ 𝑅 is a zero divisor if ∃𝑏 ∈ 𝑅 ∖ {0} such that 𝑎𝑏 = 0 or
+𝑏𝑎 = 0.
+2. Assume 𝑅 has identity 1 ̸= 0. An element 𝑢 ∈ 𝑅 is a unit if ∃𝑣 ∈ 𝑅 such that
+𝑢𝑣 = 𝑣𝑢 = 1. The set of units is denoted 𝑅× .
+˓→ Comment:
+• 𝑅× forms a group under multiplication (the group of units).
+• A field 𝐹 is a commutative ring with 1 ̸= 0 in which 𝐹 × = 𝐹 ∖ {0}.
+• A zero divisor can never be a unit. Fields contain no zero divisors.
+
+Definition (Integral Domain):
+A commutative ring with identity 1 ̸= 0 is an integral domain if it has no zero
+divisors.
+˓→ Comment:
+
+An integer domain is not an integral like in calculus. They both refer
+
+to integers.
+
+Theorem (Cancellation Law):
+Let 𝑎, 𝑏, 𝑐 ∈ 𝑅 where 𝑎 is not a zero divisor. If 𝑎𝑏 = 𝑎𝑐, then 𝑎 = 0 or 𝑏 = 𝑐. In an
+integral domain, if 𝑎𝑏 = 𝑎𝑐 and 𝑎 ̸= 0, then 𝑏 = 𝑐.
+
+Theorem (Finite Integral Domains):
+Any finite integral domain is a field.
+˓→ Comment:
+
+Wedderburn’s
+
+Theorem
+
+states
+
+that
+
+a
+
+finite
+
+division
+
+ring
+
+is
+
+necessarily
+
+commutative, hence a field.
+
+Definition (Subring):
+A subring of a ring 𝑅 is a subgroup of 𝑅 under addition that is closed under
+multiplication.
+˓→ Comment:
+
+To show a subset 𝑆 ⊆ 𝑅 is a subring, it suffices to check that 𝑆 ̸= ∅,
+
+and 𝑆 is closed under subtraction (𝑎 − 𝑏 ∈ 𝑆) and multiplication (𝑎𝑏 ∈ 𝑆).
+
+Definition (Field Norm):
+√
+√
+Let 𝐷 be a squarefree integer and Q( 𝐷) = {𝑎 + 𝑏 𝐷 | 𝑎, 𝑏 ∈ Q}. The field norm
+√
+𝑁 : Q( 𝐷) → Q is defined by:
+√
+√
+√
+𝑁 (𝑎 + 𝑏 𝐷) = (𝑎 + 𝑏 𝐷)(𝑎 − 𝑏 𝐷) = 𝑎2 − 𝐷𝑏2
+36
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+˓→ Comment:
+√
+• The norm 𝑁 is multiplicative: 𝑁 (𝛼𝛽) = 𝑁 (𝛼)𝑁 (𝛽) for all 𝛼, 𝛽 ∈ Q( 𝐷).
+√
+• For the ring of integers 𝒪 in Q( 𝐷), an element 𝛼 ∈ 𝒪 is a unit ⇐⇒ 𝑁 (𝛼) = ±1.
+
+Examples: polynomial rings, matrix rings, and group rings and group
+rings
+Definition (Polynomial Ring):
+Let 𝑅 be a commutative ring with identity. The polynomial ring 𝑅[𝑥] is the set
+of formal sums:
+𝑛
+∑︁
+𝑝(𝑥) = 𝑎𝑛 𝑥𝑛 + 𝑎𝑛−1 𝑥𝑛−1 + · · · + 𝑎1 𝑥 + 𝑎0 =
+𝑎𝑖 𝑥𝑖
+𝑖=0
+
+where 𝑛 ∈ Z≥0 and 𝑎𝑖 ∈ 𝑅. Operations are defined via:
+∑︀𝑛
+∑︀𝑛
+∑︀𝑛
+𝑖
+𝑖
+𝑖
+•
+𝑖=0 𝑎𝑖 𝑥 +
+𝑖=0 𝑏𝑖 𝑥 =
+𝑖=0 (𝑎𝑖 + 𝑏𝑖 )𝑥
+(︁
+)︁
+(︀∑︀𝑛
+)︀
+∑︀𝑚
+∑︀𝑛+𝑚
+∑︀
+𝑖
+𝑗
+•
+= 𝑘=0 𝑐𝑘 𝑥𝑘 where 𝑐𝑘 = 𝑖+𝑗=𝑘 𝑎𝑖 𝑏𝑗
+𝑖=0 𝑎𝑖 𝑥 ×
+𝑗=0 𝑏𝑗 𝑥
+
+Definition (Degree of a Polynomial):
+Let 𝑝(𝑥) = 𝑎𝑛 𝑥𝑛 + 𝑎𝑛−1 𝑥𝑛−1 + · · · + 𝑎0 ∈ 𝑅[𝑥] with 𝑎𝑛 ̸= 0.
+• The degree of 𝑝(𝑥) is deg 𝑝(𝑥) = 𝑛.
+• The leading coefficient of 𝑝(𝑥) is 𝑎𝑛 .
+• If 𝑎𝑛 = 1, then 𝑝(𝑥) is a monic polynomial.
+• The degree of the zero polynomial 𝑝(𝑥) = 0 is defined as −∞.
+
+Theorem (thererties of Degree over an Integral Domain):
+Let 𝑅 be an integral domain. For 𝑝(𝑥), 𝑞(𝑥) ∈ 𝑅[𝑥] ∖ {0}:
+1. deg(𝑝(𝑥)𝑞(𝑥)) = deg 𝑝(𝑥) + deg 𝑞(𝑥)
+2. Units(𝑅[𝑥]) = Units(𝑅)
+3. 𝑅[𝑥] is an integral domain.
+˓→ Comment:
+
+If 𝑅 is not an integral domain, the product of leading coefficients can
+
+be zero, making deg(𝑝(𝑥)𝑞(𝑥)) < deg 𝑝(𝑥) + deg 𝑞(𝑥) possible.
+
+Definition (Polynomials in Multiple Variables):
+The polynomial
+𝑅[𝑥1 , . . . , 𝑥𝑛−1 ][𝑥𝑛 ].
+
+ring
+
+in
+
+𝑛
+
+variables
+
+𝑅[𝑥1 , 𝑥2 , . . . , 𝑥𝑛 ]
+
+37
+
+is
+
+defined
+
+inductively
+
+as
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Theorem (Division Algorithm in 𝐹 [𝑥]):
+Let 𝐹 be a field and 𝑓 (𝑥), 𝑔(𝑥) ∈ 𝐹 [𝑥] with 𝑔(𝑥) ̸= 0. Then ∃! 𝑞(𝑥), 𝑟(𝑥) ∈ 𝐹 [𝑥] such that:
+𝑓 (𝑥) = 𝑞(𝑥)𝑔(𝑥) + 𝑟(𝑥) where
+
+deg 𝑟(𝑥) < deg 𝑔(𝑥)
+
+Definition (Ideal and Principal Ideal Domain):
+Let 𝑅 be a commutative ring.
+• A subset 𝐼 ⊆ 𝑅 is an ideal (𝐼 E 𝑅) if (𝐼, +) ≤ (𝑅, +) and ∀𝑟 ∈ 𝑅, 𝑎 ∈ 𝐼 =⇒ 𝑟𝑎 ∈ 𝐼.
+• An ideal 𝐼 is principal if 𝐼 = ⟨𝑑⟩ = {𝑟𝑑 | 𝑟 ∈ 𝑅} for some 𝑑 ∈ 𝑅.
+• An integral domain 𝑅 is a Principal Ideal Domain (PID) if every ideal in 𝑅
+is principal.
+
+Theorem (𝐹 [𝑥] is a Principal Ideal Domain):
+Let 𝐹 be a field. Then 𝐹 [𝑥] is a Principal Ideal Domain. Every ideal 𝐼 E 𝐹 [𝑥]
+can be written as 𝐼 = ⟨𝑓 (𝑥)⟩. If 𝐼 ̸= 0, 𝑓 (𝑥) is uniquely determined up to a nonzero
+scalar multiple in 𝐹 × (which is the set of units in 𝐹 ). ??? help intuition
+˓→ Inntuition:
+
+The
+
+structural
+
+parallel
+
+between
+
+Z
+
+and
+
+𝐹 [𝑥]
+
+stems
+
+entirely
+
+existence of a division algorithm (Euclidean thererty) in both spaces.
+
+Ring Homomorphisms and Quotient Rings
+Definition (Ring Homomorphism):
+A ring homomorphism is a map 𝜑 : 𝑅 → 𝑆 between rings satisfying:
+1. 𝜑(𝑎 + 𝑏) = 𝜑(𝑎) + 𝜑(𝑏),
+2. 𝜑(𝑎𝑏) = 𝜑(𝑎)𝜑(𝑏),
+
+∀𝑎, 𝑏 ∈ 𝑅
+
+∀𝑎, 𝑏 ∈ 𝑅
+
+If 𝑅, 𝑆 have identity 1𝑅 , 1𝑆 , we additionally require 𝜑(1𝑅 ) = 1𝑆 .
+
+Definition (Kernel of a Ring Homomorphism):
+Let 𝜑 : 𝑅 → 𝑆 be a ring homomorphism. The kernel of 𝜑 is:
+ker 𝜑 = {𝑟 ∈ 𝑅 | 𝜑(𝑟) = 0𝑆 }
+
+Theorem (thererties of Homomorphisms):
+Let 𝜑 : 𝑅 → 𝑆 be a ring homomorphism. Then:
+1. 𝜑(0𝑅 ) = 0𝑆
+2. 𝜑(−𝑎) = −𝜑(𝑎),
+
+∀𝑎 ∈ 𝑅
+38
+
+from
+
+the
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+3. ker 𝜑 ≤ 𝑅 as an additive subgroup.
+4. Im 𝜑 = {𝜑(𝑟) | 𝑟 ∈ 𝑅} ≤ 𝑆 is a subring.
+
+Definition (Ideals in a Ring):
+Let (𝑅, +, ·) be a ring. A non-empty subset 𝐼 ⊆ 𝑅 is classified based on how it
+absorbs multiplication from the rest of the ring:
+• Left Ideal: (𝐼, +) ≤ (𝑅, +) and ∀𝑟 ∈ 𝑅, ∀𝑥 ∈ 𝐼 : 𝑟 · 𝑥 ∈ 𝐼
+• Right Ideal: (𝐼, +) ≤ (𝑅, +) and
+
+∀𝑟 ∈ 𝑅, ∀𝑥 ∈ 𝐼 : 𝑥 · 𝑟 ∈ 𝐼
+
+• Two-Sided Ideal (denoted 𝐼 E 𝑅): A subset that simultaneously satisfies both
+the left and right ideal conditions.
+˓→ Inntuition:
+
+Think of an ideal 𝐼 as a mathematical black hole”inside a ring 𝑅 - both
+
+additive and multiplicative operations are drawn into it.
+
+˓→ Comment:
+
+The kernel of every ring homomorphism 𝜑 : 𝑅 → 𝑆 is a two-sided ideal of
+
+𝑅.
+
+Definition (Quotient Ring):
+Let 𝐼 E 𝑅. The quotient ring 𝑅/𝐼 = {𝑟 + 𝐼 | 𝑟 ∈ 𝑅} forms a ring under:
+1. (𝑎 + 𝐼) + (𝑏 + 𝐼) = (𝑎 + 𝑏) + 𝐼
+2. (𝑎 + 𝐼)(𝑏 + 𝐼) = 𝑎𝑏 + 𝐼
+
+Theorem (Natural Projection Map):
+Let 𝐼 E 𝑅. The natural projection 𝜋 : 𝑅 → 𝑅/𝐼 defined by 𝜋(𝑟) = 𝑟 + 𝐼 is a surjective
+ring homomorphism with ker 𝜋 = 𝐼.
+
+Theorem (First Isomorphism Theorem for Rings):
+If 𝜑 : 𝑅 → 𝑆 is a ring homomorphism, then 𝑅/ker 𝜑 ∼
+= Im 𝜑.
+
+Theorem (Second Isomorphism Theorem for Rings):
+Let 𝐴 ≤ 𝑅 be a subring and 𝐵 E 𝑅 be an ideal. Then 𝐴 + 𝐵 = {𝑎 + 𝑏 | 𝑎 ∈ 𝐴, 𝑏 ∈ 𝐵} is
+a subring of 𝑅, 𝐴 ∩ 𝐵 E 𝐴, and:
+(𝐴 + 𝐵)/𝐵 ∼
+= 𝐴/(𝐴 ∩ 𝐵)
+
+Theorem (Third Isomorphism Theorem for Rings):
+Let 𝐼, 𝐽 E 𝑅 be ideals with 𝐼 ⊆ 𝐽. Then 𝐽/𝐼 E 𝑅/𝐼 and:
+(𝑅/𝐼)/(𝐽/𝐼) ∼
+= 𝑅/𝐽
+39
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Theorem (Fourth Isomorphism Theorem for Rings):
+What: Let 𝐼 E 𝑅. There is a bijection between subrings 𝐴¯ (or ideals)
+containing 𝐼 and subrings 𝐴¯ (or ideals) of 𝑅/𝐼, given by 𝐴 ↔ 𝐴/𝐼 through:
+
+of
+
+𝑅
+
+𝐴 ↦ −→ 𝜋(𝐴) = 𝐴/𝐼 = {𝑎 + 𝐼 | 𝑎 ∈ 𝐴}
+¯ = {𝑟 ∈ 𝑅 | 𝑟 + 𝐼 ∈ 𝐴}
+¯
+𝐴¯ ↦ −→ 𝜋 −1 (𝐴)
+Why: This helps simplify the structure of 𝑅 by collapsing
+preserving the relationships of subrings and ideals above 𝐼.
+
+𝐼
+
+to
+
+zero,
+
+while
+
+Definition (Maximal Ideal):
+An ideal 𝑀 E 𝑅 is maximal if 𝑀 ̸= 𝑅 and whenever 𝐼 E 𝑅 with 𝑀 ⊆ 𝐼 ⊆ 𝑅, then
+𝐼 = 𝑀 or 𝐼 = 𝑅.
+Definition (Prime Ideal):
+What: An ideal 𝑃 E 𝑅 in a commutative ring is prime if 𝑃 ̸= 𝑅 and whenever
+𝑎𝑏 ∈ 𝑃 for 𝑎, 𝑏 ∈ 𝑅, then 𝑎 ∈ 𝑃 or 𝑏 ∈ 𝑃 .
+Why: This mirrors the thererty of prime numbers in Z, where if a product is
+divisible by a prime, at least one of the factors must be divisible by that prime.
+
+Theorem (Characterization of Prime and Maximal Ideals):
+Let 𝑅 be a commutative ring with identity 1 ̸= 0.
+1. 𝑀 E 𝑅 is maximal ⇐⇒ 𝑅/𝑀 is a field (since fields have no therer nontrivial
+ideals - simple rings).
+2. 𝑃 E 𝑅 is prime ⇐⇒ 𝑅/𝑃
+no zero divisors).
+˓→ Comment:
+
+is an integral domain (since integral domains have
+
+In a commutative ring with identity, every maximal ideal is a prime ideal,
+
+because every field is an integral domain.
+
+Definition (Ideal Operations):
+What: Let 𝐼 and 𝐽 be ideals of a ring 𝑅.
+• Sum: 𝐼 + 𝐽 = {𝑎 + 𝑏 | 𝑎 ∈ 𝐼, 𝑏 ∈ 𝐽}
+⃒
+{︀∑︀𝑚
+}︀
+⃒
+• Product: 𝐼𝐽 =
+𝑘=1 𝑎𝑘 𝑏𝑘 𝑎𝑘 ∈ 𝐼, 𝑏𝑘 ∈ 𝐽, 𝑚 ∈ N
+⃒
+{︀∑︀
+}︀
+1
+⃒
+• Powers: For 𝑛 ≥ 1, 𝐼 𝑛 =
+finite 𝑎1 𝑎2 · · · 𝑎𝑛 𝑎𝑖 ∈ 𝐼 , defined inductively by 𝐼 = 𝐼 and
+𝑛
+𝑛−1
+𝐼 = 𝐼𝐼
+.
+
+40
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Why: Establishes a rigorous arithmetic framework for ideals by using finite sums
+to guarantee algebraic closure.
+
+Theorem (Ideal Containments):
+What: Let 𝐼 and 𝐽 be ideals of 𝑅.
+• 𝐼 + 𝐽 is the smallest ideal of 𝑅 containing both 𝐼 and 𝐽.
+• 𝐼𝐽 ⊆ 𝐼 ∩ 𝐽.
+• The set {𝑎𝑏 | 𝑎 ∈ 𝐼, 𝑏 ∈ 𝐽} is in general not closed under addition, so finite sums
+are required to form the ideal 𝐼𝐽.
+Why: Illustrates that ideal addition expands to the smallest shared
+while ideal multiplication shrinks strictly inside their intersection.
+
+boundary,
+
+thererties of Ideals
+Definition (Subset Ideal Generator):
+What: Let 𝐴 be any subset of a ring 𝑅 with identity 1 ̸= 0.
+1. Let (𝐴) denote the smallest ideal of 𝑅 containing 𝐴, called the ideal generated
+by 𝐴.
+2. Let 𝑅𝐴 denote the set of all finite sums of elements of the form 𝑟𝑎 with
+𝑟 ∈ 𝑅 and 𝑎 ∈ 𝐴, i.e., 𝑅𝐴 = {𝑟1 𝑎1 + 𝑟2 𝑎2 + · · · + 𝑟𝑛 𝑎𝑛 | 𝑟𝑖 ∈ 𝑅, 𝑎𝑖 ∈ 𝐴, 𝑛 ∈ Z+ } (with the
+convention 𝑅𝐴 = 0 if 𝐴 = ∅). Similarly, 𝐴𝑅 = {𝑎1 𝑟1 +𝑎2 𝑟2 +· · ·+𝑎𝑛 𝑟𝑛 | 𝑟𝑖 ∈ 𝑅, 𝑎𝑖 ∈ 𝐴, 𝑛 ∈ Z+ }
+and 𝑅𝐴𝑅 = {𝑟1 𝑎1 𝑟1′ + 𝑟2 𝑎2 𝑟2′ + · · · + 𝑟𝑛 𝑎𝑛 𝑟𝑛′ | 𝑟𝑖 , 𝑟𝑖′ ∈ 𝑅, 𝑎𝑖 ∈ 𝐴, 𝑛 ∈ Z+ }.
+3. An ideal generated by a single element is called a principal ideal.
+4. An ideal generated by a finite set is called a finitely generated ideal.
+Why: Defines how any random collection of ring elements can be forced into a
+structural ideal by forming all possible linear combinations with ring elements.
+˓→ Comment:
+
+When
+
+𝐴 = {𝑎}
+
+or
+
+etc.,
+
+{𝑎1 , 𝑎2 , . . . },
+
+we
+
+shall
+
+drop
+
+the
+
+set
+
+brackets
+
+and
+
+simply write (𝑎), (𝑎1 , 𝑎2 , . . . ) for (𝐴), respectively.
+
+Theorem (Ideal Generation via Intersection):
+What: Let 𝐴 be a subset of a ring 𝑅. The ideal (𝐴) generated by 𝐴 satisfies:
+(𝐴) =
+
+⋂︁
+
+𝐼
+
+𝐼 an ideal
+𝐴⊆𝐼
+
+which means (𝐴) is the intersection of all ideals of 𝑅 that contain the set 𝐴.
+Why: Guarantees that the smallest ideal enclosing a subset can be constructed
+by finding the common overlap of all valid ideals containing that subset.
+
+Theorem (One-Sided and Commutative Ideal Generation):
+
+41
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+What: Let 𝐴 be a subset of a ring 𝑅 with identity.
+• The left ideal generated by 𝐴 is precisely 𝑅𝐴, which is the intersection of
+all left ideals containing 𝐴.
+• The right ideal generated
+generated by 𝐴 is 𝑅𝐴𝑅.
+
+by
+
+𝐴
+
+is
+
+precisely
+
+𝐴𝑅,
+
+and
+
+the
+
+two-sided
+
+ideal
+
+• If 𝑅 is commutative, then 𝑅𝐴 = 𝐴𝑅 = 𝑅𝐴𝑅 = (𝐴).
+• When 𝑅 is commutative and 𝑎 ∈ 𝑅, the principal ideal (𝑎) generated by 𝑎 is
+just the set of all 𝑅-multiples of 𝑎, i.e., {𝑟𝑎 | 𝑟 ∈ 𝑅}.
+Why: In rings with identity, explicit formulas for one-sided ideals can be built
+directly, collapsing them into simple scalar multiples when the ring commutes.
+
+Definition (Non-Commutative Principal Ideal):
+What: If 𝑅 is not commutative and 𝑎 ∈ 𝑅, the set {𝑟𝑎𝑠 | 𝑟, 𝑠 ∈ 𝑅} is not necessarily
+the two-sided ideal generated by 𝑎 because it need not be closed under addition.
+In this case, the ideal generated by 𝑎 is 𝑅𝑎𝑅, which consists of all finite sums
+of elements of the form 𝑟𝑎𝑠 with 𝑟, 𝑠 ∈ 𝑅.
+Why: Highlights that without commutativity, single-element scaling fails closure
+under addition, requiring finite sums of two-sided products to form an ideal.
+
+Theorem (Principal Ideal Containment Arithmetic):
+What: Let 𝑅 be a commutative ring and 𝑎, 𝑏 ∈ 𝑅.
+• 𝑏 ∈ (𝑎) iff 𝑏 = 𝑟𝑎 for some 𝑟 ∈ 𝑅, i.e., 𝑎 divides 𝑏 in 𝑅.
+• 𝑏 ∈ (𝑎) iff (𝑏) ⊆ (𝑎).
+Why: Shows that containment between principal ideals perfectly captures
+mirrors the basic divisibility arithmetic of the underlying ring elements.
+
+and
+
+Theorem (Ideals containing units):
+What: Let 𝐼 be an ideal of 𝑅.
+1. 𝐼 = 𝑅 iff 𝐼 contains a unit.
+2. Assume 𝑅 is commutative. Then 𝑅 is a field iff its only ideals are 0 and
+𝑅.
+Why: Establishes that units have the structural power to explode an ideal to fill
+the entire ring, making fields completely simple because every nonzero element
+acts as a unit.
+Theorem (Injective Field Homomorphisms):
+What: If 𝑅 is a field, then any nonzero ring homomorphism from 𝑅 into another
+ring is an injection.
+Why: Because fields lack non-trivial therer ideals, the kernel of any non-zero
+mapping is forced to be completely empty, guaranteeing a flawless one-to-one
+embedding.
+
+42
+
+MM5020
+
+˓→ Comment:
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+If 𝐷 is a ring with identity 1 ̸= 0 in which the only left ideals and the
+
+only right ideals are 0 and 𝐷, then 𝐷 is a division ring. Conversely, the only (left, right
+or two-sided) ideals in a division ring 𝐷 are 0 and 𝐷. However, if 𝐹 is a field, then
+for any 𝑛 ≥ 2 the only two-sided ideals in the matrix ring 𝑀𝑛 (𝐹 ) are 0 and 𝑀𝑛 (𝐹 ), even
+though this is not a division ring. Rings whose only two-sided ideals are 0 and the whole
+ring are called simple rings. ??? help
+
+Definition (Maximal Ideal):
+What: An ideal 𝑀 in an arbitrary ring 𝑆 is called a maximal ideal if 𝑀 ̸= 𝑆
+and the only ideals containing 𝑀 are 𝑀 and 𝑆.
+Why: Identifies therer ideals that are structurally maxed out, leaving no room
+for any intermediate ideal to fit between them and the full ring.
+˓→ Comment:
+
+A general ring need not have maximal ideals. For example, take any
+
+abelian group which has no maximal subgroups (for example, Q) and make it into a trivial
+ring by defining 𝑎𝑏 = 0 for all 𝑎, 𝑏. In such a ring the ideals are simply the subgroups
+and so there are no maximal ideals. The zero ring has no maximal ideals. ??? help go
+through
+
+Theorem (Existence of Maximal Ideals):
+What: In a ring with identity, every therer ideal is contained in a maximal
+ideal.
+Why: Ensures that as long as a ring possesses a multiplicative identity, any
+non-trivial ideal can be extended upward until it reaches a maximal boundary.
+
+Theorem (Maximal Ideal Quotient Field Characterisation):
+What: Assume 𝑅 is commutative.
+quotient ring 𝑅/𝑀 is a field.
+
+The
+
+ideal
+
+𝑀
+
+is
+
+a
+
+maximal
+
+ideal
+
+iff
+
+the
+
+Why: Slicing a commutative ring by a maximal ideal eliminates all intermediate
+ideal structures, perfectly yielding a field.
+
+Definition (Prime Ideal):
+What: Assume 𝑅 is commutative. An ideal 𝑃 is called a prime ideal if 𝑃 ̸= 𝑅
+and whenever the product 𝑎𝑏 of two elements 𝑎, 𝑏 ∈ 𝑅 is an element of 𝑃 , then
+at least one of 𝑎 and 𝑏 is an element of 𝑃 .
+Why: Captures the foundational thererty of prime numbers within an algebraic
+ring framework by tracking how product containment splits down into individual
+factors.
+Theorem (Prime Ideal Quotient Domain Characterisation):
+What: Assume 𝑅 is commutative. Then the ideal 𝑃
+the quotient ring 𝑅/𝑃 is an integral domain.
+
+43
+
+is a prime ideal in 𝑅 iff
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Why: Shows that prime ideals perfectly clean out zero divisors within the quotient
+ring, ensuring that products only vanish if an individual factor does.
+
+Theorem (Maximal Ideals are Prime):
+What: Assume 𝑅 is commutative. Every maximal ideal of 𝑅 is a prime ideal.
+Why: Because every field is automatically an integral domain, the
+conditions force maximal boundaries to function as prime boundaries.
+
+quotient
+
+Rings of Fractions
+˓→ Comment:
+
+Let 𝑅 be a commutative ring in all of this section.
+∀𝑎 ∈ 𝑅 ∖ 𝒵(𝑅), 𝑎𝑏 = 𝑎𝑐 =⇒ 𝑏 = 𝑐
+
+where 𝒵(𝑅) is the set of zero divisors. If 𝑎 ∈ 𝒵(𝑅) =⇒ 𝑎 ∈
+/ 𝑅× , meaning 𝑎𝑏 = 𝑎𝑐 ̸ =⇒ 𝑏 = 𝑐
+since 𝑐 = 0 yields 𝑎𝑏 = 0.
+
+Theorem (Field of Fractions Goal):
+What: Let 𝑅 be a commutative ring. There exists a ring 𝑄 such that 𝑅 ⊆ 𝑄 and:
+∀𝑎 ∈ 𝑅 ∖ (𝒵(𝑅) ∪ {0}) =⇒ 𝑎 ∈ 𝑄×
+If 𝒵(𝑅) = {0}, then 𝑅 is an integral domain and 𝑄 is a field.
+Why: Establishes a systematic way to force regular cancellable ring elements into
+becoming fully invertible units inside an expanded fractional universe. ??? help
+˓→ Comment:
+
+Paradigm ??? help : Z ˓→ Q where
+
+𝑎
+= 𝑑𝑐
+𝑏
+
+⇐⇒ 𝑎𝑑 = 𝑏𝑐.
+
+𝑎
+∈ Q =⇒ [(𝑎, 𝑏)] ∈ (Z × (Z ∖ {0}))/∼
+𝑏
+𝑎
+𝑐
+𝑎𝑑 + 𝑏𝑐
++ =
+and
+𝑏
+𝑑
+𝑏𝑑
+Identification: Z ∼
+= { 𝑎1 | 𝑎 ∈ Z} ⊆ Q with 𝑎−1 = 𝑎1 ∈ Q.
+
+𝑎
+𝑐
+𝑎𝑐
+× =
+𝑏
+𝑑
+𝑏𝑑
+
+Definition (Fraction Denominator Restrictions):
+What: Let 𝑏 ∈ 𝒵(𝑅) ∪ {0} such that ∃𝑑 ̸= 0 with 𝑏𝑑 = 0. Allowing 𝑏−1 collapses the
+ring structure:
+𝑑
+𝑏𝑑
+0
+𝑑= =
+= =0
+1
+𝑏
+𝑏
+Hence, a denominator set 𝐷 ⊆ 𝑅 must satisfy:
+• 0∈
+/ 𝐷 and 𝐷 ∩ 𝒵(𝑅) = ∅
+• 𝐷 · 𝐷 ⊆ 𝐷 (multiplicatively closed)
+Why: Prevents algebraic systems from collapsing into absolute zero by strictly
+blocking zero divisors from the denominator while maintaining closure under
+multiplication.
+
+44
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Theorem (Construction of Ring of Fractions):
+What: Let 𝑅 be a commutative ring and ∅ ̸= 𝐷 ⊆ 𝑅 ∖ (𝒵(𝑅) ∪ {0}) with 𝐷 · 𝐷 ⊆ 𝐷.
+There exists a commutative ring 𝑄 with 1 such that 𝑅 ⊆ 𝑄 and 𝐷 ⊆ 𝑄× :
+1. 𝑄 = {𝑟𝑑−1 | 𝑟 ∈ 𝑅, 𝑑 ∈ 𝐷}. If 𝐷 = 𝑅 ∖ {0}, then 𝑄 is a field.
+2. ∀𝜙 : 𝑅 ˓→ 𝑆 (injective homomorphism with 𝜙(𝐷) ⊆ 𝑆 × ), ∃! Φ : 𝑄 ˓→ 𝑆 such that Φ|𝑅 = 𝜙.
+Why: Guarantees the canonical existence of a minimal ring
+chosen non-zero-divisors can act as completely valid units.
+˓→ Comment:
+
+extension
+
+where
+
+General construction setup in Section above: Let ℱ = {(𝑟, 𝑑) | 𝑟 ∈ 𝑅, 𝑑 ∈ 𝐷}
+
+under the relation (𝑟, 𝑑) ∼ (𝑠, 𝑒) ⇐⇒ 𝑟𝑒 = 𝑠𝑑.
+
+Definition (Ring of Fractions and Quotient Field):
+What: Let 𝑅, 𝐷, and 𝑄 be defined as above.
+1. 𝑄 = 𝐷−1 𝑅 (the ring of fractions of 𝐷 with respect to 𝑅).
+2. If 𝒵(𝑅) = {0} and 𝐷 = 𝑅 ∖ {0}, then 𝑄 is the field of fractions or quotient field
+of 𝑅.
+Why: Explicitly names the mathematical structural spaces created when evaluating
+inverse fractions across complete rings and integral domains.
+˓→ Comment:
+
+Let 𝐴 ⊆ 𝐹 where 𝐹 is a field. The subfield generated by 𝐴 is:
+⟨𝐴⟩ =
+
+⋂︁
+
+{𝐾 ⊆ 𝐹 | 𝐾 is a subfield of 𝐹 and 𝐴 ⊆ 𝐾}
+
+Theorem (Smallest Field of Fractions Embeddings):
+What: Let 𝑅 be an integral domain with field of fractions 𝑄. If 𝑅 ∼
+= 𝑅′ ⊆ 𝐹 for
+some field 𝐹 , then:
+⟨𝑅′ ⟩ ∼
+=𝑄
+Why: Ensures that any large field containing a copy of our domain will inherently
+wrap around an exact duplicate of its absolute smallest field of fractions.
+
+The Chineses Reminder Therom
+Definition (Direct Product of Rings):
+What: Let {𝑅𝑖 }𝑖∈𝐼 be a collection of rings. The ring direct product 𝑅1 × 𝑅2 is
+the set of ordered pairs (𝑟1 , 𝑟2 ) with 𝑟1 ∈ 𝑅1 , 𝑟2 ∈ 𝑅2 equipped with component-wise
+operations:
+(𝑟1 , 𝑟2 ) + (𝑠1 , 𝑠2 ) = (𝑟1 + 𝑠1 , 𝑟2 + 𝑠2 )
+(𝑟1 , 𝑟2 )(𝑠1 , 𝑠2 ) = (𝑟1 𝑠1 , 𝑟2 𝑠2 )
+A map 𝜙 : 𝑅 → 𝑅1 × 𝑅2 is a homomorphism if and only if its induced component
+projections 𝜋𝑖 ∘ 𝜙 are homomorphisms.
+45
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Why: Merges separate rings into a single coordinate grid where all additions and
+multiplications execute independently within their own slots.
+
+Definition (Comaximal Ideals):
+What: Let 𝐴, 𝐵 be ideals of a ring 𝑅. 𝐴 and 𝐵 are comaximal if:
+𝐴+𝐵 =𝑅
+In Z, this is equivalent
+combination 𝑛𝑥 + 𝑚𝑦 = 1.
+
+to
+
+matching
+
+gcd(𝑛, 𝑚) = 1 ⇐⇒ 𝑛Z + 𝑚Z = Z,
+
+the
+
+linear
+
+Why: Generalizes the concept of being relatively prime by requiring the sum of
+two ideal spaces to sweep out the entire ring.
+
+Theorem (Chinese Remainder Theorem):
+What: Let 𝐴1 , 𝐴2 , . . . , 𝐴𝑘 be ideals in a ring 𝑅. The map 𝜑 : 𝑅 → 𝑅/𝐴1 × 𝑅/𝐴2 × · · · × 𝑅/𝐴𝑘
+defined by:
+𝜑(𝑟) = (𝑟 + 𝐴1 , 𝑟 + 𝐴2 , . . . , 𝑟 + 𝐴𝑘 )
+⋂︀𝑘
+is a ring homomorphism with ker 𝜑 = 𝑖=1 𝐴𝑖 . If 𝐴𝑖 , 𝐴𝑗 are pairwise comaximal
+⋂︀𝑘
+(∀𝑖 ̸= 𝑗, 𝐴𝑖 + 𝐴𝑗 = 𝑅), then 𝜑 is surjective and
+𝑖=1 𝐴𝑖 = 𝐴1 𝐴2 · · · 𝐴𝑘 , yielding:
+⎛
+⎞
+𝑘
+⋂︁
+𝑅/(𝐴1 𝐴2 · · · 𝐴𝑘 ) = 𝑅/⎝ 𝐴𝑖 ⎠ ∼
+= 𝑅/𝐴1 × 𝑅/𝐴2 × · · · × 𝑅/𝐴𝑘
+𝑖=1
+
+Why: Provides a perfect multi-dimensional bridge showing that a modular system
+split across coprime boundaries breaks down uniquely into isolated parallel
+components.
+
+Theorem (Chinese Remainder Theorem for Units):
+What: Let 𝑚, 𝑛 ∈ Z+ be relatively prime (gcd(𝑚, 𝑛) = 1). Then:
+Z/𝑚𝑛Z ∼
+= (Z/𝑚Z) × (Z/𝑛Z)
+Taking the groups of units on both sides yields the multiplicative isomorphism:
+(Z/𝑚𝑛Z)× ∼
+= (Z/𝑚Z)× × (Z/𝑛Z)×
+Why: Proves that splitting a modular integer ring along prime components preserves
+the multiplication structures among all invertible elements.
+˓→ Comment:
+
+𝛼
+
+1 𝛼2
+𝑘
+Let 𝑛 = 𝑝𝛼
+1 𝑝2 · · · 𝑝𝑘
+
+be the prime factorization of a positive integer 𝑛.
+
+Applying the theorem yields:
+𝛼
+𝛼
+Z/𝑛Z ∼
+= (Z/𝑝1 1 Z) × (Z/𝑝2 2 Z) × · · · × (Z/𝑝𝑘 𝑘 Z)
+𝛼
+
+𝛼
+×
+𝛼
+×
+×
+(Z/𝑛Z)× ∼
+= (Z/𝑝1 1 Z) × (Z/𝑝2 2 Z) × · · · × (Z/𝑝𝑘 𝑘 Z)
+𝛼
+
+Comparing
+𝜙-function:
+
+the
+
+orders
+
+on
+
+both
+
+sides
+
+yields
+
+the
+
+multiplicative
+
+formula
+
+for
+
+the
+
+Euler
+
+𝛼
+
+𝛼2
+1
+𝑘
+𝜙(𝑛) = 𝜙(𝑝𝛼
+1 )𝜙(𝑝2 ) · · · 𝜙(𝑝𝑘 )
+𝛼
+
+𝛼−1
+
+where for any prime power 𝜙(𝑝 ) = 𝑝
+(𝑝−1). This structurally breaks down the decomposition
+of the abelian group (Z/𝑛Z)× into a direct product of cyclic groups.
+
+46
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Chapter 8
+Algebraic Structures: Euclidean Domains
+Definition (Norm on an Integral Domain):
+What: Let 𝑅 be an integral domain. A norm on 𝑅 is a function 𝑁 : 𝑅 → Z+ ∪ {0}
+such that 𝑁 (0) = 0. If 𝑁 (𝑎) > 0 for all 𝑎 ̸= 0, it is a positive norm.
+Why: A norm provides a rigorous mathematical
+magnitude of elements within an abstract ring.
+
+way
+
+to
+
+measure
+
+the
+
+size
+
+or
+
+Definition (Euclidean Domain):
+What: An integral domain 𝑅 is a Euclidean Domain if there exists a norm 𝑁
+on 𝑅 such that for any 𝑎, 𝑏 ∈ 𝑅 with 𝑏 ̸= 0, there exist 𝑞, 𝑟 ∈ 𝑅 satisfying:
+𝑎 = 𝑞𝑏 + 𝑟
+
+with 𝑟 = 0 or 𝑁 (𝑟) < 𝑁 (𝑏)
+
+The element 𝑞 is the quotient and 𝑟 is the remainder.
+Why: This structure generalizes the familiar concept of long division
+remainders from ordinary integers to more abstract algebraic realms.
+
+with
+
+Theorem (The Euclidean Algorithm):
+What: Let 𝑅 be a Euclidean Domain and 𝑎, 𝑏 ∈ 𝑅 ∖ {0}. Successive applications of
+the division algorithm yields a chain of equations:
+𝑎 = 𝑞0 𝑏 + 𝑟0
+𝑏 = 𝑞1 𝑟0 + 𝑟1
+𝑟0 = 𝑞2 𝑟1 + 𝑟2
+..
+.
+𝑟𝑛−2 = 𝑞𝑛 𝑟𝑛−1 + 𝑟𝑛
+𝑟𝑛−1 = 𝑞𝑛+1 𝑟𝑛
+where 𝑟𝑛 is the last nonzero remainder. The sequence of norms strictly decreases:
+𝑁 (𝑏) > 𝑁 (𝑟0 ) > 𝑁 (𝑟1 ) > · · · > 𝑁 (𝑟𝑛 )
+terminating in a finite number of steps. The elements 𝑞𝑖 , 𝑟𝑖 are not guaranteed
+to be unique.
+Why: This algorithmic chain systematically computes the greatest common divisor
+by shrinking the remainder’s norm until the division is exact.
+
+Theorem (Ideals in a Euclidean Domain):
+What: Every ideal 𝐼 in a Euclidean Domain 𝑅 is principal. More precisely, if
+𝐼 ̸= (0), then 𝐼 = (𝑑) where 𝑑 is any nonzero element of 𝐼 of minimal norm:
+𝑑 ∈ {𝑥 ∈ 𝐼 ∖ {0} | 𝑁 (𝑥) ≤ 𝑁 (𝑎) ∀𝑎 ∈ 𝐼 ∖ {0}}
+
+47
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Why: The division algorithm guarantees that any element in the ideal can be
+divided by the minimal element without leaving a smaller, forbidden nonzero
+remainder.
+Definition (Divisibility and Multiples):
+What: Let 𝑅 be a commutative ring and 𝑎, 𝑏 ∈ 𝑅 with 𝑏 ̸= 0. The element 𝑎 is a
+multiple of 𝑏 if ∃𝑥 ∈ 𝑅 such that 𝑎 = 𝑏𝑥. In this case, 𝑏 divides 𝑎 (written 𝑏 | 𝑎).
+Equivalently, 𝑏 | 𝑎 ⇐⇒ 𝑎 ∈ (𝑏) ⇐⇒ (𝑎) ⊆ (𝑏).
+Why: Divisibility translates structural containment of principal ideals into standard
+multiplicative equations.
+
+Definition (Greatest Common Divisor):
+What: A greatest common divisor of 𝑎, 𝑏 ∈ 𝑅 ∖ {0} is a nonzero element 𝑑 ∈ 𝑅
+such that:
+1. 𝑑 | 𝑎 and 𝑑 | 𝑏,
+2. If 𝑑′ | 𝑎 and 𝑑′ | 𝑏, then 𝑑′ | 𝑑.
+In ideal language, if 𝐼 = (𝑎, 𝑏), then 𝑑 is a greatest common divisor if 𝐼 ⊆ (𝑑), and
+if 𝐼 ⊆ (𝑑′ ) then (𝑑) ⊆ (𝑑′ ).
+Why: A greatest common divisor represents the largest shared factor under the
+partial ordering of divisibility.
+
+Theorem (GCD via Principal Ideals):
+What: If 𝑎, 𝑏 ∈ 𝑅 ∖ {0} such that the ideal (𝑎, 𝑏) = (𝑑), then 𝑑 = g.c.d.(𝑎, 𝑏). A ring
+where every ideal generated by two elements is principal is a Bezout Domain.
+Why: When the combined ideal of two elements simplifies into a single principal
+ideal, its generator naturally satisfies all requirements of a greatest common
+divisor.
+Theorem (Uniqueness of GCD and Units):
+What: Let 𝑅 be an integral domain. If (𝑑) = (𝑑′ ), then 𝑑′ = 𝑢𝑑 for some unit
+𝑢 ∈ 𝑅× . If 𝑑, 𝑑′ are both greatest common divisors of 𝑎 and 𝑏, then 𝑑′ = 𝑢𝑑.
+Why: Greatest common divisors are not absolutely unique, but they are uniquely
+determined up to multiplication by an invertible unit.
+
+Theorem (Bézout’s Identity in Euclidean Domains):
+What: Let 𝑅 be a Euclidean Domain and 𝑎, 𝑏 ∈ 𝑅 ∖ {0}. Let 𝑑 = 𝑟𝑛
+nonzero remainder of the Euclidean Algorithm for 𝑎 and 𝑏. Then:
+1. 𝑑 = g.c.d.(𝑎, 𝑏),
+2. (𝑑) = (𝑎, 𝑏), so 𝑑 can be written as an 𝑅-linear combination:
+𝑑 = 𝑎𝑥 + 𝑏𝑦
+
+for some 𝑥, 𝑦 ∈ 𝑅
+
+48
+
+be the last
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Why: The Euclidean Algorithm provides an explicit, constructible method to express
+the greatest common divisor using the original two elements.
+˓→ Comment:
+
+Linear Diophantine Equations The equation 𝑎𝑥+𝑏𝑦 = 𝑁 is solvable for integers
+
+𝑥, 𝑦 if and only if g.c.d.(𝑎, 𝑏) | 𝑁 . If 𝑥0 , 𝑦0 is a particular solution, the general solution is
+given by:
+𝑏
+𝑎
+𝑥 = 𝑥0 + 𝑚
+, 𝑦 = 𝑦0 − 𝑚
+for 𝑚 ∈ Z
+(𝑎, 𝑏)
+(𝑎, 𝑏)
+
+Definition (Universal Side Divisor):
+˜ = 𝑅× ∪ {0}. An element 𝑢 ∈ 𝑅 ∖ 𝑅
+˜ is a universal side divisor if for
+What: Let 𝑅
+˜
+every 𝑥 ∈ 𝑅, there exists 𝑧 ∈ 𝑅 such that 𝑢 | (𝑥 − 𝑧). This means 𝑥 = 𝑞𝑢 + 𝑧 where
+𝑧 = 0 or 𝑧 ∈ 𝑅× .
+Why: Universal side divisors weaken the Euclidean condition, offering a tactical
+test to prove a ring lacks a division algorithm.
+
+Theorem (Universal Side Divisors Criterion):
+What: Let 𝑅 be an integral domain that is not a field. If 𝑅 is a Euclidean
+Domain, then there exist universal side divisors in 𝑅.
+Why: A minimal norm non-unit element in a
+forced to function as a universal side divisor.
+
+Euclidean
+
+domain
+
+is
+
+structurally
+
+Algebraic Structures: Principal Ideal Domains
+Definition (Principal Ideal Domain):
+What: A Principal Ideal Domain (P.I.D.) is an integral domain in which every
+ideal is principal.
+Why: This constraint guarantees that every ideal, no matter how large or complex,
+can be cleanly collapsed down into the multiples of a single generating element.
+
+Theorem (Euclidean Domains are P.I.Ds):
+What: Every Euclidean Domain is a Principal Ideal Domain.
+Why: The structural existence of a division algorithm acts as a spatial sorting
+tool that automatically reduces every ideal to a principal ideal generated by an
+element of minimal norm.
+˓→ Comment:
+
+Algorithmic vs Existential Properties A significant advantage of Euclidean
+
+Domains over Principal Ideal Domains is that although greatest common divisors exist in
+both settings, Euclidean Domains possess an explicit algorithm for computing them. Results
+depending on the existence of greatest common divisors may be proved in the larger
+class of P.I.Ds, although concrete calculation of examples is more effectively carried out
+using a Euclidean Algorithm.
+
+49
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Theorem (Greatest Common Divisors in P.I.Ds):
+What: Let 𝑅 be a Principal Ideal Domain and let 𝑎, 𝑏 ∈ 𝑅 ∖ {0}. Let 𝑑 be
+generator for the principal ideal generated by 𝑎 and 𝑏, so (𝑑) = (𝑎, 𝑏). Then:
+
+a
+
+1. 𝑑 is a greatest common divisor of 𝑎 and 𝑏,
+2. 𝑑 can be written as an 𝑅-linear combination of 𝑎 and 𝑏, i.e., ∃𝑥, 𝑦 ∈ 𝑅 with:
+𝑑 = 𝑎𝑥 + 𝑏𝑦
+3. 𝑑 is unique up to multiplication by a unit of 𝑅.
+Why: This guarantees that the greatest common divisor in a P.I.D. behaves
+identically to Bezout’s identity in the integers, even without a division algorithm.
+
+Theorem (Prime Ideals are Maximal in a P.I.D.):
+What: Every nonzero prime ideal in a Principal Ideal Domain is a maximal ideal.
+Why: The principal structural chain forces any ideal sandwiched between a nonzero
+prime ideal and the entire ring to either collapse inward or expand outward to
+the whole ring.
+
+Theorem (Polynomial Rings and Fields):
+What: If 𝑅 is a commutative ring such that the polynomial ring 𝑅[𝑥] is a
+Principal Ideal Domain (or a Euclidean Domain), then 𝑅 is necessarily a field.
+Why: For a polynomial ring to maintain a principal ideal structure, its underlying
+ring must possess multiplicative inverses for all its nonzero scalars.
+
+Definition (Dedekind-Hasse Norm):
+What: Let 𝑅 be an integral domain. A positive norm 𝑁 on 𝑅 is a Dedekind-Hasse
+norm if for every nonzero 𝑎, 𝑏 ∈ 𝑅, either 𝑎 ∈ (𝑏) or there exists a nonzero element
+in the ideal (𝑎, 𝑏) of norm strictly smaller than the norm of 𝑏. That is, either
+𝑏 | 𝑎 in 𝑅 or ∃𝑠, 𝑡 ∈ 𝑅 with:
+0 < 𝑁 (𝑠𝑎 − 𝑡𝑏) < 𝑁 (𝑏)
+Why: This norm establishes a slightly weaker condition than a strict division
+algorithm, focusing purely on shrinking the size of elements within a combined
+ideal.
+˓→ Comment:
+
+Euclidean
+
+Domains
+
+Weakening
+
+A
+
+ring
+
+𝑅
+
+is
+
+Euclidean
+
+with
+
+respect
+
+to
+
+a
+
+positive norm 𝑁 if it is always possible to satisfy the Dedekind-Hasse condition with 𝑠 = 1.
+Thus, the Dedekind-Hasse condition is a structural weakening of the standard Euclidean
+condition.
+
+Theorem (P.I.D. Characterization via Dedekind-Hasse Norms):
+What: An integral domain 𝑅 is
+possesses a Dedekind-Hasse norm.
+
+a
+
+Principal
+
+50
+
+Ideal
+
+Domain
+
+if
+
+and
+
+only
+
+if
+
+𝑅
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Why: This equivalence establishes that the capacity to generate all ideals with
+a single element is perfectly synonymous with the ability to measure down to
+a minimal norm inside any joint ideal.
+
+Example Compilation
+Ex: Chapter 0
+Relations
+Example:
+Relation
+• Let 𝐴 = {1, 2, 3} and 𝑅 =⇒
+• Parity link on Z:
+3 ∼ 7 ∼ 11 =⇒ 3 ∼ 11.
+
+”<”: {(1, 2), (1, 3), (2, 3)} (binary relation link).
+
+𝑎 ∼ 𝑏 ⇐⇒ 𝑎 ≡ 𝑏 (mod 2)
+
+(equivalence
+
+relation).
+
+5 ∼ 5,
+
+4 ∼ 6,
+
+• Equivalence class cell bucket for 2: [2] = 2Z = {. . . , −2, 0, 2, 4, . . . } (all even integers).
+Divisibility And Modulo Basics
+Example:
+Prime Factorization vs. Euclidean Algorithm Let 𝑎 = 57970 = 2 · 5 · 11 · 17 · 31 and
+𝑏 = 10353 = 3 · 7 · 17 · 29. Intersecting prime bases =⇒ gcd(𝑎, 𝑏) = 17.
+Note: Large scale factorizations are slow; Euclidean Algorithm is the optimal path
+for finding gcd(𝑎, 𝑏).
+Example:
+Modular Arithmetic in Z/12Z Let Z/12Z = {0̄, 1̄, . . . , 11}, with 𝑎
+¯ = 5̄, ¯𝑏 = 8̄.
+1. Addition Invariance:
+Representatives 5 ∈ 5̄, 8 ∈ 8̄ =⇒ 5̄ + 8̄ = 5 + 8 = 13 = 1̄.
+Alternate reps 17 ∈ 5̄, −28 ∈ 8̄ =⇒ 17 + (−28) = −11 = 1̄.
+2. Multiplication Invariance: 5̄ · 8̄ = 5 · 8 = 40 = 4̄ (since 40 ≡ 4 (mod 12)).
+Well-definedness: 𝑎1 ≡ 𝑏1 ∧ 𝑎2 ≡ 𝑏2 =⇒ 𝑎1 + 𝑎2 ≡ 𝑏1 + 𝑏2 ∧ 𝑎1 𝑎2 ≡ 𝑏1 𝑏2 (mod 𝑛).
+Example:
+Units and Inverses modulo 9 Let 𝑛 = 9 =⇒ 𝜙(9) = 9(1 − 13 ) = 6. Units group cell:
+(Z/9Z)× = {1̄, 2̄, 4̄, 5̄, 7̄, 8̄}
+Multiplicative pairings (¯
+𝑎·𝑎
+¯−1 = 1̄):
+1̄−1 = 1̄,
+
+2̄−1 = 5̄,
+
+4̄−1 = 7̄,
+
+Example:
+51
+
+5̄−1 = 2̄,
+
+7̄−1 = 4̄,
+
+8̄−1 = 8̄
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Multiplicative Inverse modulo 60 Find 17
+
+−1
+
+in Z/60Z:
+
+1. Euclidean Algorithm Pass:
+60 = 3 · 17 + 9
+17 = 1 · 9 + 8
+9 = 1 · 8 + 1 =⇒ gcd(17, 60) = 1.
+2. Bézout Back-Substitution:
+1=9−1·8
+1 = 9 − 1 · (17 − 1 · 9) = 2 · 9 − 1 · 17
+1 = 2 · (60 − 3 · 17) − 1 · 17 = 2 · 60 − 7 · 17.
+=⇒ −7 · 17 ≡ 1 (mod 60). Reduce: −7 = −7 + 60 = 53 =⇒ 17
+
+−1
+
+= 53.
+
+Example:
+Compute 𝑑 = gcd(120, 35) using the Euclidean algorithm, and find integers 𝑥, 𝑦 ∈ Z
+such that 120𝑥 + 35𝑦 = 𝑑.
+1. Forward Pass (Euclidean Algorithm)
+Perform successive Euclidean divisions until the remainder is 0:
+120 = 35 · 3 + 15 =⇒ 15 = 120 − 35 · 3
+35 = 15 · 2 + 5
+
+=⇒ 5 = 35 − 15 · 2
+
+15 = 5 · 3 + 0
+The last non-zero remainder is the greatest common divisor, so gcd(120, 35) = 5.
+2. Backward Pass (Substitution)
+Start from the equation for the remainder 5 and substitute the expression for 15:
+5 = 35 − 15 · 2
+= 35 − (120 − 35 · 3) · 2
+= 35 − 120 · 2 + 35 · 6
+= 120 · (−2) + 35 · 7
+Conclusion
+The Bézout coefficients are 𝑥 = −2 and 𝑦 = 7, yielding:
+120 · (−2) + 35 · 7 = 5
+
+Ex: Chapter 1
+Operations And Group Structures
+Example:
+Binary Operations
+• +, × are commutative binary operations on Z, Q, R, C.
+
+52
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+• − is a non-commutative operation on Z. It is not a binary operation on Z+
+(e.g., 1, 2 ∈ Z+ but 1 − 2 = −1 ∈
+/ Z+ ).
+• Vector cross-product on R3 is non-associative ∧ non-commutative.
+Example:
+Groups
+• (Z, +), (Q, +), (R, +), (C, +) are groups with 𝑒 = 0, 𝑎−1 = −𝑎.
+• Q× , R× , C× , Q+ , R+
+group.
+
+are groups under × with 𝑒 = 1, 𝑎−1 = 𝑎1 . Note: Z× =⇒
+
+• Any vector space 𝑉
+
+not a
+
+(e.g., R𝑛 ) is an abelian group under vector addition +.
+
+• (Z/𝑛Z, +) is an abelian group with identity 0̄ and inverse −𝑎.
+• (Z/𝑛Z)× is an abelian group under · with identity 1̄.
+• Direct Product: Components addition plane:
+(𝑎1 , 𝑏1 )(𝑎2 , 𝑏2 ) = (𝑎1 ⋆ 𝑎2 , 𝑏1 ◇ 𝑏2 ). Ex: R × R = R2 .
+
+𝐴 × 𝐵 = {(𝑎, 𝑏) | 𝑎 ∈ 𝐴, 𝑏 ∈ 𝐵}
+
+under
+
+Element Orders And Presentations
+Example:
+Order of Elements
+
+& Group Tables
+
+• |𝑥|= 1 ⇐⇒ 𝑥 = 𝑒.
+• In (Z, +), ∀𝑥 ̸= 0 =⇒ |𝑥|= ∞.
+• In R× , |−1|= 2, and ∀𝑥 ∈
+/ {−1, 1} =⇒ |𝑥|= ∞.
+• In (Z/9Z, +): |6̄|= 3 since 6̄ + 6̄ + 6̄ = 0̄, and |5̄|= 9.
+• In (Z/7Z)× : |3̄|= 6 since 36 ≡ 1 (mod 7) is the lowest power.
+Example:
+Symmetry Let 𝑠 be a clockwise rotation of
+map is cycle 𝜎 = (1 2 3 . . . 𝑛).
+
+2𝜋
+𝑛
+
+radians on an 𝑛-gon
+
+=⇒
+
+vertex
+
+Example:
+Dihedral Group 𝐷2𝑛 𝐷2𝑛 is the symmetry group of an 𝑛-gon
+composition, tracking rigid maps from the origin. Size |𝐷2𝑛 |= 2𝑛.
+
+under
+
+Example:
+Generators and relations
+1. (Z, +) = ⟨1⟩ since elements are sums of 1 and −1.
+2. 𝐷2𝑛 = ⟨𝑟, 𝑠⟩ (reflections + rotations generate the system).
+3. The bounds 𝑟𝑛 = 1, 𝑠2 = 1, 𝑟𝑠 = 𝑠𝑟−1 provide a complete presentation:
+𝐷2𝑛 = ⟨𝑟, 𝑠 | 𝑟𝑛 = 𝑠2 = 1, 𝑟𝑠 = 𝑠𝑟−1 ⟩
+
+53
+
+function
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Permutations And Morphisms
+Example:
+Non abelian symmetries (1 2) ∘ (1 3) = (1 3 2) ̸= (1 3) ∘ (1 2) = (1 2 3) =⇒ 𝑆𝑛≥3 is non-abelian.
+Example:
+Cycle Decomposition Calculation Let 𝜎 ∈ 𝑆13 map inputs to target tracking positions:
+𝜎 = (1 12 8 10 4)(2 13)(3)(5 11 7)(6 9)
+
+Example:
+Cycle Decomposition
+loops:
+
+Algorithm
+
+To
+
+split
+
+into
+
+𝜎 ∈ 𝑆𝑛
+
+1. Initialize: Pick smallest unvisited 𝑎 ∈ {1, . . . , 𝑛} =⇒
+
+disjoint
+
+cycles,
+
+run
+
+three
+
+open cycle: (𝑎.
+
+2. Trace Orbit: Track images sequentially: (𝑎 𝜎(𝑎) 𝜎 2 (𝑎) . . . ).
+3. Close: When 𝜎 𝑘 (𝑎) = 𝑎 =⇒
+
+close cycle: ). Remove all 1-cycles (𝑥).
+
+Example:
+The Symmetric Group 𝑆3 Elements profile (|𝑆3 |= 3! = 6):
+Identity = 1, Transpositions = {(2 3), (1 3), (1 2)}, 3-cycles = {(1 2 3), (1 3 2)}.
+Example:
+Inversion and Composition Calculation
+• Inversion: Reverse entry paths inside cycles:
+𝜎 = (1 12 8 10 4)(2 13)(5 11 7)(6 9) =⇒ 𝜎 −1 = (4 10 8 12 1)(13 2)(7 11 5)(9 6).
+• Composition (Right-to-Left Tracking): (1 2 3) ∘ (1 2)(3 4) = (1 3 4).
+Isomorphisms And Actions
+Example:
+Group Isomorphisms
+∼
+=
+
+1. Exponential Mapping: exp : (R, +) −
+→ (R+ , ×)
+𝑥+𝑦
+𝑥
+𝑦
+exp(𝑥 + 𝑦) = 𝑒
+= 𝑒 · 𝑒 = exp(𝑥) × exp(𝑦).
+∼
+=
+
+via
+∼
+=
+
+exp(𝑥) = 𝑒𝑥
+
+2. Set Change Bijection: 𝜃 : Δ −
+→ Ω =⇒ 𝜙 : 𝑆Δ −
+→ 𝑆Ω
+shifting 𝜙(𝜎) = 𝜃 ∘ 𝜎 ∘ 𝜃−1 .
+
+via
+
+is
+
+bijective,
+
+conjugation
+
+and
+
+framework
+
+Example:
+Classification Applications Order 6 template sorting ensures: 𝐷6 ∼
+= 𝑆3 and 𝐺𝐿2 (F2 ) ∼
+= 𝑆3 .
+
+54
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Example:
+Proving Non-Isomorphism via Invariants
+1. 𝑆3 ̸∼
+= Z/6Z since Z/6Z is abelian and 𝑆3 is non-abelian.
+2. R× ∼
+̸ (R, +) since |−1|= 2 in R× , but (R, +) lacks finite non-identity orders.
+=
+Example:
+Homomorphisms and Classifications via Presentations
+1. Dihedral Quotient Map: Let 𝑘 | 𝑛. Map 𝜙 : 𝐷2𝑛 → 𝐷2𝑘 via 𝜙(𝑟) = 𝑟1 , 𝜙(𝑠) = 𝑠1 is a
+well-defined surjective homomorphism.
+2. Proving 𝐷6 ∼
+= 𝑆3 : Let 𝐷6 = ⟨𝑟, 𝑠 | 𝑟3 = 𝑠2 = 1, 𝑟𝑠 = 𝑠𝑟−1 ⟩. In 𝑆3 , pick 𝑎 = (1 2 3), 𝑏 = (1 2).
+Evals match relations (𝑎3 = 1, 𝑏2 = 1, 𝑏𝑎 = 𝑎−1 𝑏)
+=⇒ ∃! 𝜙 : 𝐷6 → 𝑆3 . Surjective
+∧ |𝐷6 |= |𝑆3 |= 6 =⇒ 𝐷6 ∼
+= 𝑆3 .
+Example:
+Canonical Group Actions
+1. Trivial Action: 𝑔 · 𝑎 = 𝑎 =⇒ ker = 𝐺 (no shifting movement occurs).
+2. Vector Space Scaling: Multiplicative group R× acts on R𝑛 via 𝛼 · (𝑟1 , . . . , 𝑟𝑛 ) =
+(𝛼𝑟1 , . . . , 𝛼𝑟𝑛 ).
+3. Natural Symmetric Action: 𝑆𝐴 acts on 𝐴 via evaluation map 𝜎 · 𝑎 = 𝜎(𝑎).
+4. Dihedral Vertex Action: 𝐷2𝑛 acts faithfully on vertices 𝐴 = {1, . . . , 𝑛}. For 𝑛 = 3,
+representation 𝜙 : 𝐷6 → 𝑆3 is injective ∧ |𝐷6 |= |𝑆3 |= 6 =⇒ 𝐷6 ∼
+= 𝑆3 .
+5. Left Regular Action: 𝐺 acts on itself via 𝑔 · 𝑎 = 𝑔𝑎.
+(𝑔1 𝑎 = 𝑔2 𝑎 =⇒ 𝑔1 = 𝑔2 ) ensure it is a faithful action setup.
+
+Cancellation
+
+Ex: Chapter 2
+Subgroups And Inclusions
+Example:
+Subgroups and Non-Subgroups
+1. Numerical Subgroups: Z ≤ Q ≤ R under +.
+2. Trivial Boundaries: 1 = {1} ≤ 𝐺 and 𝐺 ≤ 𝐺.
+3. Rotational Subgroup: 𝐻 = ⟨𝑟⟩ = {1, 𝑟, . . . , 𝑟𝑛−1 } ≤ 𝐷2𝑛 where |𝐻|= 𝑛.
+4. Transitivity: 𝐾 ≤ 𝐻 ≤ 𝐺 =⇒ 𝐾 ≤ 𝐺.
+5. Non-Subgroup Failures:
+(a) (Q× , ×) ̸≤ (R, +) (operations mismatch).
+(b) Z+ ̸≤ (Z, +) (0 ∈
+/ Z+ ).
+(c) 𝐷6 ̸≤ 𝐷8 (sets do not match: 𝐷6 ̸⊆ 𝐷8 ).
+
+55
+
+laws
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Local Subgroups And Generation
+Example:
+Centralizers, Normalizers, and Centers
+1. Abelian Base Case: 𝐺 abelian
+
+=⇒ 𝑍(𝐺) = 𝐺 ∧ 𝐶𝐺 (𝐴) = 𝑁𝐺 (𝐴) = 𝐺 ∀𝐴 ⊆ 𝐺.
+
+2. Centralizer of Rotations in 𝐷8 : 𝐴 = ⟨𝑟⟩ = {1, 𝑟, 𝑟2 , 𝑟3 } =⇒ 𝐶𝐷8 (𝐴) = 𝐴 since reflection
+𝑠∈
+/ 𝐶𝐷8 (𝐴) via 𝑠𝑟 = 𝑟−1 𝑠 ̸= 𝑟𝑠.
+3. Normalizer of Rotations in 𝐷8 : 𝑠𝐴𝑠−1 = {1, 𝑟3 , 𝑟2 , 𝑟} = 𝐴 =⇒ 𝑠 ∈ 𝑁𝐷8 (𝐴) =⇒ 𝑁𝐷8 (𝐴) = 𝐷8 .
+4. Center of 𝐷8 : 𝑍(𝐷8 ) = {1, 𝑟2 }, since 𝑟, 𝑟3 do not commute with reflection 𝑠, but
+𝑠𝑟2 = 𝑟−2 𝑠 = 𝑟2 𝑠.
+5. Subgroups and Center of 𝑆3 : Let 𝐴 = {1, (1 2)} =⇒ 𝐶𝑆3 (𝐴) = 𝑁𝑆3 (𝐴) = 𝐴, and center
+collapses to identity: 𝑍(𝑆3 ) = 1.
+Example:
+Cyclic Groups
+1. Rotational Subgroup in 𝐷2𝑛 : 𝐻 = ⟨𝑟⟩ ≤ 𝐷2𝑛 with |𝐻|= 𝑛. Index reduction
+Division Algorithm 𝑡 = 𝑛𝑞 + 𝑟 =⇒ 𝑟𝑡 = 𝑟𝑟 . Ex: In 𝐷8 , 𝑟105 = 𝑟, 𝑟−42 = 𝑟2 .
+
+via
+
+2. Additive Integers: (Z, +) = ⟨1⟩ = ⟨−1⟩. |Z|= ∞, |1|= ∞.
+Example:
+Subgroup Lattice (nesting) of Z/12Z and Local Subgroups of Cyclic Groups
+1. Subgroups of Z/12Z: Divisors of 12 partition unique cyclic subgroups:
+Order 12: ⟨1̄⟩ = ⟨5̄⟩ = ⟨7̄⟩ = ⟨11⟩, Order 6: ⟨2̄⟩ = ⟨10⟩, Order 4: ⟨3̄⟩ = ⟨9̄⟩,
+Order 3: ⟨4̄⟩ = ⟨8̄⟩, Order 2: ⟨6̄⟩, Order 1: ⟨0̄⟩.
+Inclusion rule: ⟨¯
+𝑎⟩ ≤ ⟨¯𝑏⟩ ⇐⇒ gcd(𝑏, 12) | gcd(𝑎, 12).
+2. Centralizers and Normalizers of Cyclic Subgroups: 𝐶𝐺 (⟨𝑥⟩) = 𝐶𝐺 (𝑥).
+Ex: In 𝑄8 , 𝐶𝑄8 (⟨𝑖⟩) = ⟨𝑖⟩ = {±1, ±𝑖}, but 𝑁𝑄8 (⟨𝑖⟩) = 𝑄8 since 𝑗⟨𝑖⟩𝑗 −1 = ⟨𝑖⟩ =⇒ normalizer
+can be strictly larger than the subgroup: ⟨𝑖⟩ ( 𝑁𝑄8 (⟨𝑖⟩).
+Example:
+Generators of Modulo Residue Classes 𝑎
+¯ ∈ Z/𝑛Z generates (Z/𝑛Z, +) ⇐⇒ gcd(𝑎, 𝑛) = 1.
+Actions, Spans, And Word Generation
+Example:
+Stabilizers and Kernels under 𝐷8 Actions
+1. Action on Vertices: 𝐷8 on square vertices {1, 2, 3, 4} =⇒ 𝐺1 = {1, 𝑡} ≤ 𝐷8 (diagonal
+reflection axis), ker = 1.
+2. Action on Diagonal Vertex Pairs:
+{1, 𝑠, 𝑟2 , 𝑠𝑟2 } ≤ 𝐷8 . ∀𝑠 ∈ 𝑆 =⇒ 𝐺𝑠 = ker.
+
+𝐷8
+
+56
+
+on
+
+pairs
+
+𝑆 = {{1, 3}, {2, 4}} =⇒ ker =
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Example:
+Minimal Subobjects
+∑︀
+• Vector Space Analogy: 𝐴 = {𝑣1 , . . . , 𝑣𝑛 } ⊆ 𝑉 =⇒ span(𝐴) = { 𝑘𝑖 𝑣𝑖 | 𝑘𝑖 ∈ R} ≤ 𝑉 .
+𝐴 = {𝑣} =⇒ span(𝑣) = {𝑘𝑣}, a 1D line (analogue to cyclic group ⟨𝑥⟩).
+
+If
+
+• Group Extension: Minimal subgroup containing subset 𝐴 is the intersection of
+⋂︀
+containing subgroups ⟨𝐴⟩ = 𝐴⊆𝐻≤𝐺 𝐻.
+Example:
+Non-Abelian Generating Sets and Unbounded Subgroup Orders
+1. Generating 𝐷8 via Involutions: Let 𝑎 = 𝑠, 𝑏 = 𝑟𝑠 =⇒ |𝑎|= |𝑏|= 2. Product 𝑏𝑎 = 𝑟 =⇒
+⟨𝑎, 𝑏⟩ = 𝐷8 (|𝐷8 |= 8). For general 𝐷2𝑛≥3 = ⟨𝑠, 𝑟𝑠⟩ =⇒ individual generator orders do
+not bound total group order.
+2. Generating
+|𝑆𝑛 |= 𝑛!.
+
+Symmetric
+
+Group
+
+𝑆𝑛 :
+
+𝑆𝑛 = ⟨(1 2), (1 2 . . . 𝑛)⟩ =⇒
+
+order
+
+expands
+
+to
+
+(︂
+)︂
+0𝐴𝑛𝑑1
+3. Infinite Subgroup from Finite Order Matrices: In 𝐺𝐿2 (R), let 𝑎 =
+,𝑏 =
+1𝐴𝑛𝑑0
+(︂
+)︂
+(︂
+)︂
+0𝐴𝑛𝑑2
+1/2𝐴𝑛𝑑0
+=⇒ |𝑎|= |𝑏|= 2. Product 𝑎𝑏 =
+=⇒ |𝑎𝑏|= ∞ =⇒ |⟨𝑎, 𝑏⟩|= ∞.
+1/2𝐴𝑛𝑑0
+0𝐴𝑛𝑑2
+
+Ex: Chapter 3
+Fibers, Kernels, And Morphisms
+Example:
+Quotient Groups and Homomorphism Profiles
+1. Integers Modulo 𝑛: 𝜙 : Z → 𝑍𝑛 =⇒ ker 𝜙 = 𝑛Z =⇒ Z/𝑛Z ∼
+= 𝑍𝑛 .
+∼
+=
+2. Isomorphism Limit: 𝜙 : 𝐺 −
+→ 𝐻 =⇒ ker 𝜙 = 1 =⇒ 𝐺/1 ∼
+= 𝐺.
+
+3. Trivial Homomorphism Case: 𝜙 : 𝐺 → {1} =⇒ ker 𝜙 = 𝐺 =⇒ 𝐺/𝐺 ∼
+= {1}.
+4. Linear Projection (R2 → R): 𝜙(𝑥, 𝑦) = 𝑥 =⇒ ker 𝜙 = {(0, 𝑦)} (𝑦-axis). Fiber over 𝑎 ∈ R
+is the vertical line 𝑥 = 𝑎: (𝑎, 0) = (𝑎, 0) + 𝑦-axis.
+(5) Non-Abelian Domain Case (𝑄8 → 𝑉4 ): 𝜙 : 𝑄8 → 𝑉4 via 𝜙(±1) = 1, 𝜙(±𝑖) = 𝑎, 𝜙(±𝑗) =
+𝑏, 𝜙(±𝑘) = 𝑐. Here ker 𝜙 = {±1}. Fibers are four 2-element cosets: 𝐸 = {±1}, 𝐴 =
+{±𝑖}, 𝐵 = {±𝑗}, 𝐶 = {±𝑘}, collapsing to elements of 𝑄8 /±1 ∼
+= 𝑉4 .
+Example:
+Fibers of a Homomorphism from Z to 𝑍𝑛
+• Homomorphism 𝜙 : (Z, +) → 𝑍𝑛 = ⟨𝑥⟩ via 𝜙(𝑎) = 𝑥𝑎 =⇒ 𝜙(𝑎 + 𝑏) = 𝜙(𝑎)𝜙(𝑏).
+• Fiber over 𝑥𝑎 =⇒ 𝜙−1 (𝑥𝑎 ) = {𝑚 ∈ Z | 𝑛 | (𝑚 − 𝑎)} = 𝑎
+¯ (residue classes mod 𝑛).
+Fibers set Z/𝑛Z thererties under projection:
+1. Operation Isomorphism: In 𝑍𝑛 : 𝜙(𝑎)𝜙(𝑏) = 𝑥𝑎+𝑏 = 𝜙(𝑎 + 𝑏) =⇒ (Z/𝑛Z, +) ∼
+= 𝑍𝑛 .
+2. Identity Fiber: 0̄ = 𝜙−1 (𝑥0 ) = 𝑛Z ≤ Z.
+
+57
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+3. Fiber Translates (Cosets): 𝑎
+¯ = 𝑎 + 𝑛Z.
+4. Representative Computation: (𝑎 + 𝑛Z) + (𝑏 + 𝑛Z) = (𝑎 + 𝑏) + 𝑛Z = 𝑎 + 𝑏.
+Quotient Structures And Index thererties
+Example:
+Quotient Structure Computations
+1. Abelian Groups: 𝐺 abelian =⇒ 𝑔𝑛𝑔 −1 = 𝑛 ∈ 𝑁 =⇒ 𝑁 ▷𝐺 ∀𝑁 ≤ 𝐺. For 𝑛Z ≤ Z =⇒ Z/𝑛Z.
+2. Cyclic Quotients: 𝐺 = ⟨𝑥⟩ =⇒ 𝐺/𝑁 = ⟨𝑥𝑁 ⟩ is cyclic. If finite, |𝐺/𝑁 |= |𝐺|/|𝑁 |.
+3. Center Containment: 𝑁 ≤ 𝑍(𝐺) =⇒ 𝑁 ▷ 𝐺 via global element commutation.
+4. The Quotient 𝐷8 /𝑍(𝐷8 ): Let 𝑍 = 𝑍(𝐷8 ) = ⟨𝑟2 ⟩. 𝐷8 /𝑍 = {1𝑍, 𝑟𝑍, 𝑠𝑍, 𝑟𝑠𝑍}. Non-identity
+squares: (𝑟𝑍)2 = 𝑟2 𝑍 = 1𝑍, (𝑠𝑍)2 = 𝑠2 𝑍 = 1𝑍, (𝑟𝑠𝑍)2 = (𝑟𝑠)2 𝑍 = 1𝑍. Every non-identity
+element has order 2 =⇒ 𝐷8 /𝑍(𝐷8 ) ∼
+= 𝑉4 .
+Example:
+Normality, Index, and Simple Groups
+1. Normalizer Estimation in 𝑆3 : Let 𝐻 = ⟨(1 2 3)⟩ ≤ 𝑆3 =⇒ |𝐻|= 3. Index |𝑆3 : 𝐻|= 2 =⇒
+𝑁𝑆3 (𝐻) = 𝑆3 =⇒ 𝐻 ▷ 𝑆3 .
+2. Subgroups of Index 2: |𝐺 : 𝐻|= 2 =⇒ 𝐻 ▷ 𝐺. The two cosets are 𝐻 and 𝐺 ∖ 𝐻
+from both sides =⇒ 𝑔𝐻 = 𝐻𝑔 ∀𝑔 ∈ 𝐺.
+3. Non-Transitivity of Normality: ⟨𝑠⟩ ▷ ⟨𝑠, 𝑟2 ⟩ ▷ 𝐷8 , but ⟨𝑠⟩ ̸▷ 𝐷8 because 𝑟𝑠𝑟−1 = 𝑠𝑟2 ∈
+/ ⟨𝑠⟩.
+4. Simple Groups: 𝐺 is
+
+simple
+
+⇐⇒
+
+its only normal subgroups are 1 and 𝐺.
+
+5. Lagrange’s Converse Failure: |𝐴4 |= 12. Although 6 | 12, 𝐴4 has no subgroup of
+order 6.
+Example:
+Subgroup Product Layout in 𝑆4 Let 𝐺 = 𝑆4 , 𝐻 = 𝐷8 , and 𝐾 = ⟨(1 2 3)⟩. By Lagrange’s
+Theorem, 𝐻 ∩ 𝐾 = 1 because their orders are 8 and 3 (which are coprime). Applying
+product formula:
+|𝐻||𝐾|
+8·3
+|𝐻𝐾|=
+=
+= 24
+|𝐻 ∩ 𝐾|
+1
+Since |𝑆4 |= 24, we must have 𝐻𝐾 = 𝑆4 . Neither 𝐻 nor 𝐾 normalizes the other.
+Example:
+Lattice Quotients of 𝑄8 and 𝐷8
+1. Quaternion Quotient to Klein 4-Group: Let 𝐺 = 𝑄8 , 𝑁 = ⟨−1⟩ = {±1} ▷ 𝑄8 . Subgroups
+containing 𝑁 track directly to the subgroups of the quotient group:
+¯ = 𝑄8 /{±1} = {𝐸, 𝐴, 𝐵, 𝐶} ∼
+𝐺
+= 𝑉4
+
+58
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Figur 6: Lattice projection profile of 𝑄8 /⟨−1⟩.
+2. Dihedral Rotation Center Quotient: Let 𝐺 = 𝐷8 , 𝑁 = ⟨𝑟2 ⟩ ▷ 𝐷8 . Subgroups containing
+⟨𝑟2 ⟩ match the lattice structure of the collapsed quotient group:
+¯ = 𝐷8 /⟨𝑟2 ⟩ ∼
+𝐺
+= 𝑉4
+
+Figur 7: Lattice projection profile of 𝐷8 /⟨𝑟2 ⟩.
+3. Subgroup Containment Failure: Subgroups 𝐻 ≤ 𝐺 not containing 𝑁 do not
+have a 1-to-1 match in 𝐺/𝑁 . They collapse under the natural projection map
+𝜋(𝐻) = 𝐻𝑁/𝑁 .
+Example:
+Transposition Layout and Parity Compilations
+1. Non-Disjoint Cycle Decomposition of (1 2 3): An item
+infinite ways into non-disjoint products of 2-cycles:
+
+can
+
+be
+
+factored
+
+in
+
+𝜎 = (1 2 3) = (1 3)(1 2) = (1 2)(1 3)(1 2)(1 3)
+All expansions contain an **even** number of transpositions (2 and 4 terms)
+=⇒ 𝜖(𝜎) = (−1)2 = +1.
+2. Arbitrary 𝑚-cycle Transposition Factoring Template:
+(𝑎1 𝑎2 . . . 𝑎𝑚 ) = (𝑎1 𝑎𝑚 )(𝑎1 𝑎𝑚−1 ) . . . (𝑎1 𝑎2 )
+
+(exactly 𝑚 − 1 transpositions)
+
+3. Sign Polynomial Shift Evaluation (𝑛 = 4): Let 𝜎 = (1 2 3 4) ∈ 𝑆4 .
+𝜎(Δ) = (𝑥2 − 𝑥3 )(𝑥2 − 𝑥4 )(𝑥2 − 𝑥1 )(𝑥3 − 𝑥4 )(𝑥3 − 𝑥1 )(𝑥4 − 𝑥1 ) = (−1)3 Δ = −Δ
+=⇒ 𝜖((1 2 3 4)) = −1
+
+(an even length 4-cycle is odd)
+59
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+4. Tracking Product Sign
+𝜏 = (4 2 3) =⇒ 𝜖(𝜏 ) = +1.
+
+Rules:
+
+Let
+
+𝑛 = 4,
+
+𝜎 = (1 2 3 4)
+
+=⇒
+
+𝜖(𝜎) = −1,
+
+and
+
+𝜏 𝜎 = (1 3 2 4) =⇒ 𝜖(𝜏 𝜎) = 𝜖(𝜏 )𝜖(𝜎) = (+1)(−1) = −1
+5. Complex Permutation Parity Count: Let 𝜎 = (1 2 3 4 5 6)(7 8 9)(10 11)(12 13 14 15)(16 17 18) ∈
+𝑆18 .
+Cycles of even length are (1 2 3 4 5 6), (10 11), and (12 13 14 15).
+Count of even-length cycles = 3 =⇒ 3 is odd =⇒ 𝜖(𝜎) = −1 (odd permutation).
+6. Small Scale Alternating Group Borders:
+• 𝐴1 ∧ 𝐴2 are trivial groups of order 1.
+∼
+• |𝐴3 |= 3!
+2 = 3 =⇒ 𝐴3 = ⟨(1 2 3)⟩ = 𝑍3 .
+• |𝐴4 |= 4!
+2 = 12. 𝐴4 is isomorphic to the rigid symmetry tracking group of a
+regular tetrahedron.
+
+Ex: Chapter 4
+Example:
+Orbit Configurations and Size Computations
+1. Trivial Action Bounds: If 𝐺 acts trivially on 𝐴 (𝑔 · 𝑎 = 𝑎 ∀𝑔), the stabilizer
+satisfies 𝐺𝑎 = 𝐺 ∀𝑎 ∈ 𝐴. Every single orbit is a singleton set: 𝒪𝑎 = {𝑎}. This
+action is transitive ⇐⇒ |𝐴|= 1.
+2. Natural Symmetric Orbit Index: The natural action of 𝑆𝑛 on 𝐴 = {1, 2, . . . , 𝑛} is
+transitive, forming a single orbit of size 𝑛. The stabilizer of any point 𝑖
+satisfies |𝐺𝑖 |= (𝑛 − 1)!, yielding index:
+|𝑆𝑛 : 𝐺𝑖 |=
+
+𝑛!
+= 𝑛 = |𝒪𝑖 |
+(𝑛 − 1)!
+
+3. Dihedral Vertex Transitivity: The natural action of 𝐷8 on the four vertices
+of a square is transitive, forming 1 single orbit of size 4. The stabilizer
+𝐺1 = ⟨𝑠⟩ has order 2, satisfying:
+|𝒪1 |= |𝐷8 : 𝐺1 |=
+
+8
+=4
+2
+
+4. Dihedral Axis Non-Faithful Orbits: Let 𝐷8 act on the set of opposite vertex
+pairs 𝑆 = {{1, 3}, {2, 4}}. The action is transitive =⇒ 1 orbit of size 2. For any
+pair 𝑠 ∈ 𝑆, its stabilizer is 𝐺𝑠 = {1, 𝑠, 𝑟2 , 𝑠𝑟2 }, yielding:
+|𝒪𝑠 |= |𝐷8 : 𝐺𝑠 |=
+
+8
+=2
+4
+
+5. Cycle Disjoint Orbit Tracking: Let 𝜎 = (1 2)(3 4 5) ∈ 𝑆5 . Under the action of ⟨𝜎⟩
+on {1, 2, 3, 4, 5}, the distinct structural orbits are precisely the sets of numbers
+inside the cycles:
+𝒪1 = {1, 2}
+and
+𝒪3 = {3, 4, 5}
+
+60
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Left Multiplication Actions
+Example:
+Left Regular Shifts and Index Normality Layouts
+1. Left Multiplication on the Klein 4-Group: Let 𝐺 = 𝑉4 = {1, 𝑎, 𝑏, 𝑐}. Label elements
+1 ↦→ 1, 𝑎 ↦→ 2, 𝑏 ↦→ 3, 𝑐 ↦→ 4. Left action maps yield permutations:
+𝜎1 = id,
+
+𝜎𝑎 = (1 2)(3 4),
+
+𝜎𝑏 = (1 3)(2 4),
+
+𝜎𝑐 = (1 4)(2 3)
+
+This matches the structural embedding injection 𝑉4 ˓→ 𝑆4
+theorem.
+
+given by Cayley’s
+
+2. Dihedral Left Multiplication on Left Cosets: Let 𝐺 = 𝐷8 and 𝐻 = ⟨𝑠⟩ = {1, 𝑠}.
+Label left cosets 1𝐻 ↦→ 1, 𝑟𝐻 ↦→ 2, 𝑟2 𝐻 ↦→ 3, 𝑟3 𝐻 ↦→ 4. Element 𝑠 shifts these targets
+via left action:
+𝑠 · 1𝐻 = 1𝐻,
+
+𝑠 · 𝑟𝐻 = 𝑟3 𝐻,
+
+𝑠 · 𝑟2 𝐻 = 𝑟2 𝐻,
+
+𝑠 · 𝑟3 𝐻 = 𝑟𝐻
+
+and tracking generators yields 𝜎𝑟 = (1 2 3 4)
+⋂︀
+−1
+Kernel of this action is
+= 1 (the only normal subgroup of 𝐷8
+𝑥∈𝐷8 𝑥⟨𝑠⟩𝑥
+inside ⟨𝑠⟩ is 1).
+=⇒ 𝜎𝑠 = (2 4)
+
+3. Failure of Index 2 Normality Converse for General Indices: 𝐴4 has size 12.
+The lowest prime dividing 12 is 𝑝 = 2. Subgroups of index 2 are normal, but
+𝐴4 contains **no** subgroup of index 2 (order 6).
+Conjugacy Classes and Class Equations
+Example:
+Conjugacy in Abelian Groups If 𝐺 is abelian, then 𝑔𝑎𝑔 −1 = 𝑔𝑔 −1 𝑎 = 𝑎. Every element
+forms its own conjugacy class {𝑎} of size 1. The class equation gives no
+structural information since |𝐺|= |𝑍(𝐺)|.
+Example:
+Conjugacy Classes in 𝑆3 The partitions of 3 are: 1 + 1 + 1 =⇒ Representative: 1 =⇒
+Class size: 1 1+2 =⇒ Representative: (1 2) =⇒ Class size: 3 3 =⇒ Representative: (1 2 3) =⇒
+Class size: 2 The conjugacy classes are {1}, {(1 2), (1 3), (2 3)}, and {(1 2 3), (1 3 2)}.
+
+Example:
+Conjugacy Classes in 𝑄8 For the quaternion group 𝑄8 = {±1, ±𝑖, ±𝑗, ±𝑘}, the center
+is 𝑍(𝑄8 ) = {±1}. For 𝑖 ∈
+/ 𝑍(𝑄8 ), ⟨𝑖⟩ ≤ 𝐶𝑄8 (𝑖) < 𝑄8 . Since |⟨𝑖⟩|= 4, we must have |𝐶𝑄8 (𝑖)|= 4.
+The size of the conjugacy class of 𝑖 is |𝑄8 : 𝐶𝑄8 (𝑖)|= 8/4 = 2, which gives {𝑖, −𝑖}
+because 𝑘𝑖𝑘 −1 = −𝑖. The class equation is:
+|𝑄8 |= 2 + 2 + 2 + 2
+The classes are {1}, {−1}, {±𝑖}, {±𝑗}, {±𝑘}.
+Example:
+61
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Conjugacy Classes in 𝐷8 For the dihedral group 𝐷8 = ⟨𝑟, 𝑠 | 𝑟4 = 𝑠2 = 1, 𝑠𝑟𝑠 = 𝑟−1 ⟩,
+the center is 𝑍(𝐷8 ) = {1, 𝑟2 }. The subgroups of index 2 are abelian, so for any
+𝑥∈
+/ 𝑍(𝐷8 ), |𝐶𝐷8 (𝑥)|= 4, meaning class sizes are 8/4 = 2. The class equation is:
+|𝐷8 |= 2 + 2 + 2 + 2
+The classes are {1}, {𝑟2 }, {𝑟, 𝑟3 }, {𝑠, 𝑠𝑟2 }, {𝑠𝑟, 𝑠𝑟3 }.
+Example:
+Symmetric Group Conjugation
+(1 3 5 7)(2 4 6 8). Then:
+
+Formula
+
+Let
+
+𝜎 = (1
+
+2)(3
+
+4
+
+5)(6
+
+7
+
+8
+
+9)
+
+and
+
+𝜏 =
+
+𝜏 𝜎𝜏 −1 = (𝜏 (1) 𝜏 (2))(𝜏 (3) 𝜏 (4) 𝜏 (5))(𝜏 (6) 𝜏 (7) 𝜏 (8) 𝜏 (9)) = (3 4)(5 6 7)(8 1 2 9)
+
+Example:
+Conjugacy Classes of 𝑆5 The partitions of 5 and their therresponding representatives are:
+Partition of 5
+1, 1, 1, 1, 1
+1, 1, 1, 2
+1, 1, 3
+1, 4
+5
+1, 2, 2
+2, 3
+
+Representative of Conjugacy Class
+1
+(1 2)
+(1 2 3)
+(1 2 3 4)
+(1 2 3 4 5)
+(1 2)(3 4)
+(1 2)(3 4 5)
+
+Example:
+Centralizer of a 3-cycle in 𝑆7 Let 𝜎 = (1 3 5) in 𝑆7 . The centralizer is
+𝐶𝑆7 (𝜎) = {(1 3 5)𝑖 𝜏 | 𝑖 = 0, 1, 2 and 𝜏 fixes 1, 3, 5}. Here, 𝜏 ∈ 𝑆𝐴 where 𝐴 = {2, 4, 6, 7}.
+There are 4! = 24 choices for 𝜏 . The order of the centralizer is |𝐶𝑆7 (𝜎)|= 3 · 4! = 72.
+Example:
+Conjugacy Classes of 𝐴5 The even permutation cycle type representatives in 𝐴5
+split or stay intact relative to 𝑆5 :
+• Class of 1: size 1.
+• Class of (1 2 3): centralizer in 𝑆5 has order 3 · 2! = 6, which is contained in
+𝐴5 . Thus |𝐶𝐴5 ((1 2 3))|= 3. Class size in 𝐴5 is 60/3 = 20.
+• Class of (1 2)(3 4): commutes with an odd permutation (1 2), but |𝐶𝐴5 ((1 2)(3 4))|=
+4. Class size in 𝐴5 is 60/4 = 15.
+• Class of (1 2 3 4 5): centralizer in 𝑆5 is ⟨(1 2 3 4 5)⟩ of order 5, which is
+inside 𝐴5 . The 24 total 5-cycles split into two conjugacy classes in 𝐴5 of
+size 60/5 = 12 each (represented by (1 2 3 4 5) and (1 3 5 2 4)).
+Sizes of conjugacy classes in 𝐴5 : 1, 15, 20, 12, 12.
+Example:
+
+62
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Class Equation for a Non-Abelian Group 𝐺 of Order 15 From 𝑍(𝐺) = 1, the
+remaining elements must be partitioned into classes whose sizes divide 15 and
+are greater than 1. The allowable sizes are 3 or 5. Let 𝑘3 be the number of
+classes of size 3 and 𝑘5 be the number of classes of size 5:
+15 = 1 + 3𝑘3 + 5𝑘5 =⇒ 14 = 3𝑘3 + 5𝑘5
+The unique non-negative integer solution is 𝑘5 = 1 and 𝑘3 = 3. Thus, the unique
+possible class equation is:
+15 = 1 + 3 + 3 + 3 + 5
+
+Inner Automorphisms and Automorphism Groups
+Example 1: Trivial Inner Automorphisms A group 𝐺 is abelian iff Inn(𝐺) = 1. If
+𝐻 E 𝐺 is abelian but not contained in 𝑍(𝐺), restriction of an inner automorphism
+of 𝐺 to 𝐻 yields an automorphism of 𝐻 that is not an inner automorphism of
+𝐻. An example is given by 𝐺 = 𝐴4 , where 𝐻 ∼
+= 𝑉4 is the Klein 4-group, and 𝑔 ∈ 𝐺
+is a 3-cycle.
+Example 2: Inner Automorphism Groups of 𝑄8 , 𝐷8 , 𝑆𝑛
+• Since 𝑍(𝑄8 ) = ⟨−1⟩, Inn(𝑄8 ) ∼
+= 𝑄8 /𝑍(𝑄8 ) ∼
+= 𝑉4 .
+• Since 𝑍(𝐷8 ) = ⟨𝑟2 ⟩, Inn(𝐷8 ) ∼
+= 𝐷8 /𝑍(𝐷8 ) ∼
+= 𝑉4 .
+• Since 𝑍(𝑆𝑛 ) = 1 for all 𝑛 ≥ 3, Inn(𝑆𝑛 ) ∼
+= 𝑆𝑛 .
+Example 3: Automorphisms of Groups of Order 𝑝𝑞 Let |𝐺|= 𝑝𝑞 where 𝑝 and 𝑞
+are primes with 𝑝 ≤ 𝑞 and 𝑝 - 𝑞 − 1. If 𝑍(𝐺) ̸= 1, then 𝐺/𝑍(𝐺) is cyclic, forcing 𝐺
+to be abelian. If 𝑍(𝐺) = 1, suppose every nonidentity element has order 𝑝. The
+class equation is 𝑝𝑞 = 1 + 𝑘𝑞, which is impossible because 𝑞 | 𝑝𝑞 and 𝑞 | 𝑘𝑞 but 𝑞 - 1.
+Thus there is an element 𝑥 of order 𝑞. Let 𝐻 = ⟨𝑥⟩, which has index 𝑝. Since
+𝑝 is the smallest prime dividing |𝐺|, 𝐻 E 𝐺. Because 𝑍(𝐺) = 1, 𝐶𝐺 (𝐻) = 𝐻. Thus
+𝐺/𝐻 = 𝑁𝐺 (𝐻)/𝐶𝐺 (𝐻) ∼
+= Subgroup(Aut(𝐻)). However, |Aut(𝐻)|= 𝜙(𝑞) = 𝑞 − 1. By Lagrange’s
+Theorem, this implies 𝑝 | 𝑞 − 1, contradicting the assumption 𝑝 - 𝑞 − 1. Thus, 𝐺 must
+be abelian.
+Example 4: Automorphism Group of the Klein 4-group For the Klein 4-group
+𝑉4 , Aut(𝑉4 ) ∼
+= 𝐺𝐿2 (F2 ). Since Aut(𝑉4 ) permutes the 3 nonidentity elements of 𝑉4
+injectively, we get an isomorphism Aut(𝑉4 ) ∼
+= 𝑆3 , which has order 6.
+Example 5: Structure of Groups of Order 45 Let |𝐺|= 45 = 32 · 5 and assume 𝐺
+has a normal subgroup 𝑃 of order 32 . The quotient group 𝐺/𝐶𝐺 (𝑃 ) is isomorphic
+to a subgroup of Aut(𝑃 ). If 𝑃 is cyclic, |Aut(𝑃 )|= 6. If 𝑃 is elementary abelian,
+|Aut(𝑃 )|= 3(3 − 1)2 (3 + 1) = 48. Since |𝑃 |= 32 , 𝑃 is abelian, so 𝑃 ≤ 𝐶𝐺 (𝑃 ). Thus |𝐶𝐺 (𝑃 )|
+is divisible by 9, which means |𝐺/𝐶𝐺 (𝑃 )| must be either 1 or 5. Since neither
+6 nor 48 is divisible by 5, Lagrange’s Theorem implies |𝐺/𝐶𝐺 (𝑃 )|= 1. Therefore,
+𝐶𝐺 (𝑃 ) = 𝐺, which means 𝑃 ≤ 𝑍(𝐺). Since 𝑃 ≤ 𝑍(𝐺), the quotient 𝐺/𝑍(𝐺) has order
+dividing 45/9 = 5, hence 𝐺/𝑍(𝐺) is cyclic, and 𝐺 must be abelian.
+Sylow Theorems and Applications
+Example:
+Trivial and Unique Sylow Subgroups Let 𝐺 be a finite group and 𝑝 a prime.
+1. If 𝑝 - |𝐺|, the Sylow 𝑝-subgroup is {1}. If |𝐺|= 𝑝𝛼 , then 𝑛𝑝 = 1 and 𝐺 is its
+own unique Sylow 𝑝-subgroup.
+63
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+2. A finite abelian group has a unique Sylow 𝑝-subgroup for each prime 𝑝,
+consisting of all elements whose order is a power of 𝑝 (𝑝-primary component).
+Example:
+Sylow Subgroups of 𝑆3 , 𝐴4 , 𝑆4
+1. For 𝑆3 (|𝑆3 |= 6 = 2 · 3): 𝑛2 = 3 with Syl2 (𝑆3 ) = {⟨(1 2)⟩, ⟨(2 3)⟩, ⟨(1 3)⟩}. 𝑛3 = 1 with
+Syl3 (𝑆3 ) = {⟨(1 2 3)⟩} = 𝐴3 , and 3 ≡ 1 (mod 2).
+2. For 𝐴4 (|𝐴4 |= 12 = 22 ·3): 𝑛2 = 1 with Syl2 (𝐴4 ) = {{1, (1 2)(3 4), (1 3)(2 4), (1 4)(2 3)}} ∼
+= 𝑉4 .
+𝑛3 = 4 with subgroups generated by 3-cycles, and 4 ≡ 1 (mod 3).
+3. For 𝑆4 (|𝑆4 |= 24 = 23 · 3): 𝑛2 = 3 and 𝑛3 = 4. Every Sylow 2-subgroup of 𝑆4
+isomorphic to 𝐷8 .
+
+is
+
+Example:
+Groups of Order 𝑝𝑞 (𝑝 < 𝑞) Let |𝐺|= 𝑝𝑞 with 𝑝, 𝑞 primes and 𝑝 < 𝑞. Let 𝑃 ∈ Syl𝑝 (𝐺)
+and 𝑄 ∈ Syl𝑞 (𝐺).
+• 𝑛𝑞 = 1 + 𝑘𝑞 | 𝑝 =⇒ 𝑘 = 0 =⇒ 𝑛𝑞 = 1 =⇒ 𝑄 E 𝐺.
+• 𝑛𝑝 = 1 + 𝑘𝑝 | 𝑞 =⇒ 𝑛𝑝 = 1 or 𝑛𝑝 = 𝑞. If 𝑝 - 𝑞 − 1 =⇒ 𝑛𝑝 = 1 =⇒ 𝑃 E 𝐺.
+• If 𝑛𝑝 = 𝑛𝑞 = 1 =⇒ 𝐺 ∼
+= Z𝑝𝑞 .
+• If 𝑝 | 𝑞 − 1, there exists a unique non-abelian group of order 𝑝𝑞, where 𝑛𝑞 = 1
+and 𝑛𝑝 = 𝑞.
+Example:
+Groups of Order 30
+isomorphic to Z15 .
+
+Let
+
+|𝐺|= 30 = 2 · 3 · 5.
+
+We
+
+show
+
+𝐺
+
+has
+
+a
+
+normal
+
+subgroup
+
+• By Sylow’s Theorem, 𝑛5 ∈ {1, 6} and 𝑛3 ∈ {1, 10}.
+• If 𝑛5 = 6 and 𝑛3 = 10 =⇒ number of elements of order 5 is 6 · (5 − 1) = 24, and
+number of elements of order 3 is 10 · (3 − 1) = 20.
+• Total elements ≥ 24 + 20 = 44 > 30, a contradiction.
+• Thus 𝑛5 = 1 or 𝑛3 = 1. Let 𝑃 ∈ Syl5 (𝐺) and 𝑄 ∈ Syl3 (𝐺). At least one is normal,
+so 𝑃 𝑄 ≤ 𝐺 with |𝑃 𝑄|= 15. Since [𝐺 : 𝑃 𝑄] = 2 =⇒ 𝑃 𝑄 E 𝐺, and 𝑃 𝑄 ∼
+= Z15 .
+Example:
+Groups of Order 12 Let |𝐺|= 12 = 22 · 3. We show 𝐺 has a normal Sylow 3-subgroup
+or 𝐺 ∼
+= 𝐴4 .
+• 𝑛3 ∈ {1, 4}. If 𝑛3 = 4, distinct Sylow 3-subgroups intersect at {1}, giving 4·(3−1) = 8
+elements of order 3.
+• Remaining elements available for the Sylow 2-subgroup is 12 − 8 = 4. This
+accommodates exactly one Sylow 2-subgroup 𝑉 of order 4, so 𝑛2 = 1 =⇒ 𝑉 E 𝐺.
+• Conjugation on the 4 Sylow 3-subgroups gives a permutation representation
+𝜙 : 𝐺 → 𝑆4 . Since 𝑛3 = 4, ker 𝜙 = 1 =⇒ 𝐺 ∼
+= 𝜙(𝐺) ≤ 𝑆4 . Since 𝜙(𝐺) contains 8
+elements of order 3, it intersects 𝐴4 in a subgroup of order ≥ 8, forcing
+𝜙(𝐺) = 𝐴4 =⇒ 𝐺 ∼
+= 𝐴4 .
+
+64
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Example:
+Groups of Order 𝑝2 𝑞 Let |𝐺|= 𝑝2 𝑞 with 𝑝, 𝑞 distinct primes. We show 𝐺 contains
+a normal Sylow subgroup.
+• Case 𝑝 > 𝑞: 𝑛𝑝 = 1 + 𝑘𝑝 | 𝑞 =⇒ 𝑘 = 0 =⇒ 𝑛𝑝 = 1 =⇒ 𝑃 E 𝐺.
+• Case 𝑝 < 𝑞: If 𝑛𝑞 = 1 =⇒ 𝑄 E 𝐺. If 𝑛𝑞 > 1, then 𝑛𝑞 = 𝑝2 =⇒ 𝑡𝑞 = 𝑝2 − 1 = (𝑝 − 1)(𝑝 + 1).
+Since 𝑞 is prime, 𝑞 | 𝑝 − 1 (impossible since 𝑝 < 𝑞) or 𝑞 | 𝑝 + 1. This forces
+𝑞 = 𝑝 + 1 =⇒ 𝑝 = 2, 𝑞 = 3 =⇒ |𝐺|= 12, reducing to the order 12 case where 𝑛3 = 4
+or 𝑛2 = 1.
+
+Ex: Chapter 5
+Direct Products
+Example:
+Euclidean Space as a Direct Product Let 𝐺𝑖 = R under addition for 𝑖 = 1, 2, . . . , 𝑛.
+The direct product R × R × . . . × R (𝑛 factors) forms the Euclidean space R𝑛 with
+componentwise vector addition:
+(𝑎1 , 𝑎2 , . . . , 𝑎𝑛 ) + (𝑏1 , 𝑏2 , . . . , 𝑏𝑛 ) = (𝑎1 + 𝑏1 , 𝑎2 + 𝑏2 , . . . , 𝑎𝑛 + 𝑏𝑛 )
+
+Example:
+Direct Product of Distinct Matrix and Permutation Groups Let 𝐺1 = Z, 𝐺2 = 𝑆3 , and
+𝐺3 = 𝐺𝐿2 (R), using addition, composition, and matrix multiplication respectively. The
+operation on 𝐺1 × 𝐺2 × 𝐺3 is given by:
+(︃
+(︂
+)︂)︃ (︃
+(︂
+)︂)︃ (︃
+(︂
+)︂)︃
+𝑎 𝑏
+𝑝 𝑞
+𝑎𝑝 + 𝑏𝑟 𝑎𝑞 + 𝑏𝑠
+𝑛, 𝜎,
+𝑚, 𝜏,
+= 𝑛 + 𝑚, 𝜎 ∘ 𝜏,
+𝑐 𝑑
+𝑟 𝑠
+𝑐𝑝 + 𝑑𝑟 𝑐𝑞 + 𝑑𝑠
+
+Example:
+Coordinate Axes in R × R In 𝐺 = R × R, the subgroups matching the component
+definitions are the 𝑥 and 𝑦 axes. However, any line passing through the origin
+is also a subgroup isomorphic to R. This demonstrates that these embedded
+component copies are not unique structural äxes”in the space, as any coordinate
+rotation yields a valid alternate pair of axes.
+Example:
+Order of an Element in Z𝑛 × Z𝑚 In Z𝑛 × Z𝑚 , elements can be represented as 𝑥𝑎 𝑦 𝑏
+using a generator 𝑥 for the first factor and 𝑦 for the second factor, which
+replaces the coordinate notation (𝑥𝑎 , 1) and (1, 𝑦 𝑏 ). For instance, if (𝑥, 𝑦) ∈ Z2 × Z3 ,
+the element 𝑥𝑦 has order lcm(2, 3) = 6.
+Example:
+
+65
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Subgroups of the Klein 4-Group When 𝑝 = 2, 𝐸4 = Z2 × Z2 represents the Klein
+4-group. The nonidentity elements are partitioned into subsets of size 2 − 1 = 1.
+The total number of subgroups of order 2 is given by:
+22 − 1
+= 3 subgroups of order 2
+2−1
+
+Classification of Finite Abelian Groups
+Example:
+Classification of Abelian Groups of Order 180 Let 𝑛 = 180 = 22 · 32 · 5. The divisibility
+criterion requires 2·3·5 | 𝑛1 . The options for 𝑛1 along with their remaining components
+give the unique invariant factor lists:
+Invariant Factors
+22 · 32 · 5
+2 · 32 · 5, 2
+22 · 3 · 5, 3
+2 · 3 · 5, 2 · 3
+
+Isomorphic Abelian Groups
+Z180
+Z90 × Z2
+Z60 × Z3
+Z30 × Z6
+
+Example:
+Abelian Groups of Prime Power Order 𝑝5
+nonisomorphic structural types:
+Partition of 5
+5
+4, 1
+3, 2
+3, 1, 1
+2, 2, 1
+2, 1, 1, 1
+1, 1, 1, 1, 1
+
+The partitions of 5 yield exactly 7
+
+Abelian Groups
+Z𝑝5
+Z𝑝4 × Z𝑝
+Z𝑝3 × Z𝑝2
+Z𝑝3 × Z𝑝 × Z𝑝
+Z𝑝2 × Z𝑝2 × Z𝑝
+Z𝑝2 × Z𝑝 × Z𝑝 × Z𝑝
+Z𝑝 × Z𝑝 × Z𝑝 × Z𝑝 × Z𝑝 = 𝐸𝑝5
+
+Example:
+Classification of Abelian Groups of Order 1800 via Partitions Let 𝑛 = 1800 = 23 ·32 ·52 .
+The prime power component partitions are:
+• 23 =⇒ Partitions: {3}, {2, 1}, {1, 1, 1} =⇒ Z8 ,
+• 3
+
+Z4 × Z2 ,
+
+=⇒ Partitions: {2}, {1, 1} =⇒ Z9 ,
+
+Z3 × Z3
+
+• 52 =⇒ Partitions: {2}, {1, 1} =⇒ Z2 5,
+
+Z5 × Z5
+
+2
+
+Total combinations: 3×2×2 = 12 nonisomorphic groups:
+
+Example:
+
+66
+
+Z2 × Z2 × Z2
+
+Z8 × Z9 × Z25
+Z8 × Z9 × Z5 × Z5
+Z8 × Z3 × Z3 × Z25
+Z8 × Z3 × Z3 × Z5 × Z5
+Z4 × Z2 × Z9 × Z25
+Z4 × Z2 × Z9 × Z5 × Z5
+
+Z4 × Z2 × Z3 × Z3 × Z25
+Z4 × Z2 × Z3 × Z3 × Z5 × Z
+Z2 × Z2 × Z2 × Z9 × Z25
+Z2 × Z2 × Z2 × Z9 × Z5 × Z
+Z2 × Z2 × Z2 × Z3 × Z3 × Z
+Z2 × Z2 × Z2 × Z3 × Z3 × Z
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Obtaining Elementary Divisors from Invariant Factors Let 𝐺 ∼
+= Z30 × Z30 × Z2 . Prime
+power factorization of components:
+• 30 = 2 · 3 · 5 =⇒ Z30 ∼
+= Z2 × Z3 × Z5
+• 30 = 2 · 3 · 5 =⇒ Z30 ∼
+= Z2 × Z3 × Z5
+• 2 =⇒ Z2
+Total direct product structure:
+𝐺∼
+= (Z2 × Z3 × Z5 ) × (Z2 × Z3 × Z5 ) × Z2
+Elementary divisors are 2, 2, 2, 3, 3, 5, 5, which groups as Z8 × Z9 × Z25 .
+Example:
+Obtaining Invariant Factors from Elementary Divisors Let the elementary divisors
+of a group 𝐺 (|𝐺|= 23 · 32 · 52 ) be given as 2, 3, 2, 25, 3, 2. Grouping by prime base and
+sorting in nonincreasing order:
+𝑝=2
+2
+2
+2
+
+𝑝=3
+3
+3
+1
+
+𝑝=5
+25
+1
+1
+
+Multiplying across rows calculates the invariant factors:
+• 𝑛1 = 2 · 3 · 25 = 150
+• 𝑛2 = 2 · 3 · 1 = 6
+• 𝑛3 = 2 · 1 · 1 = 2
+The invariant factor decomposition is 𝐺 ∼
+= Z150 × Z6 × Z2 .
+Example:
+Non-Isomorphism Verification via Elementary Divisors To determine if Z6 × Z15 ∼
+=
+Z10 × Z9 :
+• Z6 × Z15 → (2 · 3) × (3 · 5) =⇒ Elementary divisors: 2, 3, 3, 5
+• Z10 × Z9 → (2 · 5) × 9 =⇒ Elementary divisors: 2, 5, 9
+Since the lists of elementary divisors differ, the groups are not isomorphic.
+
+Ex: Chapter 7
+Rings and Fields
+Example:
+Trivial Rings Let 𝑅 be any commutative group under +. Defining 𝑎 × 𝑏 = 0 for all
+𝑎, 𝑏 ∈ 𝑅 yields a commutative ring. If 𝑅 = {0}, it is the zero ring. Except for the
+zero ring, trivial rings do not contain an identity (1 ̸= 0 is assumed).
+Example:
+Ring of Integers The ring Z under standard addition and multiplication is a
+commutative ring with identity 1. It has no zero divisors, so it is an integral
+67
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+domain. Its only units are Z× = {±1}. It is not a field since nonzero elements
+like 2 lack multiplicative inverses.
+Example:
+Standard Number Fields The rational numbers Q, the real numbers R, and the
+complex numbers C are commutative rings with identity where every nonzero
+element has an inverse. Hence, they are fields.
+Example:
+Modular Arithmetic Rings The quotient group Z/𝑛Z is a commutative ring with
+identity 1̄ under residue class operations.
+• In Z/6Z, the elements 2̄ and 3̄ are nonzero, but 2̄ · 3̄ = 0̄, so they are zero
+divisors.
+• Elements 𝑢
+¯ are units
+a zero divisor.
+
+⇐⇒ gcd(𝑢, 𝑛) = 1. If 𝑎 is not relatively prime to 𝑛, 𝑎
+¯ is
+
+• Every nonzero element of Z/𝑛Z is either a unit or a zero divisor. Z/𝑛Z is
+a field ⇐⇒ 𝑛 is a prime 𝑝.
+Example:
+Hamilton Quaternions The real Hamilton Quaternions H is the set {𝑎 + 𝑏𝑖 + 𝑐𝑗 + 𝑑𝑘 |
+𝑎, 𝑏, 𝑐, 𝑑 ∈ R} with componentwise addition and multiplication defined by expanding
+via the distributive laws and the relations:
+𝑖2 = 𝑗 2 = 𝑘 2 = −1,
+
+𝑖𝑗 = −𝑗𝑖 = 𝑘,
+
+𝑗𝑘 = −𝑘𝑗 = 𝑖,
+
+𝑘𝑖 = −𝑖𝑘 = 𝑗
+
+H is a noncommutative ring with identity 1 = 1 + 0𝑖 + 0𝑗 + 0𝑘. Every nonzero element
+has a multiplicative inverse:
+(𝑎 + 𝑏𝑖 + 𝑐𝑗 + 𝑑𝑘)−1 =
+Thus H is a division ring. Replacing R
+Quaternions, which is also a division ring.
+
+𝑎 − 𝑏𝑖 − 𝑐𝑗 − 𝑑𝑘
+𝑎2 + 𝑏2 + 𝑐2 + 𝑑2
+with
+
+Q
+
+gives
+
+the
+
+rational
+
+Hamilton
+
+Example:
+Rings of Functions Let 𝑋 be a nonempty set and 𝐴 a ring. The collection 𝑅
+of all functions 𝑓 : 𝑋 → 𝐴 is a ring under pointwise addition and multiplication:
+(𝑓 + 𝑔)(𝑥) = 𝑓 (𝑥) + 𝑔(𝑥) and (𝑓 𝑔)(𝑥) = 𝑓 (𝑥)𝑔(𝑥).
+• 𝑅 is commutative
+
+⇐⇒ 𝐴 is commutative. 𝑅 has a 1 ⇐⇒ 𝐴 has a 1.
+
+• If 𝑋 = [0, 1] and 𝐴 = R, the set of all continuous functions is a commutative
+ring with identity. It contains zero divisors: e.g., 𝑓 (𝑥) = 0 on [0, 12 ] and 𝑥 − 12 on
+[ 12 , 1], multiplied by 𝑔(𝑥) = 𝑓 (1 − 𝑥), gives 𝑓 (𝑥)𝑔(𝑥) = 0.
+Example:
+Rings Without Identity The ring 2Z of even integers under standard addition and
+multiplication is a commutative ring that lacks a multiplicative identity.
+
+68
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Example:
+√
+√
+Quadratic Field and Subrings For a squarefree integer 𝐷, Q( 𝐷) = {𝑎 + 𝑏 𝐷 | 𝑎, 𝑏 ∈ Q}
+√
+√
+is a field (quadratic field). The subset
+𝑏 𝐷
+⃒ | 𝑎, 𝑏 ∈ Z}
+[︁ √ ]︁Z[ {︁𝐷] = {𝑎 +
+}︁ forms a subring.
+√
+1+ 𝐷
+1+ 𝐷 ⃒
+If 𝐷 ≡ 1 (mod 4), the larger subset Z
+= 𝑎+𝑏 2
+⃒ 𝑎, 𝑏 ∈ Z is also a subring.
+2
+The general ring of integers 𝒪 = Z[𝜔], where:
+{︃√
+𝐷
+if 𝐷 ≡ 2, 3 (mod 4)
+𝜔 = 1+√𝐷
+if 𝐷 ≡ 1 (mod 4)
+2
+When 𝐷 = −1, Z[𝑖] is the ring of Gaussian integers, where 𝑁 (𝑎 + 𝑏𝑖) = 𝑎2 + 𝑏2 , and
+the units are Z[𝑖]× = {±1, ±𝑖}.
+Example:
+Subring Examples
+• Z is a subring of Q, and Q is a subring of R.
+• 2Z is a subring of Z, as is 𝑛Z for any integer 𝑛.
+• The ring Z/𝑛Z for 𝑛 ≥ 2 is not a subring of Z.
+• The ring of all differentiable functions from R to R is a subring of the ring
+of all continuous functions, which is a subring of the ring of all functions.
+• The integral Quaternions Z + Z𝑖 + Z𝑗 + Z𝑘 form a subring of H.
+Polynomial rings, matrix rings and group rings
+Example:
+Degree Drop via Zero Divisors Let 𝑅 = Z/4Z, which is not an integral domain
+since 2̄ · 2̄ = 0̄. Let 𝑝(𝑥) = 2̄𝑥 + 1̄ and 𝑞(𝑥) = 2̄𝑥 + 3̄. Both have degree 1, but:
+𝑝(𝑥)𝑞(𝑥) = (2̄ · 2̄)𝑥2 + (2̄ · 3̄ + 1̄ · 2̄)𝑥 + 1̄ · 3̄ = 0̄𝑥2 + (6̄ + 2̄)𝑥 + 3̄ = 0̄𝑥 + 3̄ = 3̄
+Here, deg(𝑝(𝑥)𝑞(𝑥)) = 0 < 1 + 1 = 2.
+Example:
+Units in a Polynomial Ring
+• In Z[𝑥], since Z is an integral domain, Units(Z[𝑥]) = Units(Z) = {±1}.
+• In (Z/4Z)[𝑥], the polynomial 𝑝(𝑥) = 2̄𝑥 + 1̄ is a unit because (2̄𝑥 + 1̄)2 = 4̄𝑥2 + 4̄𝑥 + 1̄ = 1̄.
+This highlights that the domain condition is necessary for Units(𝑅[𝑥]) = Units(𝑅).
+Example:
+Ideal Generators in Z[𝑥] vs 𝐹 [𝑥]
+• Let 𝐼 = ⟨2, 𝑥⟩ = {2𝑝(𝑥) + 𝑥𝑞(𝑥) | 𝑝(𝑥), 𝑞(𝑥) ∈ Z[𝑥]} E Z[𝑥]. This ideal consists of all
+polynomials with an even constant term. It cannot be generated by a single
+polynomial, meaning Z[𝑥] is not a PID (Z is an integral domain but not a
+field).
+69
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+• Let 𝐼 = ⟨2, 𝑥⟩ E Q[𝑥]. Because 2 is a unit in the field Q, we have 1 = 12 · 2 ∈ 𝐼,
+forcing 𝐼 = Q[𝑥] = ⟨1⟩. Thus, it is principal.
+Ring Homomorphisms and Quotient Rings
+Example:
+Trivial Ring Homomorphisms For any rings 𝑅 and 𝑆, the zero map 𝜑 : 𝑅 → 𝑆
+defined by 𝜑(𝑟) = 0𝑆 is a homomorphism. However, if 𝑅 and 𝑆 have identity,
+𝜑(1𝑅 ) = 0𝑆 , so it is only a modern unit-preserving ring homomorphism if 𝑆 = {0}.
+Example:
+Inclusion and Evaluation Maps
+• The natural embedding 𝜄 : Z ˓→ Q defined by 𝜄(𝑛) = 𝑛 is a ring homomorphism.
+• For a commutative ring 𝑅, the evaluation map 𝜑𝑐 : 𝑅[𝑥] → 𝑅
+𝜑𝑐 (𝑝(𝑥)) = 𝑝(𝑐) for a fixed 𝑐 ∈ 𝑅 is a ring homomorphism.
+
+defined
+
+by
+
+Example:
+Ideal Generation in Z The ideals of Z are exactly the subsets 𝑛Z = {𝑛𝑘 | 𝑘 ∈ Z}
+for 𝑛 ∈ Z≥0 .
+• The quotient ring Z/𝑛Z is the ring of residue classes modulo 𝑛.
+• The ideal 𝑝Z is prime
+𝑎 ∨ 𝑝 | 𝑏.
+
+⇐⇒ 𝑝 is a prime number, since 𝑎𝑏 ∈ 𝑝Z =⇒ 𝑝 | 𝑎𝑏 =⇒ 𝑝 |
+
+• Since Z/𝑝Z = F𝑝 is a finite field, 𝑝Z is also a maximal ideal.
+Example:
+Non-Commutative Matrix Ideals Let 𝑅 = 𝑀2 (R), the ring of 2 × 2 matrices over R.
+{︃(︂
+}︃
+)︂ ⃒⃒
+𝑎 0
+⃒
+• The subset 𝐿 =
+is a left ideal because left-multiplying any
+⃒ 𝑎, 𝑐 ∈ R
+𝑐 0
+⃒
+matrix preserves the zero second column. It is not a right ideal.
+• The only two-sided ideals of 𝑀2 (R) are the trivial ones: {0} and 𝑀2 (R), making
+it a simple ring.
+Example:
+Prime Ideals that are not Maximal Consider the polynomial ring 𝑅 = Z[𝑥].
+• The principal ideal 𝑃 = ⟨𝑥⟩ is a prime ideal because Z[𝑥]/⟨𝑥⟩ ∼
+= Z, which is an
+integral domain. It is not maximal because Z is not a field.
+• The ideal 𝑀 = ⟨2, 𝑥⟩ is maximal because Z[𝑥]/⟨2, 𝑥⟩ ∼
+= Z/2Z, which is a field. We
+see 𝑃 ( 𝑀 ( 𝑅.
+
+70
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+thererties of Ideals
+Example:
+Examples Repository
+• Trivial Principal Ideals: The trivial ideal 0 and the ideal 𝑅 are both principal:
+0 = (0) and 𝑅 = (1).
+• Arithmetic in Z: In Z we have 𝑛Z = Z𝑛 = (𝑛) = (−𝑛) for all integers 𝑛. Every
+ideal of Z is principal. For positive integers 𝑛 and 𝑚, 𝑛Z ⊆ 𝑚Z iff 𝑚 divides 𝑛
+in Z. The ideal generated by two nonzero integers 𝑛 and 𝑚 is the principal
+ideal generated by their greatest common divisor, 𝑑: (𝑛, 𝑚) = (𝑑). In particular,
+𝑛 and 𝑚 are relatively prime iff (𝑛, 𝑚) = (1).
+• Non-Principal Ideal in Z[𝑥]: The ideal (2, 𝑥) = {2𝑝(𝑥)+𝑥𝑞(𝑥) | 𝑝(𝑥), 𝑞(𝑥) ∈ Z[𝑥]} consisting
+of polynomials with an even constant term is not a principal ideal. However,
+the ideal generated by 2 and 𝑥 in Q[𝑥] is the entire ring (1) since it contains
+1
+2 · 2 = 1.
+• Principal vs Non-Principal Function Ideals: Let 𝑅 be the ring of all functions
+from [0, 1] into R and let 𝑀 = {𝑓 | 𝑓 ( 12 ) = 0}. Let 𝑔(𝑥) be the function which is
+zero at 𝑥 = 12 and 1 at all other points. Then 𝑓 = 𝑓 𝑔 for all 𝑓 ∈ 𝑀 , so 𝑀 is
+a principal ideal with generator 𝑔. On the other hand, if 𝑅 is the ring of
+all continuous functions from [0, 1] into R, then {𝑓 | 𝑓 ( 12 ) = 0} is not principal
+nor is it even finitely generated.
+• Augmentation Ideals: If 𝐺 is a finite group and 𝑅 is a commutative ring
+with 1, then the augmentation ideal is generated by the set {𝑔 − 1 | 𝑔 ∈ 𝐺}.
+For example, if 𝐺 is a cyclic group with generator 𝜎, then the augmentation
+ideal is a principal ideal with generator 𝜎 − 1.
+• Maximality and Primality in Z: The ideal 𝑛Z of Z is a maximal ideal iff
+Z/𝑛Z is a field, which holds iff 𝑛 is a prime number. The prime ideals of
+Z are just the ideals 𝑝Z generated by prime numbers 𝑝 together with the
+ideal 0. The zero ideal in Z is prime but not maximal.
+• Maximality in Polynomial Rings: The ideal (2, 𝑥) is a maximal ideal in Z[𝑥]
+because its quotient ring is the field Z/2Z. The ideal (𝑥) in Z[𝑥] is not a
+maximal ideal because (𝑥) ⊂ (2, 𝑥) ⊂ Z[𝑥], yielding Z[𝑥]/(𝑥) ∼
+= Z, which is not a
+field. However, (𝑥) is a prime ideal in Z[𝑥] since Z is an integral domain.
+The ideal 0 is also a prime ideal in Z[𝑥], but not a maximal ideal.
+• Maximality in Function Rings: Let 𝑅 be the ring of all functions from [0, 1]
+to R and for each 𝑎 ∈ [0, 1] let 𝑀𝑎 be the kernel of evaluation at 𝑎. Since
+𝑅/𝑀𝑎 ∼
+= R, 𝑀𝑎 is a maximal ideal. Similarly, the kernel of evaluation at any
+fixed point is a maximal ideal in the ring of continuous real valued functions
+on [0, 1].
+• Maximality via Group Rings: If 𝐹 is a field and 𝐺 is a finite group, then
+the augmentation ideal 𝐼 is a maximal ideal of the group ring 𝐹 𝐺 because
+𝐹 𝐺/𝐼 ∼
+= 𝐹 , which is a field.
+Rings of Fractions
+Example:
+Examples Repository
+
+71
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+• Fields: If 𝑅 is a field
+
+=⇒ 𝐷−1 𝑅 ∼
+= 𝑅 where 𝐷 = 𝑅 ∖ {0}.
+
+√
+• Domains: For 𝑅 = Z =⇒ 𝑄 = Q. For the quadratic ring 𝒪 =⇒ 𝑄 = Q( 𝐷).
+• Rings without Identity: For 𝑅 = 2Z =⇒ 𝑄 = Q, showing 1𝑄 = 22
+the fractions.
+
+emerges inside
+
+• Polynomials: For 𝑅[𝑥] (integral domain) =⇒ 𝑄 = 𝑅(𝑥) = { 𝑝(𝑥)
+𝑞(𝑥) | 𝑝(𝑥), 𝑞(𝑥) ∈ 𝑅[𝑥], 𝑞(𝑥) ̸= 0}.
+𝑁 𝑝(𝑥)
+Since 𝑝(𝑥)
+for 𝑁 ∈ Z, the field of fractions of Z[𝑥] is isomorphic to
+𝑞(𝑥) = 𝑁 𝑞(𝑥)
+the field of fractions of Q[𝑥].
+
+• Localization: Let 𝑑 ∈ 𝑅 ∖ (𝒵(𝑅) ∪ {0}) and 𝐷 = {1, 𝑑, 𝑑2 , 𝑑3 , . . . } =⇒ 𝑅[1/𝑑] = 𝐷−1 𝑅.
+The Chinese Reminder Therom
+Example:
+Examples Repository
+• Product of Ideals Construction: Let 𝐴 = (𝑎) and 𝐵 = (𝑏) be principal ideals in
+a commutative ring 𝑅. The product ideal is 𝐴𝐵 = (𝑎𝑏). More generally, for
+𝐴𝑖 = (𝑎𝑖 ), the finite product of these ideals is 𝐴1 𝐴2 · · · 𝐴𝑘 = (𝑎1 𝑎2 · · · 𝑎𝑘 ).
+• Component-Wise Evaluation: Let 𝑅 = Z, 𝐴 = 3Z, 𝐵 = 5Z. Since 3Z + 5Z = Z, they
+are comaximal. For an element 𝑟 = 7 ∈ Z:
+𝜑(7) = (7 mod 3, 7 mod 5) = (1, 2) ∈ Z/3Z × Z/5Z
+This coordinate pair acts as the unique signature for 7 (mod 15).
+
+Ex: Chapter 8
+Algebraic Structures: Euclidean Domains
+Example:
+Fields as Trivial Euclidean Domains Fields are trivial examples of Euclidean
+Domains under the norm 𝑁 (𝑎) = 0 for all 𝑎 ∈ 𝐹 . For any 𝑎, 𝑏 ∈ 𝐹 with 𝑏 ̸= 0, we
+have 𝑎 = 𝑞𝑏 + 0 where 𝑞 = 𝑎𝑏−1 .
+Example:
+The Ring of Integers The integers Z form a Euclidean Domain under the norm
+𝑁 (𝑎) = |𝑎|, representing the classic absolute value. Long division partitions the
+real line into half-open intervals [𝑛𝑏, (𝑛 + 1)𝑏), guaranteeing a remainder satisfying
+0 ≤ 𝑟 < |𝑏|. For instance, 𝑎 = 5 and 𝑏 = 2 yields:
+5=2·2+1
+
+or 5 = 3 · 2 − 1
+
+showing remainders are not unique unless restricted to non-negative values.
+Example:
+Polynomial Rings over a Field If 𝐹 is a field, the polynomial ring 𝐹 [𝑥] is
+a Euclidean Domain under the norm 𝑁 (𝑝(𝑥)) = deg(𝑝(𝑥)). The division algorithm
+therresponds directly to polynomial long division, where 𝑎(𝑥) = 𝑞(𝑥)𝑏(𝑥) + 𝑟(𝑥) with
+72
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+deg(𝑟(𝑥)) < deg(𝑏(𝑥)) or 𝑟(𝑥) = 0. The coefficients must originate from a field to
+ensure arbitrary nonzero leading coefficients can be inverted during division steps.
+
+Example:
+Gaussian Integers The Gaussian integers Z[𝑖] = {𝑎 + 𝑏𝑖 | 𝑎, 𝑏 ∈ Z} form a Euclidean
+Domain under the norm 𝑁 (𝑎 + 𝑏𝑖) = 𝑎2 + 𝑏2 . Given 𝛼, 𝛽 ∈ Z[𝑖] with 𝛽 ̸= 0, the quotient
+𝛼
+𝛽 = 𝑟 + 𝑠𝑖 is calculated in Q(𝑖). Choosing integers 𝑝, 𝑞 closest to the rational numbers
+𝑟, 𝑠 yields |𝑟 − 𝑝|≤ 12 and |𝑠 − 𝑞|≤ 12 . Setting 𝛾 = 𝛽((𝑟 − 𝑝) + (𝑠 − 𝑞)𝑖), we obtain:
+𝛼 = (𝑝 + 𝑞𝑖)𝛽 + 𝛾
+
+with 𝑁 (𝛾) ≤
+
+1
+𝑁 (𝛽)
+2
+
+Example:
+Discrete Valuation Rings A discrete valuation ring is an integral domain 𝑅
+equipped with a surjective valuation map 𝜈 : 𝐾 × → Z satisfying 𝜈(𝑎𝑏) = 𝜈(𝑎) + 𝜈(𝑏)
+and 𝜈(𝑥 + 𝑦) ≥ min{𝜈(𝑥), 𝜈(𝑦)}. Setting 𝑁 (0) = 0 and 𝑁 (𝑥) = 𝜈(𝑥) for nonzero elements
+renders 𝑅 a Euclidean Domain. An instance is the ring of rational numbers whose
+denominators are relatively prime to a fixed prime 𝑝 ∈ Z.
+Example:
+Non-Principal and Non-Euclidean Rings
+• The polynomial ring Z[𝑥] is not a Euclidean Domain because the ideal (2, 𝑥)
+is not principal, violating the requirement that all Euclidean Domain ideals
+must be principal.
+√
+√
+• The quadratic integer ring Z[ −5] contains the ideal 𝐼 = (3, 2 + −5). Taking
+norms reveals this ideal cannot be generated by a single element, proving
+√
+it is not principal, hence Z[ −5] is not a Euclidean Domain.
+√
+• The quadratic ring 𝑅 = Z[(1 + −19)/2] is a Principal Ideal Domain but contains
+˜ = {0, ±1} and no non-unit
+no universal side divisors because its only units are 𝑅
+element can cleanly divide all elements up to these units. Thus, it is not a
+Euclidean Domain.
+Example:
+The Euclidean Algorithm
+divisions show:
+
+Calculation
+
+Let
+
+𝑎 = 2210
+
+and
+
+𝑏 = 1131
+
+in
+
+Z.
+
+Successive
+
+2210 = 1 · 1131 + 1079
+1131 = 1 · 1079 + 52
+1079 = 20 · 52 + 39
+52 = 1 · 39 + 13
+39 = 3 · 13
+The last nonzero remainder is 13, so g.c.d.(2210, 1131) = 13.
+expresses 13 as an 𝑅-linear combination:
+13 = (−22) · 2210 + 43 · 1131
+
+73
+
+Reversing
+
+the
+
+steps
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+Algebraic Structures: Principal Ideal Domains
+Example:
+The Integers and Polynomial Rings The ring of integers Z forms a classic
+Principal Ideal Domain. Conversely, the polynomial ring Z[𝑥] contains the ideal
+(2, 𝑥), which requires at least two independent generators and is not principal,
+meaning Z[𝑥] is not a P.I.D.
+Example:
+√
+Non-Principal Quadratic Rings and Ideal Products The quadratic integer ring Z[ −5]
+√
+is not a P.I.D. because the ideal 𝐼 = (3, 1 + −5) cannot be written with a single
+generator. However, it is possible for the product 𝐼𝐽 of two nonprincipal ideals
+√
+√
+to be principal; for example, if 𝐼 = (3, 1 + −5) and 𝐽 = (3, 1 − −5), their product
+simplifies to a principal ideal:
+√
+√
+𝐼𝐽 = (3, 1 + −5)(3, 1 − −5) = (3)
+
+Example:
+A Non-Euclidean P.I.D. It is not true that every Principal
+Ideal Domain is a
+√
+Euclidean Domain. The quadratic integer ring 𝑅 = Z[(1 + −19)/2] is a Principal Ideal
+Domain, yet it fails to be a Euclidean Domain because it admits no valid division
+algorithm under any choice of norm.
+Example:
+Non-Principal Polynomial Rings Over Fields If 𝐹 is a field, the polynomial ring 𝐹 [𝑥]
+is a Euclidean Domain and hence a P.I.D. However, the multi-variable polynomial
+ring 𝐹 [𝑥, 𝑦] is not principal. Intuitively, if 𝐼 is an ideal in 𝑅, then the ideal
+(𝐼, 𝑥) in 𝑅[𝑥] requires one more generator than 𝐼 does, illustrating why polynomial
+extensions over non-fields fail to be principal.
+Example:
+√
+Dedekind-Hasse Norm Verification for Z[(1 + −19)/2] Let
+positive field norm is defined as:
+(︃
+)︃
+√
+1 + −19
+𝑁 𝑎+𝑏
+= 𝑎2 + 𝑎𝑏 + 5𝑏2
+2
+
+𝑅 = Z[(1 +
+
+√
+
+−19)/2].
+
+The
+
+To show 𝑅 is a P.I.D. but not Euclidean, let 𝛼, 𝛽 ∈ 𝑅 ∖ {0} such that 𝛼/𝛽 ∈
+/ 𝑅. We
+must prove there exist 𝑠, 𝑡 ∈ 𝑅 satisfying 0 < 𝑁 ( 𝛼
+𝑠
+−
+𝑡)
+<
+1.
+𝛽
+√
+√
+𝑎+𝑏 −19
+𝛼
+We write 𝛽 =
+∈ Q[ −19] where gcd(𝑎, 𝑏, 𝑐) = 1 and 𝑐 > 1. Since gcd(𝑎, 𝑏, 𝑐) = 1,
+𝑐
+∃𝑥, 𝑦, 𝑧 ∈ Z such that 𝑎𝑥 + 𝑏𝑦 + 𝑐𝑧 = 1. Using long division in Z, write 𝑎𝑦 − 19𝑏𝑥 = 𝑐𝑞 + 𝑟
+√
+√
+with |𝑟|≤ 𝑐/2. Setting 𝑠 = 𝑦 + 𝑥 −19 and 𝑡 = 𝑞 − 𝑧 −19, algebraic evaluation yields:
+(︂
+)︂
+𝛼
+(𝑎𝑦 − 19𝑏𝑥 − 𝑐𝑞)2 + 19(𝑎𝑥 + 𝑏𝑦 + 𝑐𝑧)2
+1 19
+0<𝑁
+𝑠−𝑡 =
+≤ + 2
+𝛽
+𝑐2
+4
+𝑐
+This bounds the norm strictly below 1 provided 𝑐 ≥ 5. For the remaining small
+denominator cases:
+74
+
+MM5020
+
+Formula Sheet - AA Disa Degerholm | 13/07-2026
+
+• If 𝑐 = 2, one of 𝑎, 𝑏 is even and the other is odd, yielding solutions 𝑠 = 1
+√
+
+−19
+and 𝑡 = (𝑎−1)+𝑏
+.
+2
+
+• If 𝑐 = 3, 𝑎2 + 19𝑏2 is not divisible by 3, leading to parameters 𝑎2 + 19𝑏2 = 3𝑞 + 𝑟
+√
+with 𝑟 = 1 or 2, resolved by 𝑠 = 𝑎 − 𝑏 −19 and 𝑡 = 𝑞.
+• If 𝑐 = 4, structural parity analysis under modular arithmetic variants for 𝑎2 + 19𝑏2
+(mod 8) explicitly constructs compliant 𝑠, 𝑡 ∈ 𝑅 choices across all odd/even
+sub-cases, completing the Dedekind-Hasse requirement for all elements.
+
+English math
+• Adjacent = närliggande
+• Edge = linje mellan två hörn
+• Vertex = therner (but not 90 degress always)
+• Verticies = several vertex
+• Face = side of object
+• Cardinality = nr of elements
+• canonical = the standard, unique, or natural choice
+• Lattice = gitter, nesting in group theory
+• Involution = is a function or operation that is its own inverse, ex reflection
+• Edow = inherets
+• succicient = nogrann
+• Deduced = something that is taken from something else (ex. a theorem)
+• Induced = something that is created from something else (induce laboratory)
+• Derived = something that is taken from something else (bil <- automobile)
+• Nessesarily = must be true, ex if A is true, then B must be true
+• Sufficeintly = enough to be true, ex if B is true, then A is true
+
+75
+
+
